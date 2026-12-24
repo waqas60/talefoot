@@ -13,7 +13,7 @@
 - **Auth:** Convex Auth
 - **AI models:** none
 - **Started:** 2026-12-24T15:51:44Z
-- **Last updated:** 2026-12-24T16:21:00Z
+- **Last updated:** 2026-12-24T16:44:02Z
 
 ## Partner evidence
 
@@ -36,3 +36,6 @@ Migrated ESLint to native flat config (`eslint.config.mjs`), resolved React 19 h
 
 ### 2026-12-24 - 94870d6
 Upgraded the landing page with `Caveat` handwritten annotations, scroll-linked parallax and self-drawing SVG route animations, a butter-yellow destination marquee, a `"Surprise me"` random preview shuffle, interactive category filtering on the homepage, sage-mist and blush color-blocked chapters, and expanded sample data from 3 to 6 clearly labelled trails by adding Marrakech Medina, Bryggen Wharf (Bergen), and El Retiro Park (Madrid) with bespoke vintage postcard SVGs (`public/images/postcard-market.svg`, `public/images/postcard-harbor.svg`, `public/images/postcard-park.svg`, `src/lib/seed-data.ts`, `src/components/LandingPageClient.tsx`).
+
+### 2026-12-24 - 75b0ee0
+Redesigned the entire visual system around a crisp pure-white (`#FFFFFF`), obsidian (`#09090B`), hairline-bordered (`#E4E4E7`), and vermilion-accented (`#E14D2A`) `landings.dev`-inspired layout using `Inter`, `Instrument Serif`, and `JetBrains Mono`, replacing tilted/taped scrapbook elements with a full-width interactive destination showcase, gliding `layoutId` pills, grayscale architectural Leaflet map styling, and unified inner pages (`src/app/layout.tsx`, `src/app/globals.css`, `src/components/LandingPageClient.tsx`, `src/components/TrailCard.tsx`, `src/components/InteractiveMap.tsx`).

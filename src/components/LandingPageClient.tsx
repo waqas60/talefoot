@@ -193,7 +193,7 @@ export function LandingPageClient({
               transition={{ duration: 0.65, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="mt-14 overflow-hidden rounded-[24px] border border-[#E4E4E7] bg-white shadow-[0_30px_70px_-34px_rgba(9,9,11,0.2)]"
             >
-              {/* Clean photo showcase with floating interactive player */}
+              {/* Clean photo showcase with floating interactive player on desktop, stacked cleanly on mobile */}
               <div className="relative aspect-[16/10] sm:aspect-[16/8.2] w-full overflow-hidden bg-[#F4F4F5]">
                 <AnimatePresence mode="wait">
                   <motion.img
@@ -225,21 +225,21 @@ export function LandingPageClient({
                   </Link>
                 </div>
 
-                {/* Bottom overlay: story title + working compact audio player */}
+                {/* Bottom overlay: story title + desktop-only floating audio player */}
                 <div className="absolute bottom-4 left-4 right-4 grid gap-4 sm:bottom-6 sm:left-6 sm:right-6 lg:grid-cols-[1fr_minmax(320px,430px)] lg:items-end">
                   <div className="min-w-0 text-white">
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
                       Stop 01 / 0{activeHeroTrail.checkpointCount} · {activeHeroTrail.category}
                     </p>
-                    <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-[-0.025em] leading-tight truncate">
+                    <h2 className="mt-1 text-xl sm:text-3xl font-semibold tracking-[-0.025em] leading-tight truncate">
                       {activeHeroTrail.title}
                     </h2>
-                    <p className="mt-1 text-sm text-white/80 line-clamp-1">
+                    <p className="mt-1 text-xs sm:text-sm text-white/80 line-clamp-1">
                       {activeHeroTrail.subtitle}
                     </p>
                   </div>
 
-                  <div className="min-w-0 w-full">
+                  <div className="hidden min-w-0 w-full sm:block">
                     <AudioStoryPlayer
                       compact
                       title={activeHeroCheckpoint.title}
@@ -252,6 +252,20 @@ export function LandingPageClient({
                     />
                   </div>
                 </div>
+              </div>
+
+              {/* Mobile-only stacked player below the photo so the artwork breathes */}
+              <div className="border-t border-[#E4E4E7] bg-white p-3.5 sm:hidden">
+                <AudioStoryPlayer
+                  compact
+                  title={activeHeroCheckpoint.title}
+                  subtitle={`${activeHeroTrail.locationName}`}
+                  audioUrl={activeHeroCheckpoint.audioUrl}
+                  audioOrigin={activeHeroCheckpoint.audioOrigin}
+                  narrationScript={activeHeroCheckpoint.narrationScript}
+                  durationSeconds={activeHeroCheckpoint.audioDurationSeconds}
+                  className="border-[#E4E4E7] shadow-none"
+                />
               </div>
 
               {/* Clean bottom destination switcher bar with gliding layoutId highlight */}
