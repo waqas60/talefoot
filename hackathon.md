@@ -1,0 +1,35 @@
+# Hackathon log
+
+- **Project:** Talefoot
+- **Event:** Build Break
+- **What it does:** Location-based community audio storytelling and interactive trail exploration built with an editorial travel-journal UI, interactive Leaflet maps, browser recording, Convex backend/storage, and server-side AssemblyAI transcription.
+- **Live app:** not deployed
+- **Repo:** none
+- **Frontend:** not deployed
+- **Convex deployment:** not deployed
+- **Components:** @convex-dev/auth
+- **Partner stack:** convex, assemblyai
+- **Convex features:** schema, tables, indexes, full-text search, queries, mutations, actions, file storage, realtime queries, registered component
+- **Auth:** Convex Auth
+- **AI models:** none
+- **Started:** 2026-12-24T15:51:44Z
+- **Last updated:** 2026-12-24T16:12:40Z
+
+## Partner evidence
+
+- **Convex:** schema, indexes, full-text search, queries, mutations, Node actions, file storage, realtime queries, and Convex Auth v2 component registration (`convex/schema.ts`, `convex/convex.config.ts`, `convex/auth.config.ts`, `convex/auth.ts`, `convex/trails.ts`, `convex/progress.ts`, `convex/reports.ts`, `convex/users.ts`, `convex/seed.ts`, `src/components/AppProviders.tsx`)
+- **AssemblyAI:** official `assemblyai` SDK called server-side from a Convex Node action to transcribe stored checkpoint audio and persist status transitions (`waiting`, `uploading`, `processing`, `completed`, `failed`) with retry support (`convex/transcription.ts`, `convex/transcriptionHelpers.ts`, `package.json`, `.env.example`)
+
+## Log
+
+### 2026-12-24 - 0f73cea
+Initialized the Talefoot Next.js 16 + React 19 + Tailwind CSS v4 project with the editorial travel-journal design system (`Fraunces`, `Plus Jakarta Sans`, `JetBrains Mono`), bespoke photography assets, Leaflet map wrapper, postcard trail cards, MediaRecorder audio panel, honest sample narration preview player, competitive positioning notes (`docs/positioning.md`), unit tests (`src/lib/talefoot.test.ts`), and SEO assets (`src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/opengraph-image.tsx`, `src/app/icon.svg`).
+
+### 2026-12-24 - b9d7988
+Added the Convex backend with normalized tables (`users`, `trails`, `checkpoints`, `trailProgress`, `bookmarks`, `reactions`, `reports`), indexes, full-text trail search (`search_trails`), Convex Auth v2 (`@convex-dev/auth` with `auth`, `authPassword`, and `authUsername` components), backend ownership/admin permission guards (`convex/lib/permissions.ts`), file storage upload URLs, idempotent demo seeding (`convex/seed.ts`), and server-side AssemblyAI transcription (`convex/transcription.ts`, `convex/transcriptionHelpers.ts`). Convex features: schema, tables, indexes, full-text search, queries, mutations, actions, file storage, registered component.
+
+### 2026-12-24 - 7480655
+Connected all App Router pages (`/`, `/explore`, `/trails/[slug]`, `/trails/[slug]/play`, `/create`, `/profile`, `/auth`, `/admin`) to Convex via `makeFunctionReference` (`src/lib/convex-api.ts`) and `AppProviders` (`src/components/AppProviders.tsx`), with read-only sample preview fallback when `NEXT_PUBLIC_CONVEX_URL` is unconfigured. Updated `next.config.ts` and `src/lib/geo.ts` rounding to pass TypeScript, Vitest (9/9), and Next.js production build.
+
+### 2026-12-24 - 8659886
+Migrated ESLint to native flat config (`eslint.config.mjs`), resolved React 19 hook rules across interactive components, and fixed browser-QA issues: hero sticker overlap, premature `speechSynthesis` end events during sample preview playback, initial Leaflet pin rendering via explicit `mapReady` state, tablet postcard badge overlap, mobile hero grid width clipping, and replaced a Unicode glyph in `src/app/opengraph-image.tsx` with pure CSS geometry.
