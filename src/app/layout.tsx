@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Fraunces,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+  Caveat,
+} from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
 import { Footer } from "@/components/Footer";
@@ -20,6 +25,13 @@ const plusJakarta = Plus_Jakarta_Sans({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -73,7 +85,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
     >
       <body className="paper-grain min-h-screen flex flex-col antialiased selection:bg-[#E9D894] selection:text-[#202820]">
         <AppProviders>

@@ -31,6 +31,9 @@ const COVER_PRESETS = [
   { url: "/images/hero-trail.jpg", label: "Golden hillside lane", alt: "Sunlit cobblestone alley overlooking rooftops and sea mist" },
   { url: "/images/trail-lisbon.jpg", label: "Tiled morning steps", alt: "Limestone steps lined with pastel tiles and bougainvillea" },
   { url: "/images/trail-kyoto.jpg", label: "Lantern timber path", alt: "Wooden street at dawn with paper lantern and mossy stones" },
+  { url: "/images/postcard-market.svg", label: "Courtyard market (poster)", alt: "Vintage travel postcard of a warm Moroccan keyhole archway and spice market" },
+  { url: "/images/postcard-harbor.svg", label: "Painted wharf (poster)", alt: "Vintage travel postcard of pastel wooden boathouses along a calm fjord" },
+  { url: "/images/postcard-park.svg", label: "Golden arches (poster)", alt: "Vintage travel postcard of curved park arches overlooking a reflecting pond" },
 ];
 
 export interface DraftCheckpointItem {

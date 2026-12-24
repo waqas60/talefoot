@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="parkSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9D894"/>
+      <stop offset="58%" stop-color="#F5E9CB"/>
+      <stop offset="100%" stop-color="#EAC6BD"/>
+    </linearGradient>
+    <linearGradient id="pond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9C1D9"/>
+      <stop offset="100%" stop-color="#8C83A6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#parkSky)"/>
+  <!-- Golden sun -->
+  <circle cx="400" cy="210" r="105" fill="#FAF7F0" opacity="0.72"/>
+  <!-- Curved classical colonnade arches -->
+  <path d="M130 390 L130 235 L670 235 L670 390 Z" fill="#FAF7F0"/>
+  <rect x="115" y="218" width="570" height="22" rx="4" fill="#E9D894"/>
+  <!-- Arch cutouts -->
+  <path d="M168 390 L168 300 A28 28 0 0 1 224 300 L224 390 Z" fill="#EAC6BD"/>
+  <path d="M254 390 L254 300 A28 28 0 0 1 310 300 L310 390 Z" fill="#EAC6BD"/>
+  <path d="M352 390 L352 288 A48 48 0 0 1 448 288 L448 390 Z" fill="#D97F66" opacity="0.65"/>
+  <path d="M490 390 L490 300 A28 28 0 0 1 546 300 L546 390 Z" fill="#EAC6BD"/>
+  <path d="M576 390 L576 300 A28 28 0 0 1 632 300 L632 390 Z" fill="#EAC6BD"/>
+  <!-- Lush rounded park trees -->
+  <circle cx="95" cy="300" r="88" fill="#435C46"/>
+  <circle cx="150" cy="340" r="64" fill="#5D745F"/>
+  <circle cx="715" cy="295" r="95" fill="#435C46"/>
+  <circle cx="655" cy="345" r="62" fill="#6F8A6D"/>
+  <!-- Terrace steps -->
+  <rect x="0" y="388" width="800" height="22" fill="#EDE7D9"/>
+  <rect x="0" y="410" width="800" height="14" fill="#D8CFB9"/>
+  <!-- Reflecting pond -->
+  <rect x="0" y="424" width="800" height="176" fill="url(#pond)"/>
+  <!-- Sun reflection bars -->
+  <rect x="330" y="444" width="140" height="10" rx="5" fill="#FAF7F0" opacity="0.5"/>
+  <rect x="355" y="468" width="90" height="9" rx="4.5" fill="#E9D894" opacity="0.55"/>
+  <rect x="372" y="492" width="56" height="8" rx="4" fill="#FAF7F0" opacity="0.45"/>
+  <!-- Two colorful rowing boats -->
+  <path d="M165 505 Q215 530 265 505 L250 526 Q215 538 180 526 Z" fill="#D97F66"/>
+  <path d="M535 516 Q585 540 635 516 L620 536 Q585 548 550 536 Z" fill="#E9D894"/>
+  <!-- Birds in flight -->
+  <path d="M270 120 Q282 108 294 120 Q306 108 318 120" stroke="#202820" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M510 150 Q520 140 530 150 Q540 140 550 150" stroke="#202820" stroke-width="2.2" stroke-linecap="round" opacity="0.4"/>
+</svg>

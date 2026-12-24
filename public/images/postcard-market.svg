@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9D894"/>
+      <stop offset="55%" stop-color="#EAC6BD"/>
+      <stop offset="100%" stop-color="#D97F66"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D97F66"/>
+      <stop offset="100%" stop-color="#B95F47"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <!-- Sun disc -->
+  <circle cx="595" cy="145" r="78" fill="#FAF7F0" opacity="0.88"/>
+  <!-- Distant arches & rooftops -->
+  <path d="M0 320 L110 270 L185 305 L290 250 L410 300 L520 262 L645 295 L800 245 L800 600 L0 600 Z" fill="#C9735A"/>
+  <!-- Main riad courtyard wall -->
+  <rect x="0" y="340" width="800" height="260" fill="url(#wall)"/>
+  <!-- Iconic Moroccan keyhole arch -->
+  <path d="M275 600 L275 420 Q275 305 400 270 Q525 305 525 420 L525 600 Z" fill="#202820" opacity="0.18"/>
+  <path d="M295 600 L295 430 Q295 330 400 298 Q505 330 505 430 L505 600 Z" fill="#FAF7F0"/>
+  <path d="M322 600 L322 440 Q322 356 400 328 Q478 356 478 440 L478 600 Z" fill="#435C46"/>
+  <!-- Hanging brass lanterns -->
+  <line x1="400" y1="328" x2="400" y2="395" stroke="#E9D894" stroke-width="3"/>
+  <ellipse cx="400" cy="415" rx="22" ry="28" fill="#E9D894"/>
+  <ellipse cx="400" cy="415" rx="11" ry="16" fill="#FAF7F0" opacity="0.75"/>
+  <!-- Spice bowls & striped awnings -->
+  <path d="M0 385 L220 385 L200 430 L0 430 Z" fill="#435C46"/>
+  <path d="M25 385 L65 385 L52 430 L12 430 Z" fill="#FAF7F0"/>
+  <path d="M105 385 L145 385 L132 430 L92 430 Z" fill="#FAF7F0"/>
+  <path d="M580 385 L800 385 L800 430 L600 430 Z" fill="#C9C1D9"/>
+  <path d="M620 385 L660 385 L672 430 L632 430 Z" fill="#FAF7F0"/>
+  <path d="M700 385 L740 385 L752 430 L712 430 Z" fill="#FAF7F0"/>
+  <!-- Foreground spice cones -->
+  <path d="M90 580 L150 475 L210 580 Z" fill="#E9D894"/>
+  <path d="M180 580 L235 495 L290 580 Z" fill="#D97F66"/>
+  <path d="M540 580 L600 480 L660 580 Z" fill="#EAC6BD"/>
+  <path d="M635 580 L695 495 L755 580 Z" fill="#E9D894"/>
+  <!-- Courtyard tiled floor -->
+  <path d="M0 560 Q400 545 800 560 L800 600 L0 600 Z" fill="#202820" opacity="0.22"/>
+  <!-- Botanical fronds -->
+  <path d="M35 340 Q80 265 135 280 Q88 308 55 340 Z" fill="#435C46"/>
+  <path d="M765 340 Q720 260 665 278 Q715 310 745 340 Z" fill="#435C46"/>
+  <!-- Route sparkle accents -->
+  <circle cx="195" cy="180" r="6" fill="#FAF7F0" opacity="0.8"/>
+  <circle cx="245" cy="150" r="4" fill="#FAF7F0" opacity="0.7"/>
+  <circle cx="685" cy="195" r="5" fill="#FAF7F0" opacity="0.75"/>
+</svg>

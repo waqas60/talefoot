@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="nordicSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9C1D9"/>
+      <stop offset="60%" stop-color="#E7E0EA"/>
+      <stop offset="100%" stop-color="#FAF7F0"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#435C46"/>
+      <stop offset="100%" stop-color="#28392B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#nordicSky)"/>
+  <!-- Soft fjord hills -->
+  <path d="M0 300 Q150 185 320 245 Q510 140 690 230 Q750 205 800 220 L800 410 L0 410 Z" fill="#8A9B89"/>
+  <path d="M0 330 Q210 245 430 305 Q640 235 800 290 L800 410 L0 410 Z" fill="#5D745F"/>
+  <!-- Soft clouds -->
+  <ellipse cx="180" cy="120" rx="70" ry="22" fill="#FAF7F0" opacity="0.75"/>
+  <ellipse cx="220" cy="112" rx="46" ry="20" fill="#FAF7F0" opacity="0.8"/>
+  <ellipse cx="620" cy="95" rx="82" ry="22" fill="#FAF7F0" opacity="0.7"/>
+  <!-- Wooden Bryggen gabled boathouses -->
+  <!-- House 1 coral -->
+  <polygon points="85,415 85,260 155,195 225,260 225,415" fill="#D97F66"/>
+  <rect x="135" y="265" width="40" height="44" rx="4" fill="#FAF7F0"/>
+  <rect x="135" y="330" width="40" height="44" rx="4" fill="#FAF7F0"/>
+  <!-- House 2 butter -->
+  <polygon points="225,415 225,245 300,175 375,245 375,415" fill="#E9D894"/>
+  <rect x="280" y="255" width="40" height="44" rx="4" fill="#FAF7F0"/>
+  <rect x="280" y="325" width="40" height="44" rx="4" fill="#FAF7F0"/>
+  <!-- House 3 cream -->
+  <polygon points="375,415 375,265 445,205 515,265 515,415" fill="#FAF7F0"/>
+  <rect x="425" y="275" width="40" height="40" rx="4" fill="#435C46"/>
+  <rect x="425" y="336" width="40" height="40" rx="4" fill="#435C46"/>
+  <!-- House 4 blush pink -->
+  <polygon points="515,415 515,250 585,188 655,250 655,415" fill="#EAC6BD"/>
+  <rect x="565" y="262" width="40" height="42" rx="4" fill="#FAF7F0"/>
+  <rect x="565" y="326" width="40" height="42" rx="4" fill="#FAF7F0"/>
+  <!-- House 5 forest -->
+  <polygon points="655,415 655,270 725,212 795,270 795,415" fill="#435C46"/>
+  <rect x="705" y="280" width="38" height="40" rx="4" fill="#E9D894"/>
+  <!-- Wooden wharf dock -->
+  <rect x="0" y="408" width="800" height="28" fill="#B5936F"/>
+  <!-- Water & reflections -->
+  <rect x="0" y="436" width="800" height="164" fill="url(#water)"/>
+  <rect x="115" y="452" width="80" height="10" rx="5" fill="#D97F66" opacity="0.45"/>
+  <rect x="260" y="468" width="86" height="10" rx="5" fill="#E9D894" opacity="0.45"/>
+  <rect x="408" y="454" width="76" height="10" rx="5" fill="#FAF7F0" opacity="0.35"/>
+  <rect x="550" y="472" width="80" height="10" rx="5" fill="#EAC6BD" opacity="0.42"/>
+  <!-- Little wooden rowboat -->
+  <path d="M295 518 Q365 552 435 518 L415 546 Q365 562 315 546 Z" fill="#D97F66"/>
+  <line x1="365" y1="518" x2="365" y2="480" stroke="#FAF7F0" stroke-width="3"/>
+  <path d="M367 482 L398 510 L367 510 Z" fill="#FAF7F0"/>
+  <!-- Gentle wave lines -->
+  <path d="M60 510 Q110 500 160 510" stroke="#FAF7F0" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+  <path d="M560 530 Q620 520 680 530" stroke="#FAF7F0" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+</svg>

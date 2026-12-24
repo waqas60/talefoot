@@ -300,6 +300,267 @@ export const SEED_TRAILS: SeedTrail[] = [
       },
     ],
   },
+  {
+    slug: "marrakech-spice-courtyards",
+    title: "Spice Smoke & Courtyard Music",
+    subtitle: "Warm keyhole arches, mint tea steam, and quiet pauses off the souk.",
+    description:
+      "A sensory sample trail weaving between bustling public market lanes and tucked-away shade in Marrakech's Old Medina. Pause beside tiled fountains to hear how sound drops from lively chatter to gentle water in ten steps.",
+    category: "Food and culture",
+    locationName: "Old Medina, Marrakech",
+    country: "Morocco",
+    coverImageUrl: "/images/postcard-market.svg",
+    coverAlt: "Vintage illustrated travel postcard of a warm terracotta archway, brass lantern, striped awnings, and spice cones in Marrakech",
+    estimatedMinutes: 35,
+    difficulty: "Easy stroll",
+    status: "published",
+    audioOrigin: "sample_narration",
+    creatorName: "Talefoot Demo Guide",
+    creatorRoleLabel: "Sample trail · editorial preview",
+    isDemoSeed: true,
+    centerLat: 31.6295,
+    centerLng: -7.9811,
+    stickerColor: "pink",
+    checkpoints: [
+      {
+        order: 1,
+        title: "Rahba Kedima Spice Square",
+        description:
+          "Stand near the outer edge of the sunlit spice square where woven baskets hold turmeric, saffron threads, and dried rosebuds.",
+        locationLabel: "Rahba Kedima Public Square",
+        lat: 31.6305,
+        lng: -7.9873,
+        audioDurationSeconds: 54,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Take a slow breath before you look down at the colors. Warm cumin hits first, then orange blossom and crushed mint leaves rising out of a wicker basket nearby. Above the square, woven reed slats filter the desert glare into amber stripes across the lime-plastered walls.",
+        transcript:
+          "Take a slow breath before you look down at the colors. Warm cumin hits first, then orange blossom and crushed mint leaves rising out of a wicker basket nearby. Above the square, woven reed slats filter the desert glare into amber stripes across the lime-plastered walls.",
+        challenge: {
+          kind: "observation",
+          prompt: "Notice three distinct warm colors piled into cone shapes on a single stall without blocking the walkway.",
+          hint: "Look for ochre, terracotta, and soft petal pink side by side.",
+        },
+      },
+      {
+        order: 2,
+        title: "The Cedar Canopy Turn",
+        description:
+          "Pause where the public lane dips beneath wooden lattice shading and notice the sudden drop in both temperature and street echo.",
+        locationLabel: "Souk Semmarine Edge",
+        lat: 31.6292,
+        lng: -7.9854,
+        audioDurationSeconds: 48,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Cities built for afternoon sun understand sound and shade as one material. Stepping beneath slatted timber softens the light into moving ribbons and turns urgent market footsteps into a rhythmic hush. Notice the tiny brass lanterns dangling above eye level, waiting for dusk to turn them into stars.",
+        transcript:
+          "Cities built for afternoon sun understand sound and shade as one material. Stepping beneath slatted timber softens the light into moving ribbons and turns urgent market footsteps into a rhythmic hush. Notice the tiny brass lanterns dangling above eye level, waiting for dusk to turn them into stars.",
+        challenge: {
+          kind: "question",
+          prompt: "Which sounds fade first when you step under the shaded canopy?",
+          hint: "Listen to open-air echoes versus close handcraft tapping.",
+        },
+      },
+      {
+        order: 3,
+        title: "Mint Tea Lantern Corner",
+        description:
+          "Close the trail at a public square edge where late afternoon light hits coral walls and tea glasses clink softly against hammered trays.",
+        locationLabel: "Place des Épices Terrace",
+        lat: 31.6301,
+        lng: -7.9866,
+        audioDurationSeconds: 51,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Listen for the high arc of hot tea hitting glass — a small everyday performance that turns a quick break into an invitation to linger. The best audio stories aren't speeches about history; they are tiny reminders to sit down and notice where you actually are.",
+        transcript:
+          "Listen for the high arc of hot tea hitting glass — a small everyday performance that turns a quick break into an invitation to linger. The best audio stories aren't speeches about history; they are tiny reminders to sit down and notice where you actually are.",
+        challenge: {
+          kind: "observation",
+          prompt: "Spot a painted geometric tile border tucked beneath a doorway or fountain rim.",
+          hint: "Check the lower walls near quieter corners off the main path.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "bryggen-painted-wharf",
+    title: "Tide Pools & Painted Boathouses",
+    subtitle: "Pine planks, harbor salt, and pastel timber gables along the fjord.",
+    description:
+      "A crisp coastal sample walk along the public wooden wharf in Bergen. Listen to how rain-darkened pine creaks gently underfoot while painted merchant fronts mirror back in shifting fjord water.",
+    category: "History",
+    locationName: "Bryggen Wharf, Bergen",
+    country: "Norway",
+    coverImageUrl: "/images/postcard-harbor.svg",
+    coverAlt: "Vintage illustrated travel postcard of colorful Nordic gabled boathouses along a calm fjord wharf with a wooden sailboat",
+    estimatedMinutes: 25,
+    difficulty: "Easy stroll",
+    status: "published",
+    audioOrigin: "sample_narration",
+    creatorName: "Talefoot Demo Guide",
+    creatorRoleLabel: "Sample trail · editorial preview",
+    isDemoSeed: true,
+    centerLat: 60.3971,
+    centerLng: 5.3245,
+    stickerColor: "forest",
+    checkpoints: [
+      {
+        order: 1,
+        title: "Timber Gables by the Quay",
+        description:
+          "Stand safely back from the open harbor edge where coral, butter-yellow, and cream facades lean slightly together against coastal winds.",
+        locationLabel: "Bryggen Public Promenade",
+        lat: 60.3972,
+        lng: 5.3239,
+        audioDurationSeconds: 52,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Look closely at the rooflines along the quay — almost none of them sit perfectly straight anymore. Centuries of sea air, rain, and soft harbor timber have let each building settle into its own quiet posture. Notice how the colors feel brighter precisely because Nordic clouds soften every shadow.",
+        transcript:
+          "Look closely at the rooflines along the quay — almost none of them sit perfectly straight anymore. Centuries of sea air, rain, and soft harbor timber have let each building settle into its own quiet posture. Notice how the colors feel brighter precisely because Nordic clouds soften every shadow.",
+        challenge: {
+          kind: "observation",
+          prompt: "Count how many different painted gable colors line your view across the wharf.",
+          hint: "Include cream, coral, butter yellow, and muted green.",
+        },
+      },
+      {
+        order: 2,
+        title: "The Creaking Plank Alley",
+        description:
+          "Step into the public wooden passageway between timber houses where footsteps resonate like soft drums above old stone drainage lines.",
+        locationLabel: "Bryggen Timber Passage",
+        lat: 60.3976,
+        lng: 5.3248,
+        audioDurationSeconds: 47,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Walk slowly and listen to the wood beneath your shoes. Each plank carries a faint smell of tar, cedar, and cool damp air blowing off the mountain behind the wharf. Imagine sailors and merchants carrying rope and crates through these exact corridors when wooden hulls crowded the harbor.",
+        transcript:
+          "Walk slowly and listen to the wood beneath your shoes. Each plank carries a faint smell of tar, cedar, and cool damp air blowing off the mountain behind the wharf. Imagine sailors and merchants carrying rope and crates through these exact corridors when wooden hulls crowded the harbor.",
+        challenge: {
+          kind: "question",
+          prompt: "Does this wooden passage feel warmer, quieter, or windier than the open quay?",
+          hint: "Pause for a breath inside the sheltered courtyard edge.",
+        },
+      },
+      {
+        order: 3,
+        title: "Fjord Mirror Overlook",
+        description:
+          "Return to the sunny southern bench along the harbor basin to watch small boats ripple the reflections of the painted gables.",
+        locationLabel: "Vågen Harbor Edge",
+        lat: 60.3959,
+        lng: 5.3256,
+        audioDurationSeconds: 49,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "When wind drops for a minute, the harbor doubles every building in pastel ribbons across the dark water. Even on drizzly afternoons, the reflection turns gray ripples into a moving watercolor painting. That contrast — salt water below, warm timber beside you — is what lingers longest after you leave.",
+        transcript:
+          "When wind drops for a minute, the harbor doubles every building in pastel ribbons across the dark water. Even on drizzly afternoons, the reflection turns gray ripples into a moving watercolor painting. That contrast — salt water below, warm timber beside you — is what lingers longest after you leave.",
+        challenge: {
+          kind: "observation",
+          prompt: "Watch the water for ten seconds: are the gable reflections sharp ribbons or drifting ripples?",
+          hint: "Look just beside the nearest moored boat hull.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "retiro-golden-arches",
+    title: "Golden Hour Under the Arches",
+    subtitle: "Rowboats, lime colonnades, and warm late-afternoon light in Madrid.",
+    description:
+      "A relaxed sample photography walk circling public lakeside paths in El Retiro Park. Built for pausing along shaded stone steps as rowboats drift across sunlit water turning lavender toward dusk.",
+    category: "Photography spots",
+    locationName: "El Retiro Park, Madrid",
+    country: "Spain",
+    coverImageUrl: "/images/postcard-park.svg",
+    coverAlt: "Vintage illustrated travel postcard of curved sunlit park colonnade arches overlooking a lavender reflecting pond with two rowboats",
+    estimatedMinutes: 30,
+    difficulty: "Easy stroll",
+    status: "published",
+    audioOrigin: "sample_narration",
+    creatorName: "Talefoot Demo Guide",
+    creatorRoleLabel: "Sample trail · editorial preview",
+    isDemoSeed: true,
+    centerLat: 40.4153,
+    centerLng: -3.6844,
+    stickerColor: "lavender",
+    checkpoints: [
+      {
+        order: 1,
+        title: "Colonnade Arch Shadows",
+        description:
+          "Begin along the wide public promenade facing the curved limestone arches as late sun stretches pale shadows across the steps.",
+        locationLabel: "Estanque Grande Promenade",
+        lat: 40.4173,
+        lng: -3.6836,
+        audioDurationSeconds: 50,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Arrive an hour before sunset and watch how the stone shifts from crisp white to warm honey. Between each column, triangles of shade frame glimpses of people leaning on railings, laughing from rowboats, or quietly sketching in spiral notebooks. Great travel frames rarely need crowds cleared — the gentle life inside them tells the real story.",
+        transcript:
+          "Arrive an hour before sunset and watch how the stone shifts from crisp white to warm honey. Between each column, triangles of shade frame glimpses of people leaning on railings, laughing from rowboats, or quietly sketching in spiral notebooks. Great travel frames rarely need crowds cleared — the gentle life inside them tells the real story.",
+        challenge: {
+          kind: "observation",
+          prompt: "Line up two repeating shadows or arches from where you stand to create natural depth.",
+          hint: "Step a little off center from the main staircase.",
+        },
+      },
+      {
+        order: 2,
+        title: "Oar Splash & Plane Trees",
+        description:
+          "Wander under the canopy on the western public bank where dappled leaves cool the path and wooden oars dip in steady cadence.",
+        locationLabel: "Western Lakeside Walk",
+        lat: 40.417,
+        lng: -3.6852,
+        audioDurationSeconds: 45,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Across the water, voices travel farther and softer than they do on city avenues. Listen for the muffled hollow clack of an oar against a wooden gunwale, followed by quiet birdsong circling the tops of the plane trees. It feels like the whole city exhales right around this pond.",
+        transcript:
+          "Across the water, voices travel farther and softer than they do on city avenues. Listen for the muffled hollow clack of an oar against a wooden gunwale, followed by quiet birdsong circling the tops of the plane trees. It feels like the whole city exhales right around this pond.",
+        challenge: {
+          kind: "question",
+          prompt: "If you named this exact hour as a color, what would you call it?",
+          hint: "Compare the sunlit stone against the lavender tint on the pond.",
+        },
+      },
+      {
+        order: 3,
+        title: "Southern Steps Dusk Mirror",
+        description:
+          "Wrap up along the broad public shoreline steps as golden sky reflects straight across the pool beside moored boats.",
+        locationLabel: "Southern Pond Steps",
+        lat: 40.4161,
+        lng: -3.6844,
+        audioDurationSeconds: 48,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Pause on the wide upper step and wait sixty seconds as the sky softens from butter gold to dusty coral. Even without taking a single photo, this kind of ending stays tucked in memory like a warm postcard. When you head home, think about which neighborhood corner deserves its own golden-hour voice note.",
+        transcript:
+          "Pause on the wide upper step and wait sixty seconds as the sky softens from butter gold to dusty coral. Even without taking a single photo, this kind of ending stays tucked in memory like a warm postcard. When you head home, think about which neighborhood corner deserves its own golden-hour voice note.",
+        challenge: {
+          kind: "observation",
+          prompt: "Find the brightest reflection ripple touching a moored boat or staircase edge.",
+          hint: "Look low across the water directly opposite the western sky.",
+        },
+      },
+    ],
+  },
 ];
 
 export function buildSeedTrailDTOs(): TrailDetailDTO[] {
