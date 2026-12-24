@@ -30,12 +30,17 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#E9D894",
-              fontSize: 28,
-              fontWeight: 700,
             }}
           >
-            ◉
+            <div
+              style={{
+                width: 22,
+                height: 22,
+                borderRadius: 999,
+                backgroundColor: "#D97F66",
+                border: "4px solid #FAF7F0",
+              }}
+            />
           </div>
           <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: "-0.02em" }}>
             talefoot
