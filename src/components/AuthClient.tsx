@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, Mail, User } from "lucide-react";
+import { Lock, User } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 
 export function AuthClient({
@@ -15,15 +15,15 @@ export function AuthClient({
   nextPath?: string;
   onAuthenticate?: (payload: {
     mode: "signIn" | "signUp";
-    email: string;
+    username: string;
     password: string;
-    name?: string;
+    displayName?: string;
   }) => Promise<void>;
 }) {
   const router = useRouter();
   const [mode, setMode] = useState<"signIn" | "signUp">("signIn");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
+  const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -31,8 +31,13 @@ export function AuthClient({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!email.trim() || !password) {
-      setError("Enter both your email and password.");
+    const cleanedUser = username.trim();
+    if (cleanedUser.length < 3) {
+      setError("Use a username with at least 3 characters (letters, numbers, underscores, or hyphens).");
+      return;
+    }
+    if (!password) {
+      setError("Enter your password.");
       return;
     }
     if (mode === "signUp" && password.length < 8) {
@@ -46,7 +51,12 @@ export function AuthClient({
 
     setLoading(true);
     try {
-      await onAuthenticate({ mode, email: email.trim(), password, name: name.trim() || undefined });
+      await onAuthenticate({
+        mode,
+        username: cleanedUser,
+        password,
+        displayName: displayName.trim() || cleanedUser,
+      });
       router.push(nextPath);
     } catch (err) {
       setError(
@@ -68,7 +78,7 @@ export function AuthClient({
             {mode === "signIn" ? "Welcome back" : "Start sharing stories"}
           </h1>
           <p className="mt-2 text-sm text-[#525D50]">
-            Sign in to create trails, record audio, save favorites, and track your exploration progress across devices.
+            Sign in with Convex Auth to create trails, record audio, save favorites, and sync your exploration progress.
           </p>
         </div>
 
@@ -83,42 +93,41 @@ export function AuthClient({
         )}
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          {mode === "signUp" && (
-            <div>
-              <label htmlFor="auth-name" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
-                Display name
-              </label>
-              <div className="relative mt-1">
-                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6F786C]" aria-hidden="true" />
-                <input
-                  id="auth-name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="How you'll be credited on trails"
-                  className="w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] py-2.5 pl-10 pr-4 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
-                />
-              </div>
-            </div>
-          )}
-
           <div>
-            <label htmlFor="auth-email" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
-              Email
+            <label htmlFor="auth-username" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+              Username
             </label>
             <div className="relative mt-1">
-              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6F786C]" aria-hidden="true" />
+              <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6F786C]" aria-hidden="true" />
               <input
-                id="auth-email"
-                type="email"
+                id="auth-username"
+                name="username"
+                type="text"
+                autoComplete="username"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="e.g., maya_walks"
                 className="w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] py-2.5 pl-10 pr-4 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
               />
             </div>
           </div>
+
+          {mode === "signUp" && (
+            <div>
+              <label htmlFor="auth-display-name" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+                Display name (optional)
+              </label>
+              <input
+                id="auth-display-name"
+                type="text"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder="How you'll be credited on trails"
+                className="mt-1 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+              />
+            </div>
+          )}
 
           <div>
             <label htmlFor="auth-password" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
@@ -128,7 +137,9 @@ export function AuthClient({
               <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6F786C]" aria-hidden="true" />
               <input
                 id="auth-password"
+                name="password"
                 type="password"
+                autoComplete={mode === "signIn" ? "current-password" : "new-password"}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
