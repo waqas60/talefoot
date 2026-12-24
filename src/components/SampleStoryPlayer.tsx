@@ -42,16 +42,19 @@ export function AudioStoryPlayer({
 
   // Stop playback when story changes
   useEffect(() => {
-    setPlaying(false);
-    setCurrentTime(0);
-    setTotalDuration(Math.max(1, durationSeconds || 45));
-    setNotice(null);
     stopSampleNarration();
     if (timerRef.current !== null) {
       window.clearInterval(timerRef.current);
       timerRef.current = null;
     }
+    const id = window.setTimeout(() => {
+      setPlaying(false);
+      setCurrentTime(0);
+      setTotalDuration(Math.max(1, durationSeconds || 45));
+      setNotice(null);
+    }, 0);
     return () => {
+      window.clearTimeout(id);
       stopSampleNarration();
       if (timerRef.current !== null) {
         window.clearInterval(timerRef.current);

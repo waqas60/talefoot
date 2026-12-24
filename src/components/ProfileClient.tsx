@@ -38,20 +38,21 @@ export function ProfileClient({
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    setDraftName(userName ?? "");
-    setDraftBio(userBio ?? "");
-  }, [userName, userBio]);
-
-  useEffect(() => {
-    if (!isAuthenticated) {
+    if (isAuthenticated) return;
+    const id = window.setTimeout(() => {
       const bm = new Set(loadLocalBookmarks());
       setLocalSaved(allTrails.filter((t) => bm.has(t.slug)));
       const done = allTrails.filter((t) => {
         const p = loadLocalProgress(t.slug);
-        return p.completedAt || (t.checkpoints.length > 0 && p.completedCheckpointIds.length >= t.checkpoints.length);
+        return (
+          p.completedAt ||
+          (t.checkpoints.length > 0 &&
+            p.completedCheckpointIds.length >= t.checkpoints.length)
+        );
       });
       setLocalCompleted(done);
-    }
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [isAuthenticated, allTrails]);
 
   const effectiveSaved = isAuthenticated ? savedTrails : localSaved;
@@ -102,7 +103,13 @@ export function ProfileClient({
               <>
                 <button
                   type="button"
-                  onClick={() => setEditing((v) => !v)}
+                  onClick={() => {
+                    if (!editing) {
+                      setDraftName(userName ?? "");
+                      setDraftBio(userBio ?? "");
+                    }
+                    setEditing((v) => !v);
+                  }}
                   className="rounded-full border border-[#202820]/20 bg-[#F5F1E8] px-4 py-2 text-xs font-semibold text-[#202820] hover:bg-[#EDE7D9]"
                 >
                   {editing ? "Cancel edit" : "Edit profile"}

@@ -62,15 +62,18 @@ export function TrailDetailClient({
   );
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      setBookmarked(loadLocalBookmarks().includes(trail.slug));
-      setReacted(loadLocalReactions().includes(trail.slug));
-    } else {
-      setBookmarked(initialBookmarked);
-      setReacted(initialReacted);
-    }
-    const local = loadLocalProgress(trail.slug);
-    setCompletedIds(local.completedCheckpointIds);
+    const id = window.setTimeout(() => {
+      if (!isAuthenticated) {
+        setBookmarked(loadLocalBookmarks().includes(trail.slug));
+        setReacted(loadLocalReactions().includes(trail.slug));
+      } else {
+        setBookmarked(initialBookmarked);
+        setReacted(initialReacted);
+      }
+      const local = loadLocalProgress(trail.slug);
+      setCompletedIds(local.completedCheckpointIds);
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [isAuthenticated, initialBookmarked, initialReacted, trail.slug]);
 
   const catStyle = CATEGORY_STICKER_STYLES[trail.category];

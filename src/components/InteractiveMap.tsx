@@ -62,8 +62,10 @@ export function InteractiveMap({
   const onMarkerClickRef = useRef(onMarkerClick);
   const onMapClickRef = useRef(onMapClick);
 
-  onMarkerClickRef.current = onMarkerClick;
-  onMapClickRef.current = onMapClick;
+  useEffect(() => {
+    onMarkerClickRef.current = onMarkerClick;
+    onMapClickRef.current = onMapClick;
+  }, [onMarkerClick, onMapClick]);
 
   const markerKey = useMemo(
     () =>

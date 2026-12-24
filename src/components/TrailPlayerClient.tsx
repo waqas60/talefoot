@@ -57,22 +57,25 @@ export function TrailPlayerClient({
   const checkpoint = trail.checkpoints[currentIndex] ?? trail.checkpoints[0];
 
   useEffect(() => {
-    const local = loadLocalProgress(trail.slug);
-    setCompletedIds((prev) =>
-      prev.length > 0 ? prev : local.completedCheckpointIds
-    );
-    setChallengeNotes((prev) =>
-      Object.keys(prev).length > 0 ? prev : local.challengeNotes
-    );
-    if (local.unlockedCheckpointIds.length > 0) {
-      setUnlockedIds(local.unlockedCheckpointIds);
-    }
-    if (
-      local.currentCheckpointIndex >= 0 &&
-      local.currentCheckpointIndex < trail.checkpoints.length
-    ) {
-      setCurrentIndex(local.currentCheckpointIndex);
-    }
+    const id = window.setTimeout(() => {
+      const local = loadLocalProgress(trail.slug);
+      setCompletedIds((prev) =>
+        prev.length > 0 ? prev : local.completedCheckpointIds
+      );
+      setChallengeNotes((prev) =>
+        Object.keys(prev).length > 0 ? prev : local.challengeNotes
+      );
+      if (local.unlockedCheckpointIds.length > 0) {
+        setUnlockedIds(local.unlockedCheckpointIds);
+      }
+      if (
+        local.currentCheckpointIndex >= 0 &&
+        local.currentCheckpointIndex < trail.checkpoints.length
+      ) {
+        setCurrentIndex(local.currentCheckpointIndex);
+      }
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [trail.slug, trail.checkpoints.length]);
 
   const persistLocal = (next: {
