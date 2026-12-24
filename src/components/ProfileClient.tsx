@@ -1,0 +1,230 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { Bookmark, CheckCircle2, LogOut, Mic, Plus } from "lucide-react";
+import { loadLocalBookmarks, loadLocalProgress } from "@/lib/local-progress";
+import type { TrailDetailDTO } from "@/lib/types";
+import { TrailCard } from "./TrailCard";
+
+export function ProfileClient({
+  isAuthenticated,
+  userName,
+  userBio,
+  userRole,
+  allTrails,
+  createdTrails,
+  savedTrails,
+  completedSlugs,
+  onUpdateBio,
+  onSignOut,
+}: {
+  isAuthenticated: boolean;
+  userName?: string | null;
+  userBio?: string | null;
+  userRole?: string | null;
+  allTrails: TrailDetailDTO[];
+  createdTrails: TrailDetailDTO[];
+  savedTrails: TrailDetailDTO[];
+  completedSlugs: string[];
+  onUpdateBio?: (name: string, bio: string) => Promise<void>;
+  onSignOut?: () => Promise<void>;
+}) {
+  const [localSaved, setLocalSaved] = useState<TrailDetailDTO[]>([]);
+  const [localCompleted, setLocalCompleted] = useState<TrailDetailDTO[]>([]);
+  const [editing, setEditing] = useState(false);
+  const [draftName, setDraftName] = useState(userName ?? "");
+  const [draftBio, setDraftBio] = useState(userBio ?? "");
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    setDraftName(userName ?? "");
+    setDraftBio(userBio ?? "");
+  }, [userName, userBio]);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      const bm = new Set(loadLocalBookmarks());
+      setLocalSaved(allTrails.filter((t) => bm.has(t.slug)));
+      const done = allTrails.filter((t) => {
+        const p = loadLocalProgress(t.slug);
+        return p.completedAt || (t.checkpoints.length > 0 && p.completedCheckpointIds.length >= t.checkpoints.length);
+      });
+      setLocalCompleted(done);
+    }
+  }, [isAuthenticated, allTrails]);
+
+  const effectiveSaved = isAuthenticated ? savedTrails : localSaved;
+  const effectiveCompleted = isAuthenticated
+    ? allTrails.filter((t) => completedSlugs.includes(t.slug))
+    : localCompleted;
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!onUpdateBio) return;
+    await onUpdateBio(draftName.trim() || "Explorer", draftBio.trim());
+    setEditing(false);
+    setSaveMessage("Profile updated.");
+    window.setTimeout(() => setSaveMessage(null), 2500);
+  };
+
+  return (
+    <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14 space-y-12">
+      {/* Header card */}
+      <section className="postcard rounded-3xl p-6 sm:p-8">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#435C46] font-serif text-2xl font-semibold text-[#FAF7F0]">
+              {(userName || "E").charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#202820]">
+                {isAuthenticated ? userName || "Explorer" : "Guest Explorer"}
+              </h1>
+              <p className="mt-1 text-sm text-[#525D50]">
+                {isAuthenticated
+                  ? userBio || "Add a short note about the places and stories you love."
+                  : "Browsing locally in demo mode. Saved trails and progress live in this browser until you sign in."}
+              </p>
+              {userRole === "admin" && (
+                <Link
+                  href="/admin"
+                  className="mt-2 inline-block rounded-full bg-[#C9C1D9] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#202820]"
+                >
+                  Admin · Open moderation queue →
+                </Link>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5">
+            {isAuthenticated ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setEditing((v) => !v)}
+                  className="rounded-full border border-[#202820]/20 bg-[#F5F1E8] px-4 py-2 text-xs font-semibold text-[#202820] hover:bg-[#EDE7D9]"
+                >
+                  {editing ? "Cancel edit" : "Edit profile"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSignOut?.()}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#202820]/20 px-4 py-2 text-xs font-semibold text-[#525D50] hover:bg-[#EDE7D9]"
+                >
+                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <Link
+                href="/auth"
+                className="rounded-full bg-[#202820] px-5 py-2.5 text-xs font-semibold text-[#FAF7F0] hover:bg-[#435C46]"
+              >
+                Sign in / Create account
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {editing && (
+          <form onSubmit={handleSaveProfile} className="mt-6 grid gap-3 border-t border-dashed border-[#202820]/15 pt-5 sm:grid-cols-2">
+            <input
+              value={draftName}
+              onChange={(e) => setDraftName(e.target.value)}
+              placeholder="Display name"
+              className="rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-3.5 py-2 text-sm text-[#202820]"
+            />
+            <input
+              value={draftBio}
+              onChange={(e) => setDraftBio(e.target.value)}
+              placeholder="Short biography"
+              className="rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-3.5 py-2 text-sm text-[#202820]"
+            />
+            <div className="sm:col-span-2 flex justify-end">
+              <button
+                type="submit"
+                className="rounded-full bg-[#435C46] px-5 py-2 text-xs font-semibold text-[#FAF7F0]"
+              >
+                Save profile
+              </button>
+            </div>
+          </form>
+        )}
+
+        {saveMessage && (
+          <p className="mt-4 text-xs font-medium text-[#435C46]">{saveMessage}</p>
+        )}
+      </section>
+
+      {/* Created trails */}
+      <section>
+        <div className="flex items-center justify-between">
+          <h2 className="inline-flex items-center gap-2 font-serif text-2xl font-semibold text-[#202820]">
+            <Mic className="h-5 w-5 text-[#D97F66]" aria-hidden="true" />
+            Trails you created
+          </h2>
+          <Link
+            href="/create"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#D97F66] px-4 py-2 text-xs font-semibold text-[#FAF7F0] hover:bg-[#b95f47]"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            New trail
+          </Link>
+        </div>
+
+        {createdTrails.length === 0 ? (
+          <p className="mt-4 rounded-2xl border border-dashed border-[#202820]/18 bg-[#FAF7F0] p-8 text-center text-sm text-[#525D50]">
+            {isAuthenticated
+              ? "You haven't created a trail yet. Pick two or three corners of your neighborhood and record your first story."
+              : "Sign in to create and publish your own audio trails."}
+          </p>
+        ) : (
+          <div className="mt-5 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {createdTrails.map((trail) => (
+              <TrailCard key={trail.id} trail={trail} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Saved trails */}
+      <section>
+        <h2 className="inline-flex items-center gap-2 font-serif text-2xl font-semibold text-[#202820]">
+          <Bookmark className="h-5 w-5 text-[#435C46]" aria-hidden="true" />
+          Saved trails
+        </h2>
+        {effectiveSaved.length === 0 ? (
+          <p className="mt-4 rounded-2xl border border-dashed border-[#202820]/18 bg-[#FAF7F0] p-8 text-center text-sm text-[#525D50]">
+            Bookmark any trail from its detail page to find it here later.
+          </p>
+        ) : (
+          <div className="mt-5 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {effectiveSaved.map((trail) => (
+              <TrailCard key={trail.id} trail={trail} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Completed trails */}
+      <section>
+        <h2 className="inline-flex items-center gap-2 font-serif text-2xl font-semibold text-[#202820]">
+          <CheckCircle2 className="h-5 w-5 text-[#435C46]" aria-hidden="true" />
+          Completed trails
+        </h2>
+        {effectiveCompleted.length === 0 ? (
+          <p className="mt-4 rounded-2xl border border-dashed border-[#202820]/18 bg-[#FAF7F0] p-8 text-center text-sm text-[#525D50]">
+            Finish every checkpoint on a trail to add it to your listening journal.
+          </p>
+        ) : (
+          <div className="mt-5 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {effectiveCompleted.map((trail) => (
+              <TrailCard key={trail.id} trail={trail} />
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
