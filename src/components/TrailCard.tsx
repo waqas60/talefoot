@@ -71,9 +71,9 @@ export function TrailCard({
         </span>
 
         {/* Location pin tag on photo */}
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#FAF7F0]/92 px-2.5 py-1 text-xs font-medium text-[#202820] backdrop-blur-sm">
-          <MapPin className="h-3 w-3 text-[#D97F66]" aria-hidden="true" />
-          {trail.locationName}
+        <span className="absolute bottom-3 left-3 inline-flex max-w-[calc(100%-96px)] items-center gap-1 rounded-full bg-[#FAF7F0]/92 px-2.5 py-1 text-xs font-medium text-[#202820] backdrop-blur-sm">
+          <MapPin className="h-3 w-3 shrink-0 text-[#D97F66]" aria-hidden="true" />
+          <span className="truncate">{trail.locationName}</span>
         </span>
 
         {/* Stops stamp */}

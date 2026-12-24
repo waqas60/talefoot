@@ -116,11 +116,18 @@ export function AudioStoryPlayer({
     }
 
     setPlaying(true);
+    const startedAt = Date.now();
     const usedSpeech = isSpeechSynthesisAvailable()
       ? playSampleNarration({
           text: narrationScript,
           volume: muted ? 0 : volume,
           onEnd: () => {
+            // Some browsers without voices fire onEnd immediately (< 600ms).
+            // Only finish playback early if natural narration genuinely played.
+            if (Date.now() - startedAt < 600) {
+              setNotice("Browser voice unavailable here — following timed sample reading mode.");
+              return;
+            }
             setPlaying(false);
             setCurrentTime(totalDuration);
             if (timerRef.current !== null) {
@@ -208,8 +215,8 @@ export function AudioStoryPlayer({
       </div>
 
       {/* Scrubber & volume */}
-      <div className={cn("flex items-center gap-3", compact ? "mt-3" : "mt-4")}>
-        <span className="font-mono text-[11px] text-[#525D50] w-9 tabular-nums">
+      <div className={cn("flex min-w-0 items-center gap-2.5 sm:gap-3", compact ? "mt-3" : "mt-4")}>
+        <span className="font-mono text-[11px] text-[#525D50] w-9 shrink-0 tabular-nums">
           {formatAudioTime(currentTime)}
         </span>
         <input
@@ -220,9 +227,9 @@ export function AudioStoryPlayer({
           value={Math.min(currentTime, totalDuration)}
           onChange={(e) => handleSeek(Number(e.target.value))}
           aria-label="Audio playback progress"
-          className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-[#EDE7D9] accent-[#D97F66]"
+          className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-[#EDE7D9] accent-[#D97F66]"
         />
-        <span className="font-mono text-[11px] text-[#525D50] w-9 text-right tabular-nums">
+        <span className="font-mono text-[11px] text-[#525D50] w-9 shrink-0 text-right tabular-nums">
           {formatAudioTime(totalDuration)}
         </span>
 

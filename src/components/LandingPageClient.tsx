@@ -28,9 +28,9 @@ import { AudioOriginBadge } from "./AudioOriginBadge";
 import { SafetyNote } from "./SafetyNote";
 
 const STICKER_POSITIONS = [
-  "left-[8%] top-[18%] -rotate-3",
-  "right-[10%] top-[38%] rotate-2",
-  "left-[24%] bottom-[16%] -rotate-2",
+  "left-[6%] top-[10%] -rotate-3",
+  "right-[6%] top-[28%] rotate-2",
+  "right-[8%] bottom-[16%] -rotate-2 hidden sm:flex",
 ];
 
 const STICKER_COLORS = {
@@ -88,10 +88,10 @@ export function LandingPageClient({
   return (
     <main className="overflow-x-clip">
       {/* HERO — Unmapped editorial typography + My Bali Map interactive stickers */}
-      <section className="relative mx-auto max-w-6xl px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.06fr_1fr] lg:gap-10">
+      <section className="relative mx-auto max-w-6xl overflow-x-clip px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.06fr_1fr] lg:gap-10">
           {/* Editorial copy */}
-          <div className="relative z-10">
+          <div className="relative z-10 min-w-0 w-full">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -194,7 +194,7 @@ export function LandingPageClient({
           </div>
 
           {/* Layered photographic journal + interactive illustrated map stickers */}
-          <div className="relative">
+          <div className="relative min-w-0 w-full">
             {/* Soft background scrapbook card */}
             <div
               aria-hidden="true"
@@ -218,7 +218,7 @@ export function LandingPageClient({
                   aria-hidden="true"
                 >
                   <path
-                    d="M72 88 C 165 65, 215 168, 304 146 C 270 218, 198 210, 146 250"
+                    d="M72 58 C 180 42, 260 88, 326 112 C 350 156, 332 204, 306 232"
                     stroke="#FAF7F0"
                     strokeWidth="3"
                     strokeLinecap="round"
@@ -320,7 +320,7 @@ export function LandingPageClient({
           </p>
         )}
 
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
+        <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {featuredTrails.map((trail, idx) => (
             <TrailCard
               key={trail.id}

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as LeafletMap, Marker as LeafletMarker, Polyline as LeafletPolyline } from "leaflet";
 import { cn } from "@/lib/utils";
 
@@ -59,6 +59,7 @@ export function InteractiveMap({
   const markerLayerRef = useRef<LeafletMarker[]>([]);
   const polylineRef = useRef<LeafletPolyline | null>(null);
   const userMarkerRef = useRef<LeafletMarker | null>(null);
+  const [mapReady, setMapReady] = useState(false);
   const onMarkerClickRef = useRef(onMarkerClick);
   const onMapClickRef = useRef(onMapClick);
 
@@ -120,6 +121,7 @@ export function InteractiveMap({
       });
 
       mapRef.current = map;
+      setMapReady(true);
 
       // Trigger layout resize once CSS finishes attaching
       window.setTimeout(() => {
@@ -131,6 +133,7 @@ export function InteractiveMap({
 
     return () => {
       cancelled = true;
+      setMapReady(false);
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -143,6 +146,7 @@ export function InteractiveMap({
   }, []);
 
   useEffect(() => {
+    if (!mapReady) return;
     let active = true;
 
     async function syncMarkers() {
@@ -235,16 +239,15 @@ export function InteractiveMap({
       }
     }
 
-    // Retry briefly if map finishes initializing a tick later
-    const timer = window.setTimeout(syncMarkers, 60);
+    syncMarkers();
     return () => {
       active = false;
-      window.clearTimeout(timer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [markerKey, selectedId, showRouteLine, fitBounds, zoom]);
+  }, [mapReady, markerKey, selectedId, showRouteLine, fitBounds, zoom]);
 
   useEffect(() => {
+    if (!mapReady) return;
     let active = true;
     async function syncUser() {
       const map = mapRef.current;
@@ -272,7 +275,7 @@ export function InteractiveMap({
     return () => {
       active = false;
     };
-  }, [userLocation]);
+  }, [mapReady, userLocation]);
 
   return (
     <div
