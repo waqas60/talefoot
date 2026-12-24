@@ -19,11 +19,11 @@ export function TranscriptionStatusBadge({
   className?: string;
 }) {
   const styles: Record<TranscriptionStatus, string> = {
-    waiting: "border-[#202820]/15 bg-[#EDE7D9] text-[#525D50]",
-    uploading: "border-[#7F7399]/35 bg-[#C9C1D9]/55 text-[#202820]",
-    processing: "border-[#B8A24A]/45 bg-[#E9D894]/70 text-[#202820]",
-    completed: "border-[#435C46]/35 bg-[#D2DEC8]/75 text-[#202820]",
-    failed: "border-[#B95F47]/40 bg-[#EAC6BD]/80 text-[#7A2D1D]",
+    waiting: "border-[#09090B]/15 bg-[#F4F4F5] text-[#52525B]",
+    uploading: "border-[#7F7399]/35 bg-[#F4F4F5]/55 text-[#09090B]",
+    processing: "border-[#D4D4D8]/45 bg-[#F4F4F5]/70 text-[#09090B]",
+    completed: "border-[#09090B]/35 bg-[#F0FDF4]/75 text-[#09090B]",
+    failed: "border-[#C93D1D]/40 bg-[#FFF2EE]/80 text-[#B91C1C]",
   };
 
   const Icon =
@@ -57,7 +57,7 @@ export function TranscriptionStatusBadge({
           type="button"
           onClick={onRetry}
           disabled={retrying}
-          className="inline-flex items-center gap-1 rounded-full border border-[#202820]/20 bg-[#FAF7F0] px-2.5 py-1 text-[11px] font-semibold text-[#202820] hover:bg-[#EDE7D9] disabled:opacity-50"
+          className="inline-flex items-center gap-1 rounded-full border border-[#09090B]/20 bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-semibold text-[#09090B] hover:bg-[#F4F4F5] disabled:opacity-50"
         >
           <RefreshCw className={cn("h-3 w-3", retrying && "animate-spin")} aria-hidden="true" />
           Retry
@@ -65,7 +65,7 @@ export function TranscriptionStatusBadge({
       )}
 
       {error && (
-        <p className="w-full text-xs leading-relaxed text-[#7A2D1D]">
+        <p className="w-full text-xs leading-relaxed text-[#B91C1C]">
           {error}
         </p>
       )}

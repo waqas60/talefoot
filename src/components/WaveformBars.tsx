@@ -25,7 +25,7 @@ export function WaveformBars({
         <span
           key={i}
           className={cn(
-            "w-[3px] rounded-full bg-[#D97F66] transition-transform duration-300",
+            "w-[2.5px] rounded-full bg-[#E14D2A] transition-transform duration-300",
             playing && "wave-bar",
             barClassName
           )}

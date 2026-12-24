@@ -160,7 +160,7 @@ export function AudioStoryPlayer({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-[#202820]/15 bg-[#FAF7F0] shadow-[0_14px_30px_-16px_rgba(32,40,32,0.22)]",
+        "rounded-2xl border border-[#E4E4E7] bg-white shadow-[0_8px_28px_-14px_rgba(9,9,11,0.12)]",
         compact ? "p-3.5" : "p-5",
         className
       )}
@@ -190,7 +190,7 @@ export function AudioStoryPlayer({
             onClick={togglePlay}
             aria-label={playing ? `Pause ${title}` : `Play ${title}`}
             className={cn(
-              "flex shrink-0 items-center justify-center rounded-full bg-[#202820] text-[#FAF7F0] shadow-md transition-transform hover:scale-[1.04] hover:bg-[#435C46] active:scale-[0.98]",
+              "flex shrink-0 items-center justify-center rounded-full bg-[#09090B] text-white shadow-sm transition-transform hover:scale-[1.04] hover:bg-[#E14D2A] active:scale-[0.97]",
               compact ? "h-10 w-10" : "h-12 w-12"
             )}
           >
@@ -202,11 +202,11 @@ export function AudioStoryPlayer({
           </button>
 
           <div className="min-w-0">
-            <p className={cn("font-serif font-semibold text-[#202820] truncate", compact ? "text-sm" : "text-base")}>
+            <p className={cn("font-semibold tracking-[-0.015em] text-[#09090B] truncate", compact ? "text-sm" : "text-base")}>
               {title}
             </p>
             {subtitle && (
-              <p className="text-xs text-[#525D50] truncate">{subtitle}</p>
+              <p className="text-xs text-[#71717A] truncate">{subtitle}</p>
             )}
           </div>
         </div>
@@ -227,7 +227,7 @@ export function AudioStoryPlayer({
           value={Math.min(currentTime, totalDuration)}
           onChange={(e) => handleSeek(Number(e.target.value))}
           aria-label="Audio playback progress"
-          className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-[#EDE7D9] accent-[#D97F66]"
+          className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-[#E4E4E7] accent-[#E14D2A]"
         />
         <span className="font-mono text-[11px] text-[#525D50] w-9 shrink-0 text-right tabular-nums">
           {formatAudioTime(totalDuration)}
@@ -274,7 +274,7 @@ export function AudioStoryPlayer({
       </div>
 
       {notice && (
-        <p className="mt-2 rounded-lg bg-[#EDE7D9] px-2.5 py-1.5 text-[11px] text-[#525D50]">
+        <p className="mt-2 rounded-lg bg-[#F4F4F5] px-2.5 py-1.5 text-[11px] text-[#52525B]">
           {notice}
         </p>
       )}

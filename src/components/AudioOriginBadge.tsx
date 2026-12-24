@@ -27,12 +27,12 @@ export function AudioOriginBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium tracking-wide",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium",
         isHuman
-          ? "border-[#435C46]/30 bg-[#D2DEC8]/70 text-[#202820]"
+          ? "border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]"
           : isUpload
-            ? "border-[#7F7399]/35 bg-[#C9C1D9]/65 text-[#202820]"
-            : "border-[#B8A24A]/45 bg-[#E9D894]/70 text-[#202820]",
+            ? "border-[#E4E4E7] bg-[#F4F4F5] text-[#18181B]"
+            : "border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B]",
         className
       )}
       title={

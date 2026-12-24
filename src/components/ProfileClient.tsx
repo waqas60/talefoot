@@ -75,14 +75,14 @@ export function ProfileClient({
       <section className="postcard rounded-3xl p-6 sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#435C46] font-serif text-2xl font-semibold text-[#FAF7F0]">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#09090B] font-sans font-semibold tracking-[-0.025em] text-2xl font-semibold text-[#FFFFFF]">
               {(userName || "E").charAt(0).toUpperCase()}
             </div>
             <div>
-              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#202820]">
+              <h1 className="font-sans font-semibold tracking-[-0.025em] text-2xl sm:text-3xl font-semibold text-[#09090B]">
                 {isAuthenticated ? userName || "Explorer" : "Guest Explorer"}
               </h1>
-              <p className="mt-1 text-sm text-[#525D50]">
+              <p className="mt-1 text-sm text-[#52525B]">
                 {isAuthenticated
                   ? userBio || "Add a short note about the places and stories you love."
                   : "Browsing locally in demo mode. Saved trails and progress live in this browser until you sign in."}
@@ -90,7 +90,7 @@ export function ProfileClient({
               {userRole === "admin" && (
                 <Link
                   href="/admin"
-                  className="mt-2 inline-block rounded-full bg-[#C9C1D9] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#202820]"
+                  className="mt-2 inline-block rounded-full bg-[#F4F4F5] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#09090B]"
                 >
                   Admin · Open moderation queue →
                 </Link>
@@ -110,14 +110,14 @@ export function ProfileClient({
                     }
                     setEditing((v) => !v);
                   }}
-                  className="rounded-full border border-[#202820]/20 bg-[#F5F1E8] px-4 py-2 text-xs font-semibold text-[#202820] hover:bg-[#EDE7D9]"
+                  className="rounded-full border border-[#09090B]/20 bg-[#FAFAFA] px-4 py-2 text-xs font-semibold text-[#09090B] hover:bg-[#F4F4F5]"
                 >
                   {editing ? "Cancel edit" : "Edit profile"}
                 </button>
                 <button
                   type="button"
                   onClick={() => onSignOut?.()}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#202820]/20 px-4 py-2 text-xs font-semibold text-[#525D50] hover:bg-[#EDE7D9]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#09090B]/20 px-4 py-2 text-xs font-semibold text-[#52525B] hover:bg-[#F4F4F5]"
                 >
                   <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                   Sign out
@@ -126,7 +126,7 @@ export function ProfileClient({
             ) : (
               <Link
                 href="/auth"
-                className="rounded-full bg-[#202820] px-5 py-2.5 text-xs font-semibold text-[#FAF7F0] hover:bg-[#435C46]"
+                className="rounded-full bg-[#09090B] px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#09090B]"
               >
                 Sign in / Create account
               </Link>
@@ -135,23 +135,23 @@ export function ProfileClient({
         </div>
 
         {editing && (
-          <form onSubmit={handleSaveProfile} className="mt-6 grid gap-3 border-t border-dashed border-[#202820]/15 pt-5 sm:grid-cols-2">
+          <form onSubmit={handleSaveProfile} className="mt-6 grid gap-3 border-t border-solid border-[#09090B]/15 pt-5 sm:grid-cols-2">
             <input
               value={draftName}
               onChange={(e) => setDraftName(e.target.value)}
               placeholder="Display name"
-              className="rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-3.5 py-2 text-sm text-[#202820]"
+              className="rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-3.5 py-2 text-sm text-[#09090B]"
             />
             <input
               value={draftBio}
               onChange={(e) => setDraftBio(e.target.value)}
               placeholder="Short biography"
-              className="rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-3.5 py-2 text-sm text-[#202820]"
+              className="rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-3.5 py-2 text-sm text-[#09090B]"
             />
             <div className="sm:col-span-2 flex justify-end">
               <button
                 type="submit"
-                className="rounded-full bg-[#435C46] px-5 py-2 text-xs font-semibold text-[#FAF7F0]"
+                className="rounded-full bg-[#09090B] px-5 py-2 text-xs font-semibold text-[#FFFFFF]"
               >
                 Save profile
               </button>
@@ -160,20 +160,20 @@ export function ProfileClient({
         )}
 
         {saveMessage && (
-          <p className="mt-4 text-xs font-medium text-[#435C46]">{saveMessage}</p>
+          <p className="mt-4 text-xs font-medium text-[#09090B]">{saveMessage}</p>
         )}
       </section>
 
       {/* Created trails */}
       <section>
         <div className="flex items-center justify-between">
-          <h2 className="inline-flex items-center gap-2 font-serif text-2xl font-semibold text-[#202820]">
-            <Mic className="h-5 w-5 text-[#D97F66]" aria-hidden="true" />
+          <h2 className="inline-flex items-center gap-2 font-sans font-semibold tracking-[-0.025em] text-2xl font-semibold text-[#09090B]">
+            <Mic className="h-5 w-5 text-[#E14D2A]" aria-hidden="true" />
             Trails you created
           </h2>
           <Link
             href="/create"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#D97F66] px-4 py-2 text-xs font-semibold text-[#FAF7F0] hover:bg-[#b95f47]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#E14D2A] px-4 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#C93D1D]"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             New trail
@@ -181,7 +181,7 @@ export function ProfileClient({
         </div>
 
         {createdTrails.length === 0 ? (
-          <p className="mt-4 rounded-2xl border border-dashed border-[#202820]/18 bg-[#FAF7F0] p-8 text-center text-sm text-[#525D50]">
+          <p className="mt-4 rounded-2xl border border-solid border-[#09090B]/18 bg-[#FFFFFF] p-8 text-center text-sm text-[#52525B]">
             {isAuthenticated
               ? "You haven't created a trail yet. Pick two or three corners of your neighborhood and record your first story."
               : "Sign in to create and publish your own audio trails."}
@@ -197,12 +197,12 @@ export function ProfileClient({
 
       {/* Saved trails */}
       <section>
-        <h2 className="inline-flex items-center gap-2 font-serif text-2xl font-semibold text-[#202820]">
-          <Bookmark className="h-5 w-5 text-[#435C46]" aria-hidden="true" />
+        <h2 className="inline-flex items-center gap-2 font-sans font-semibold tracking-[-0.025em] text-2xl font-semibold text-[#09090B]">
+          <Bookmark className="h-5 w-5 text-[#09090B]" aria-hidden="true" />
           Saved trails
         </h2>
         {effectiveSaved.length === 0 ? (
-          <p className="mt-4 rounded-2xl border border-dashed border-[#202820]/18 bg-[#FAF7F0] p-8 text-center text-sm text-[#525D50]">
+          <p className="mt-4 rounded-2xl border border-solid border-[#09090B]/18 bg-[#FFFFFF] p-8 text-center text-sm text-[#52525B]">
             Bookmark any trail from its detail page to find it here later.
           </p>
         ) : (
@@ -216,12 +216,12 @@ export function ProfileClient({
 
       {/* Completed trails */}
       <section>
-        <h2 className="inline-flex items-center gap-2 font-serif text-2xl font-semibold text-[#202820]">
-          <CheckCircle2 className="h-5 w-5 text-[#435C46]" aria-hidden="true" />
+        <h2 className="inline-flex items-center gap-2 font-sans font-semibold tracking-[-0.025em] text-2xl font-semibold text-[#09090B]">
+          <CheckCircle2 className="h-5 w-5 text-[#09090B]" aria-hidden="true" />
           Completed trails
         </h2>
         {effectiveCompleted.length === 0 ? (
-          <p className="mt-4 rounded-2xl border border-dashed border-[#202820]/18 bg-[#FAF7F0] p-8 text-center text-sm text-[#525D50]">
+          <p className="mt-4 rounded-2xl border border-solid border-[#09090B]/18 bg-[#FFFFFF] p-8 text-center text-sm text-[#52525B]">
             Finish every checkpoint on a trail to add it to your listening journal.
           </p>
         ) : (

@@ -14,19 +14,18 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F5F1E8",
+          backgroundColor: "#FFFFFF",
           padding: "64px 72px",
-          color: "#202820",
-          position: "relative",
+          color: "#09090B",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <div
             style={{
-              width: 52,
-              height: 52,
-              borderRadius: 16,
-              backgroundColor: "#435C46",
+              width: 44,
+              height: 44,
+              borderRadius: 12,
+              backgroundColor: "#09090B",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -34,15 +33,14 @@ export default function OpenGraphImage() {
           >
             <div
               style={{
-                width: 22,
-                height: 22,
+                width: 16,
+                height: 16,
                 borderRadius: 999,
-                backgroundColor: "#D97F66",
-                border: "4px solid #FAF7F0",
+                backgroundColor: "#E14D2A",
               }}
             />
           </div>
-          <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: "-0.02em" }}>
+          <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: "-0.03em" }}>
             talefoot
           </div>
         </div>
@@ -53,16 +51,16 @@ export default function OpenGraphImage() {
               fontSize: 78,
               fontWeight: 700,
               lineHeight: 1.02,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.04em",
             }}
           >
             Every place has a story. Find yours.
           </div>
           <div
             style={{
-              marginTop: 24,
-              fontSize: 30,
-              color: "#525D50",
+              marginTop: 22,
+              fontSize: 28,
+              color: "#52525B",
               lineHeight: 1.35,
             }}
           >
@@ -70,14 +68,14 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <div
             style={{
-              backgroundColor: "#D97F66",
-              color: "#FAF7F0",
+              backgroundColor: "#09090B",
+              color: "#FFFFFF",
               padding: "12px 24px",
               borderRadius: 999,
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: 600,
             }}
           >
@@ -85,12 +83,12 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
-              backgroundColor: "#E9D894",
-              color: "#202820",
-              padding: "12px 24px",
+              border: "1px solid #E4E4E7",
+              color: "#52525B",
+              padding: "12px 22px",
               borderRadius: 999,
-              fontSize: 20,
-              fontWeight: 600,
+              fontSize: 19,
+              fontWeight: 500,
             }}
           >
             Convex + AssemblyAI

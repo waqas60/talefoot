@@ -74,16 +74,16 @@ export function AuthClient({
       <div className="postcard rounded-3xl p-7 sm:p-8">
         <div className="flex flex-col items-center text-center">
           <BrandMark />
-          <h1 className="mt-5 font-serif text-3xl font-semibold text-[#202820]">
+          <h1 className="mt-5 font-sans font-semibold tracking-[-0.025em] text-3xl font-semibold text-[#09090B]">
             {mode === "signIn" ? "Welcome back" : "Start sharing stories"}
           </h1>
-          <p className="mt-2 text-sm text-[#525D50]">
+          <p className="mt-2 text-sm text-[#52525B]">
             Sign in with Convex Auth to create trails, record audio, save favorites, and sync your exploration progress.
           </p>
         </div>
 
         {!convexReady && (
-          <div className="mt-5 rounded-xl border border-[#B8A24A]/45 bg-[#E9D894]/45 px-4 py-3 text-xs text-[#202820]">
+          <div className="mt-5 rounded-xl border border-[#D4D4D8]/45 bg-[#F4F4F5]/45 px-4 py-3 text-xs text-[#09090B]">
             Convex is not connected yet in this environment. You can still{" "}
             <Link href="/explore" className="font-semibold underline">
               explore demo trails without signing in
@@ -94,11 +94,11 @@ export function AuthClient({
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="auth-username" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+            <label htmlFor="auth-username" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
               Username
             </label>
             <div className="relative mt-1">
-              <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6F786C]" aria-hidden="true" />
+              <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A]" aria-hidden="true" />
               <input
                 id="auth-username"
                 name="username"
@@ -108,14 +108,14 @@ export function AuthClient({
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="e.g., maya_walks"
-                className="w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] py-2.5 pl-10 pr-4 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                className="w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] py-2.5 pl-10 pr-4 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
               />
             </div>
           </div>
 
           {mode === "signUp" && (
             <div>
-              <label htmlFor="auth-display-name" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+              <label htmlFor="auth-display-name" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                 Display name (optional)
               </label>
               <input
@@ -124,17 +124,17 @@ export function AuthClient({
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
                 placeholder="How you'll be credited on trails"
-                className="mt-1 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="auth-password" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+            <label htmlFor="auth-password" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
               Password
             </label>
             <div className="relative mt-1">
-              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6F786C]" aria-hidden="true" />
+              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A]" aria-hidden="true" />
               <input
                 id="auth-password"
                 name="password"
@@ -144,13 +144,13 @@ export function AuthClient({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={mode === "signUp" ? "At least 8 characters" : "Your password"}
-                className="w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] py-2.5 pl-10 pr-4 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                className="w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] py-2.5 pl-10 pr-4 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
               />
             </div>
           </div>
 
           {error && (
-            <p role="alert" className="rounded-xl bg-[#EAC6BD]/70 px-3.5 py-2.5 text-xs text-[#7A2D1D]">
+            <p role="alert" className="rounded-xl bg-[#FFF2EE]/70 px-3.5 py-2.5 text-xs text-[#B91C1C]">
               {error}
             </p>
           )}
@@ -158,7 +158,7 @@ export function AuthClient({
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-[#202820] py-3 text-sm font-semibold text-[#FAF7F0] hover:bg-[#435C46] disabled:opacity-50 transition-colors"
+            className="w-full rounded-full bg-[#09090B] py-3 text-sm font-semibold text-[#FFFFFF] hover:bg-[#09090B] disabled:opacity-50 transition-colors"
           >
             {loading
               ? "Please wait…"
@@ -168,7 +168,7 @@ export function AuthClient({
           </button>
         </form>
 
-        <div className="mt-5 text-center text-xs text-[#525D50]">
+        <div className="mt-5 text-center text-xs text-[#52525B]">
           {mode === "signIn" ? (
             <>
               New to Talefoot?{" "}
@@ -178,7 +178,7 @@ export function AuthClient({
                   setMode("signUp");
                   setError(null);
                 }}
-                className="font-semibold text-[#435C46] underline underline-offset-2"
+                className="font-semibold text-[#09090B] underline underline-offset-2"
               >
                 Create an account
               </button>
@@ -192,7 +192,7 @@ export function AuthClient({
                   setMode("signIn");
                   setError(null);
                 }}
-                className="font-semibold text-[#435C46] underline underline-offset-2"
+                className="font-semibold text-[#09090B] underline underline-offset-2"
               >
                 Sign in
               </button>

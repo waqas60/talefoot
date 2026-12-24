@@ -7,18 +7,15 @@
 - **Honesty rule:** Never present synthetic or browser-generated narration as a genuine human community recording. Clearly badge sample narration (`Sample narration preview`) versus uploaded or recorded human audio (`Community recording`).
 
 ## Design System
-- Editorial travel journal + interactive illustrated map (inspired conceptually by *Unmapped* editorial storytelling and *My Bali Map* playful postcard/sticker maps — never copied).
+- Crisp pure-white modern editorial showcase (`landings.dev`-inspired, minimalist Swiss grid + editorial serif accent).
 - Palette tokens (defined in `src/app/globals.css`):
-  - Paper cream background: `#F5F1E8`
-  - Warm sand surface: `#EDE7D9`
-  - Card linen: `#FAF7F0`
-  - Primary ink: `#202820`
-  - Forest green: `#435C46`
-  - Muted coral: `#D97F66`
-  - Soft pink: `#EAC6BD`
-  - Lavender: `#C9C1D9`
-  - Butter yellow: `#E9D894`
-- Typography: Editorial serif (`Fraunces`) for headlines paired with clean sans (`Plus Jakarta Sans`) for body copy and `JetBrains Mono` for coordinates/timecodes.
+  - Page white background: `#FFFFFF`
+  - Subtle surface: `#FAFAFA` / `#F4F4F5`
+  - Hairline border: `#E4E4E7`
+  - Primary obsidian ink: `#09090B`
+  - Secondary slate ink: `#52525B` / `#71717A`
+  - Signature vermilion accent: `#E14D2A`
+- Typography: Crisp `Inter` for UI and tight-tracked display headlines, `Instrument Serif` italic for editorial contrast, and `JetBrains Mono` for coordinates/timecodes.
 - Respect `prefers-reduced-motion`. Use purposeful animation only (route drawing, sticker hover lift, waveform pulse, gentle reveals).
 - No generic SaaS blue/purple gradients, fake stats, fake testimonials, or excessive rounded bento grids.
 

@@ -15,45 +15,38 @@ export function BrandMark({
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <svg
-        width="34"
-        height="34"
-        viewBox="0 0 64 64"
+        width="28"
+        height="28"
+        viewBox="0 0 32 32"
         fill="none"
         aria-hidden="true"
         className="shrink-0"
       >
         <rect
-          width="64"
-          height="64"
-          rx="16"
-          fill={inverted ? "#FAF7F0" : "#435C46"}
+          width="32"
+          height="32"
+          rx="8"
+          fill={inverted ? "#FFFFFF" : "#09090B"}
         />
+        <circle cx="16" cy="13" r="4.5" fill="#E14D2A" />
         <path
-          d="M16 46C22 36 29 34 33 27"
-          stroke={inverted ? "#D97F66" : "#E9D894"}
-          strokeWidth="3.5"
+          d="M16 17.5V23.5"
+          stroke={inverted ? "#09090B" : "#FFFFFF"}
+          strokeWidth="2.4"
           strokeLinecap="round"
-          strokeDasharray="1 7"
         />
-        <path
-          d="M33 12C26.925 12 22 16.925 22 23C22 31.25 33 42 33 42C33 42 44 31.25 44 23C44 16.925 39.075 12 33 12Z"
-          fill="#D97F66"
-          stroke={inverted ? "#435C46" : "#FAF7F0"}
-          strokeWidth="2.5"
-        />
-        <circle cx="33" cy="23" r="4.5" fill="#FAF7F0" />
         <circle
-          cx="15"
-          cy="47"
-          r="4"
-          fill={inverted ? "#435C46" : "#E9D894"}
+          cx="16"
+          cy="24"
+          r="1.6"
+          fill={inverted ? "#09090B" : "#FFFFFF"}
         />
       </svg>
       {showWordmark && (
         <span
           className={cn(
-            "font-serif text-xl font-semibold tracking-tight leading-none",
-            inverted ? "text-[#FAF7F0]" : "text-[#202820]"
+            "font-sans text-[17px] font-semibold tracking-[-0.03em] leading-none",
+            inverted ? "text-white" : "text-[#09090B]"
           )}
         >
           talefoot

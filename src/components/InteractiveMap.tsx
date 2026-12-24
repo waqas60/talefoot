@@ -33,11 +33,11 @@ interface InteractiveMapProps {
 }
 
 const PIN_COLORS: Record<NonNullable<MapMarkerItem["color"]>, string> = {
-  coral: "#D97F66",
-  forest: "#435C46",
-  butter: "#D9BC4A",
-  lavender: "#8E81AA",
-  pink: "#D48B8E",
+  coral: "#E14D2A",
+  forest: "#09090B",
+  butter: "#18181B",
+  lavender: "#3F3F46",
+  pink: "#E14D2A",
 };
 
 export function InteractiveMap({
@@ -166,10 +166,10 @@ export function InteractiveMap({
       if (showRouteLine && markers.length >= 2) {
         const latLngs: [number, number][] = markers.map((m) => [m.lat, m.lng]);
         polylineRef.current = L.polyline(latLngs, {
-          color: "#435C46",
-          weight: 3.5,
-          opacity: 0.85,
-          dashArray: "7 8",
+          color: "#09090B",
+          weight: 2.5,
+          opacity: 0.78,
+          dashArray: "5 7",
           lineCap: "round",
         }).addTo(map);
       }
@@ -280,7 +280,7 @@ export function InteractiveMap({
   return (
     <div
       className={cn(
-        "talefoot-map relative overflow-hidden rounded-2xl border border-[#202820]/15 bg-[#EAE4D6] shadow-[0_14px_34px_-18px_rgba(32,40,32,0.28)]",
+        "talefoot-map relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5] shadow-[0_12px_36px_-18px_rgba(9,9,11,0.16)]",
         heightClassName,
         className
       )}

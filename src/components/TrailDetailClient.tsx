@@ -156,7 +156,7 @@ export function TrailDetailClient({
     <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
       <Link
         href="/explore"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#525D50] hover:text-[#202820] transition-colors"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#52525B] hover:text-[#09090B] transition-colors"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to explore
@@ -164,7 +164,7 @@ export function TrailDetailClient({
 
       {/* Hero postcard */}
       <section className="mt-6 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start">
-        <div className="relative overflow-hidden rounded-[26px] border border-[#202820]/14 bg-[#FAF7F0] p-2.5 shadow-[0_18px_46px_-22px_rgba(32,40,32,0.28)]">
+        <div className="relative overflow-hidden rounded-[26px] border border-[#09090B]/14 bg-[#FFFFFF] p-2.5 shadow-[0_18px_46px_-22px_rgba(32,40,32,0.28)]">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px]">
             <img
               src={trail.coverImageUrl}
@@ -188,49 +188,49 @@ export function TrailDetailClient({
           <div className="flex flex-wrap items-center gap-2">
             <AudioOriginBadge origin={trail.audioOrigin} />
             {trail.status !== "published" && (
-              <span className="rounded-full border border-[#B8A24A]/45 bg-[#E9D894]/70 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#202820]">
+              <span className="rounded-full border border-[#D4D4D8]/45 bg-[#F4F4F5]/70 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#09090B]">
                 {trail.status.replace("_", " ")}
               </span>
             )}
           </div>
 
-          <h1 className="font-serif text-[clamp(2.1rem,4.3vw,3.3rem)] font-semibold leading-[1.06] tracking-tight text-[#202820]">
+          <h1 className="font-sans font-semibold tracking-[-0.025em] text-[clamp(2.1rem,4.3vw,3.3rem)] font-semibold leading-[1.06] tracking-tight text-[#09090B]">
             {trail.title}
           </h1>
 
-          <p className="text-base leading-relaxed text-[#434E41]">
+          <p className="text-base leading-relaxed text-[#3F3F46]">
             {trail.description}
           </p>
 
           {/* Meta row */}
           <div className="flex flex-wrap gap-3 pt-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#202820]/14 bg-[#FAF7F0] px-3.5 py-1.5 text-xs font-medium text-[#202820]">
-              <MapPin className="h-3.5 w-3.5 text-[#D97F66]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#09090B]/14 bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#09090B]">
+              <MapPin className="h-3.5 w-3.5 text-[#E14D2A]" aria-hidden="true" />
               {trail.locationName}, {trail.country}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#202820]/14 bg-[#FAF7F0] px-3.5 py-1.5 text-xs font-medium text-[#202820]">
-              <Clock className="h-3.5 w-3.5 text-[#435C46]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#09090B]/14 bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#09090B]">
+              <Clock className="h-3.5 w-3.5 text-[#09090B]" aria-hidden="true" />
               {formatDurationMinutes(trail.estimatedMinutes)}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#202820]/14 bg-[#FAF7F0] px-3.5 py-1.5 text-xs font-medium text-[#202820]">
-              <Mountain className="h-3.5 w-3.5 text-[#435C46]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#09090B]/14 bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#09090B]">
+              <Mountain className="h-3.5 w-3.5 text-[#09090B]" aria-hidden="true" />
               {trail.difficulty}
             </span>
             {routeDistance > 0 && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#202820]/14 bg-[#FAF7F0] px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#525D50]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#09090B]/14 bg-[#FFFFFF] px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#52525B]">
                 ~{formatDistance(routeDistance)} straight-line span
               </span>
             )}
           </div>
 
           {/* Creator attribution */}
-          <div className="flex items-center gap-3 rounded-xl border border-dashed border-[#202820]/18 bg-[#EDE7D9]/55 px-4 py-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#435C46] font-serif text-base font-semibold text-[#FAF7F0]">
+          <div className="flex items-center gap-3 rounded-xl border border-solid border-[#09090B]/18 bg-[#F4F4F5]/55 px-4 py-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#09090B] font-sans font-semibold tracking-[-0.025em] text-base font-semibold text-[#FFFFFF]">
               {trail.creatorName.charAt(0).toUpperCase()}
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#202820]">{trail.creatorName}</p>
-              <p className="text-xs text-[#525D50]">{trail.creatorRoleLabel}</p>
+              <p className="text-sm font-semibold text-[#09090B]">{trail.creatorName}</p>
+              <p className="text-xs text-[#52525B]">{trail.creatorRoleLabel}</p>
             </div>
           </div>
 
@@ -238,7 +238,7 @@ export function TrailDetailClient({
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               href={`/trails/${trail.slug}/play`}
-              className="inline-flex items-center gap-2 rounded-full bg-[#202820] px-6 py-3 text-sm font-semibold text-[#FAF7F0] shadow-md hover:bg-[#435C46] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#09090B] px-6 py-3 text-sm font-semibold text-[#FFFFFF] shadow-md hover:bg-[#09090B] transition-colors"
             >
               <Play className="h-4 w-4 fill-current" aria-hidden="true" />
               {progressCount > 0 ? `Resume trail (${progressCount}/${trail.checkpoints.length})` : "Start trail"}
@@ -250,8 +250,8 @@ export function TrailDetailClient({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-4 py-3 text-sm font-semibold transition-colors",
                 bookmarked
-                  ? "border-[#435C46] bg-[#D2DEC8]/60 text-[#202820]"
-                  : "border-[#202820]/20 bg-[#FAF7F0] text-[#202820] hover:bg-[#EDE7D9]"
+                  ? "border-[#09090B] bg-[#F0FDF4]/60 text-[#09090B]"
+                  : "border-[#09090B]/20 bg-[#FFFFFF] text-[#09090B] hover:bg-[#F4F4F5]"
               )}
               aria-pressed={bookmarked}
             >
@@ -265,29 +265,29 @@ export function TrailDetailClient({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-4 py-3 text-sm font-semibold transition-colors",
                 reacted
-                  ? "border-[#D97F66] bg-[#EAC6BD]/65 text-[#202820]"
-                  : "border-[#202820]/20 bg-[#FAF7F0] text-[#202820] hover:bg-[#EDE7D9]"
+                  ? "border-[#E14D2A] bg-[#FFF2EE]/65 text-[#09090B]"
+                  : "border-[#09090B]/20 bg-[#FFFFFF] text-[#09090B] hover:bg-[#F4F4F5]"
               )}
               aria-pressed={reacted}
             >
-              <Heart className={cn("h-4 w-4", reacted && "fill-[#D97F66] text-[#D97F66]")} aria-hidden="true" />
+              <Heart className={cn("h-4 w-4", reacted && "fill-[#E14D2A] text-[#E14D2A]")} aria-hidden="true" />
               {displayReactions > 0 ? displayReactions : "Appreciate"}
             </button>
 
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#202820]/15 bg-[#FAF7F0] px-3.5 py-3 text-sm font-medium text-[#525D50] hover:bg-[#EDE7D9]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#09090B]/15 bg-[#FFFFFF] px-3.5 py-3 text-sm font-medium text-[#52525B] hover:bg-[#F4F4F5]"
               aria-label="Copy shareable trail link"
             >
-              {copied ? <Check className="h-4 w-4 text-[#435C46]" /> : <Share2 className="h-4 w-4" />}
+              {copied ? <Check className="h-4 w-4 text-[#09090B]" /> : <Share2 className="h-4 w-4" />}
               {copied ? "Copied" : "Share"}
             </button>
 
             <button
               type="button"
               onClick={() => setReportOpen(true)}
-              className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-medium text-[#6F786C] hover:bg-[#EAC6BD]/40 hover:text-[#7A2D1D] transition-colors"
+              className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-medium text-[#71717A] hover:bg-[#FFF2EE]/40 hover:text-[#B91C1C] transition-colors"
             >
               <Flag className="h-3.5 w-3.5" aria-hidden="true" />
               Report
@@ -295,7 +295,7 @@ export function TrailDetailClient({
           </div>
 
           {reportFeedback && (
-            <p className="rounded-xl border border-[#435C46]/25 bg-[#D2DEC8]/45 px-4 py-2.5 text-xs text-[#202820]">
+            <p className="rounded-xl border border-[#09090B]/25 bg-[#F0FDF4]/45 px-4 py-2.5 text-xs text-[#09090B]">
               {reportFeedback}
             </p>
           )}
@@ -305,10 +305,10 @@ export function TrailDetailClient({
       {/* Route Map + Ordered Checkpoint List */}
       <section className="mt-14 grid gap-8 lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <h2 className="font-serif text-2xl font-semibold text-[#202820]">
+          <h2 className="font-sans font-semibold tracking-[-0.025em] text-2xl font-semibold text-[#09090B]">
             Route overview
           </h2>
-          <p className="mt-1 text-sm text-[#525D50]">
+          <p className="mt-1 text-sm text-[#52525B]">
             Select any pin or stop below to preview its story details.
           </p>
 
@@ -326,12 +326,12 @@ export function TrailDetailClient({
 
         <div>
           <div className="flex items-end justify-between">
-            <h2 className="font-serif text-2xl font-semibold text-[#202820]">
+            <h2 className="font-sans font-semibold tracking-[-0.025em] text-2xl font-semibold text-[#09090B]">
               {trail.checkpoints.length} checkpoints
             </h2>
             <Link
               href={`/trails/${trail.slug}/play`}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#435C46] underline underline-offset-4 hover:text-[#D97F66]"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#09090B] underline underline-offset-4 hover:text-[#E14D2A]"
             >
               Open player
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -349,8 +349,8 @@ export function TrailDetailClient({
                   className={cn(
                     "cursor-pointer rounded-2xl border p-4 transition-all",
                     isActive
-                      ? "border-[#202820] bg-[#FAF7F0] shadow-[0_12px_26px_-14px_rgba(32,40,32,0.22)]"
-                      : "border-[#202820]/14 bg-[#FAF7F0]/80 hover:bg-[#FAF7F0]"
+                      ? "border-[#09090B] bg-[#FFFFFF] shadow-[0_12px_26px_-14px_rgba(32,40,32,0.22)]"
+                      : "border-[#09090B]/14 bg-[#FFFFFF]/80 hover:bg-[#FFFFFF]"
                   )}
                 >
                   <div className="flex items-start gap-3.5">
@@ -358,10 +358,10 @@ export function TrailDetailClient({
                       className={cn(
                         "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                         isDone
-                          ? "bg-[#435C46] text-[#FAF7F0]"
+                          ? "bg-[#09090B] text-[#FFFFFF]"
                           : isActive
-                            ? "bg-[#D97F66] text-[#FAF7F0]"
-                            : "bg-[#EDE7D9] text-[#202820]"
+                            ? "bg-[#E14D2A] text-[#FFFFFF]"
+                            : "bg-[#F4F4F5] text-[#09090B]"
                       )}
                     >
                       {isDone ? "✓" : cp.order}
@@ -369,17 +369,17 @@ export function TrailDetailClient({
 
                     <div className="min-w-0 flex-1 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="font-serif text-lg font-semibold text-[#202820]">
+                        <h3 className="font-sans font-semibold tracking-[-0.025em] text-lg font-semibold text-[#09090B]">
                           {cp.title}
                         </h3>
-                        <span className="font-mono text-[10px] text-[#6F786C]">
+                        <span className="font-mono text-[10px] text-[#71717A]">
                           {formatCoordinate({ lat: cp.lat, lng: cp.lng })}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-[#435C46]">
+                      <p className="text-xs font-medium text-[#09090B]">
                         {cp.locationLabel}
                       </p>
-                      <p className="text-sm leading-relaxed text-[#525D50]">
+                      <p className="text-sm leading-relaxed text-[#52525B]">
                         {cp.description}
                       </p>
 
@@ -387,7 +387,7 @@ export function TrailDetailClient({
                         <AudioOriginBadge origin={cp.audioOrigin} compact />
                         <TranscriptionStatusBadge status={cp.transcriptionStatus} />
                         {cp.challenge && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#B8A24A]/35 bg-[#E9D894]/50 px-2.5 py-1 text-[11px] font-medium text-[#202820]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#D4D4D8]/35 bg-[#F4F4F5]/50 px-2.5 py-1 text-[11px] font-medium text-[#09090B]">
                             <Sparkles className="h-3 w-3" aria-hidden="true" />
                             Mini challenge
                           </span>

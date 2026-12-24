@@ -230,8 +230,8 @@ export function TrailPlayerClient({
   if (!checkpoint) {
     return (
       <main className="mx-auto max-w-3xl px-5 py-16 text-center">
-        <p className="font-serif text-2xl text-[#202820]">No checkpoints found on this trail.</p>
-        <Link href="/explore" className="mt-4 inline-block underline text-[#435C46]">
+        <p className="font-sans font-semibold tracking-[-0.025em] text-2xl text-[#09090B]">No checkpoints found on this trail.</p>
+        <Link href="/explore" className="mt-4 inline-block underline text-[#09090B]">
           Return to explore
         </Link>
       </main>
@@ -244,42 +244,42 @@ export function TrailPlayerClient({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           href={`/trails/${trail.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#525D50] hover:text-[#202820]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#52525B] hover:text-[#09090B]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to trail overview
         </Link>
 
         <div className="flex items-center gap-3">
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#202820]/15 bg-[#FAF7F0] px-3 py-1.5 text-xs font-medium text-[#202820]">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#09090B]/15 bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#09090B]">
             <input
               type="checkbox"
               checked={demoArrivalMode}
               onChange={(e) => setDemoArrivalMode(e.target.checked)}
-              className="accent-[#435C46]"
+              className="accent-[#09090B]"
             />
             Demo arrival mode (listen anywhere)
           </label>
         </div>
       </div>
 
-      <div className="mt-5 rounded-2xl border border-[#202820]/14 bg-[#FAF7F0] p-4 sm:p-5">
+      <div className="mt-5 rounded-2xl border border-[#09090B]/14 bg-[#FFFFFF] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#435C46]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#09090B]">
               Now exploring · {trail.locationName}
             </p>
-            <h1 className="font-serif text-xl sm:text-2xl font-semibold text-[#202820]">
+            <h1 className="font-sans font-semibold tracking-[-0.025em] text-xl sm:text-2xl font-semibold text-[#09090B]">
               {trail.title}
             </h1>
           </div>
-          <span className="font-mono text-xs font-semibold text-[#435C46]">
+          <span className="font-mono text-xs font-semibold text-[#09090B]">
             {completedIds.length} / {trail.checkpoints.length} stops ({progressPercent}%)
           </span>
         </div>
-        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#EDE7D9]">
+        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#F4F4F5]">
           <div
-            className="h-full rounded-full bg-[#435C46] transition-all duration-500"
+            className="h-full rounded-full bg-[#09090B] transition-all duration-500"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -291,42 +291,42 @@ export function TrailPlayerClient({
           {/* Checkpoint header card */}
           <div className="postcard rounded-2xl p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9D894] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#202820]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#09090B]">
                 Stop {checkpoint.order} of {trail.checkpoints.length}
               </span>
               {isCurrentCompleted && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#D2DEC8] px-3 py-1 text-xs font-semibold text-[#202820]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#435C46]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#F0FDF4] px-3 py-1 text-xs font-semibold text-[#09090B]">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#09090B]" aria-hidden="true" />
                   Completed
                 </span>
               )}
             </div>
 
             <div>
-              <h2 className="font-serif text-3xl font-semibold leading-tight text-[#202820]">
+              <h2 className="font-sans font-semibold tracking-[-0.025em] text-3xl font-semibold leading-tight text-[#09090B]">
                 {checkpoint.title}
               </h2>
-              <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-[#435C46]">
-                <MapPin className="h-4 w-4 text-[#D97F66]" aria-hidden="true" />
+              <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-[#09090B]">
+                <MapPin className="h-4 w-4 text-[#E14D2A]" aria-hidden="true" />
                 {checkpoint.locationLabel}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#434E41]">
+              <p className="mt-3 text-sm leading-relaxed text-[#3F3F46]">
                 {checkpoint.description}
               </p>
             </div>
 
             {/* Optional arrival check */}
-            <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-dashed border-[#435C46]/30 bg-[#F5F1E8] px-3.5 py-2.5">
+            <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-solid border-[#09090B]/30 bg-[#FAFAFA] px-3.5 py-2.5">
               <button
                 type="button"
                 onClick={handleCheckArrival}
                 disabled={checkingGps}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#435C46] px-3.5 py-1.5 text-xs font-semibold text-[#FAF7F0] hover:bg-[#2f4331] disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#09090B] px-3.5 py-1.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#27272A] disabled:opacity-60"
               >
                 <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
                 {checkingGps ? "Checking GPS…" : "Check arrival near pin"}
               </button>
-              <span className="text-xs text-[#525D50]">
+              <span className="text-xs text-[#52525B]">
                 {proximityMessage ??
                   (demoArrivalMode
                     ? "Demo mode unlocked — no travel required."
@@ -345,29 +345,29 @@ export function TrailPlayerClient({
                 durationSeconds={checkpoint.audioDurationSeconds}
               />
             ) : (
-              <div className="rounded-2xl border border-dashed border-[#202820]/20 bg-[#EDE7D9]/70 p-5 text-center">
-                <p className="font-serif text-lg text-[#202820]">
+              <div className="rounded-2xl border border-solid border-[#09090B]/20 bg-[#F4F4F5]/70 p-5 text-center">
+                <p className="font-sans font-semibold tracking-[-0.025em] text-lg text-[#09090B]">
                   Arrive at this checkpoint to unlock audio
                 </p>
-                <p className="mt-1 text-xs text-[#525D50]">
+                <p className="mt-1 text-xs text-[#52525B]">
                   Or turn on Demo arrival mode above to listen remotely right now.
                 </p>
               </div>
             )}
 
             {/* Transcript panel */}
-            <div className="rounded-xl border border-[#202820]/12 bg-[#F5F1E8] p-4">
+            <div className="rounded-xl border border-[#09090B]/12 bg-[#FAFAFA] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => setShowTranscript((v) => !v)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#202820]"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#09090B]"
                 >
                   Transcript
                   {showTranscript ? (
-                    <ChevronUp className="h-4 w-4 text-[#525D50]" />
+                    <ChevronUp className="h-4 w-4 text-[#52525B]" />
                   ) : (
-                    <ChevronDown className="h-4 w-4 text-[#525D50]" />
+                    <ChevronDown className="h-4 w-4 text-[#52525B]" />
                   )}
                 </button>
                 <TranscriptionStatusBadge
@@ -378,7 +378,7 @@ export function TrailPlayerClient({
                 />
               </div>
               {showTranscript && (
-                <p className="mt-3 text-sm leading-relaxed text-[#3E493C]">
+                <p className="mt-3 text-sm leading-relaxed text-[#52525B]">
                   {checkpoint.transcript ||
                     checkpoint.narrationScript ||
                     "No transcript is available yet for this checkpoint."}
@@ -388,16 +388,16 @@ export function TrailPlayerClient({
 
             {/* Optional discovery challenge */}
             {checkpoint.challenge && (
-              <div className="rounded-2xl border border-[#B8A24A]/45 bg-[#E9D894]/28 p-4 sm:p-5 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#435C46]">
-                  <Sparkles className="h-4 w-4 text-[#D97F66]" aria-hidden="true" />
+              <div className="rounded-2xl border border-[#D4D4D8]/45 bg-[#F4F4F5]/28 p-4 sm:p-5 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#09090B]">
+                  <Sparkles className="h-4 w-4 text-[#E14D2A]" aria-hidden="true" />
                   Optional discovery challenge
                 </div>
-                <p className="font-serif text-lg leading-snug text-[#202820]">
+                <p className="font-sans font-semibold tracking-[-0.025em] text-lg leading-snug text-[#09090B]">
                   {checkpoint.challenge.prompt}
                 </p>
                 {checkpoint.challenge.hint && (
-                  <p className="text-xs text-[#525D50]">
+                  <p className="text-xs text-[#52525B]">
                     Hint: {checkpoint.challenge.hint}
                   </p>
                 )}
@@ -407,12 +407,12 @@ export function TrailPlayerClient({
                     value={challengeNotes[checkpoint.id] ?? ""}
                     onChange={(e) => handleNoteChange(e.target.value)}
                     placeholder="Jot down what you noticed (optional)..."
-                    className="flex-1 rounded-xl border border-[#202820]/18 bg-[#FAF7F0] px-3.5 py-2 text-sm text-[#202820] placeholder:text-[#6F786C] focus:border-[#435C46] focus:outline-none"
+                    className="flex-1 rounded-xl border border-[#09090B]/18 bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#09090B] placeholder:text-[#71717A] focus:border-[#09090B] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleSaveNote}
-                    className="rounded-xl border border-[#202820]/20 bg-[#FAF7F0] px-4 py-2 text-xs font-semibold text-[#202820] hover:bg-[#EDE7D9]"
+                    className="rounded-xl border border-[#09090B]/20 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#09090B] hover:bg-[#F4F4F5]"
                   >
                     Save note
                   </button>
@@ -421,18 +421,18 @@ export function TrailPlayerClient({
             )}
 
             {statusNotice && (
-              <p className="rounded-xl bg-[#D2DEC8]/55 px-3.5 py-2 text-xs font-medium text-[#202820]">
+              <p className="rounded-xl bg-[#F0FDF4]/55 px-3.5 py-2 text-xs font-medium text-[#09090B]">
                 {statusNotice}
               </p>
             )}
 
             {/* Navigation & completion controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-[#202820]/15 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-solid border-[#09090B]/15 pt-4">
               <button
                 type="button"
                 onClick={() => handleSelectCheckpoint(currentIndex - 1)}
                 disabled={currentIndex === 0}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#202820]/20 px-4 py-2.5 text-xs font-semibold text-[#202820] hover:bg-[#EDE7D9] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#09090B]/20 px-4 py-2.5 text-xs font-semibold text-[#09090B] hover:bg-[#F4F4F5] disabled:opacity-40"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Previous stop
@@ -444,8 +444,8 @@ export function TrailPlayerClient({
                 className={cn(
                   "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors",
                   isCurrentCompleted
-                    ? "bg-[#D2DEC8] text-[#202820]"
-                    : "bg-[#435C46] text-[#FAF7F0] hover:bg-[#2f4331]"
+                    ? "bg-[#F0FDF4] text-[#09090B]"
+                    : "bg-[#09090B] text-[#FFFFFF] hover:bg-[#27272A]"
                 )}
               >
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
@@ -456,7 +456,7 @@ export function TrailPlayerClient({
                 type="button"
                 onClick={() => handleSelectCheckpoint(currentIndex + 1)}
                 disabled={currentIndex >= trail.checkpoints.length - 1}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#D97F66] px-4 py-2.5 text-xs font-semibold text-[#FAF7F0] hover:bg-[#b95f47] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#E14D2A] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#C93D1D] disabled:opacity-40"
               >
                 Next stop
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -480,8 +480,8 @@ export function TrailPlayerClient({
           />
           <SafetyNote compact />
 
-          <div className="rounded-2xl border border-[#202820]/14 bg-[#FAF7F0] p-4">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#435C46]">
+          <div className="rounded-2xl border border-[#09090B]/14 bg-[#FFFFFF] p-4">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#09090B]">
               Trail checkpoints
             </p>
             <div className="mt-3 space-y-2">
@@ -496,18 +496,18 @@ export function TrailPlayerClient({
                     className={cn(
                       "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors",
                       active
-                        ? "bg-[#202820] text-[#FAF7F0]"
-                        : "bg-[#F5F1E8] text-[#202820] hover:bg-[#EDE7D9]"
+                        ? "bg-[#09090B] text-[#FFFFFF]"
+                        : "bg-[#FAFAFA] text-[#09090B] hover:bg-[#F4F4F5]"
                     )}
                   >
                     <span
                       className={cn(
                         "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
                         done
-                          ? "bg-[#435C46] text-[#FAF7F0]"
+                          ? "bg-[#09090B] text-[#FFFFFF]"
                           : active
-                            ? "bg-[#D97F66] text-[#FAF7F0]"
-                            : "bg-[#FAF7F0] text-[#202820]"
+                            ? "bg-[#E14D2A] text-[#FFFFFF]"
+                            : "bg-[#FFFFFF] text-[#09090B]"
                       )}
                     >
                       {done ? "✓" : cp.order}

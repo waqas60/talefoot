@@ -44,28 +44,28 @@ export function ReportModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#202820]/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090B]/50 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="report-modal-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-[#202820]/15 bg-[#FAF7F0] p-6 shadow-2xl">
+      <div className="w-full max-w-md rounded-2xl border border-[#09090B]/15 bg-[#FFFFFF] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EAC6BD] text-[#7A2D1D]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF2EE] text-[#B91C1C]">
               <Flag className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <h2 id="report-modal-title" className="font-serif text-lg font-semibold text-[#202820]">
+              <h2 id="report-modal-title" className="font-sans font-semibold tracking-[-0.025em] text-lg font-semibold text-[#09090B]">
                 Report this trail
               </h2>
-              <p className="text-xs text-[#525D50] line-clamp-1">{trailTitle}</p>
+              <p className="text-xs text-[#52525B] line-clamp-1">{trailTitle}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1.5 text-[#525D50] hover:bg-[#EDE7D9]"
+            className="rounded-full p-1.5 text-[#52525B] hover:bg-[#F4F4F5]"
             aria-label="Close report dialog"
           >
             <X className="h-4 w-4" />
@@ -74,14 +74,14 @@ export function ReportModal({
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label htmlFor="report-reason" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+            <label htmlFor="report-reason" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
               Reason
             </label>
             <select
               id="report-reason"
               value={reason}
               onChange={(e) => setReason(e.target.value as ReportReason)}
-              className="mt-1.5 w-full rounded-xl border border-[#202820]/20 bg-[#F5F1E8] px-3 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#09090B]/20 bg-[#FAFAFA] px-3 py-2.5 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
             >
               {(Object.entries(REPORT_REASON_LABELS) as [ReportReason, string][]).map(([key, label]) => (
                 <option key={key} value={key}>
@@ -92,7 +92,7 @@ export function ReportModal({
           </div>
 
           <div>
-            <label htmlFor="report-details" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+            <label htmlFor="report-details" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
               Details for moderators
             </label>
             <textarea
@@ -101,12 +101,12 @@ export function ReportModal({
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               placeholder="Explain what feels unsafe, inaccurate, or needs review..."
-              className="mt-1.5 w-full rounded-xl border border-[#202820]/20 bg-[#F5F1E8] px-3 py-2.5 text-sm text-[#202820] placeholder:text-[#6F786C] focus:border-[#435C46] focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#09090B]/20 bg-[#FAFAFA] px-3 py-2.5 text-sm text-[#09090B] placeholder:text-[#71717A] focus:border-[#09090B] focus:outline-none"
             />
           </div>
 
           {error && (
-            <p role="alert" className="rounded-lg bg-[#EAC6BD]/65 px-3 py-2 text-xs text-[#7A2D1D]">
+            <p role="alert" className="rounded-lg bg-[#FFF2EE]/65 px-3 py-2 text-xs text-[#B91C1C]">
               {error}
             </p>
           )}
@@ -115,14 +115,14 @@ export function ReportModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-[#202820]/15 px-4 py-2 text-sm font-medium text-[#525D50] hover:bg-[#EDE7D9]"
+              className="rounded-full border border-[#09090B]/15 px-4 py-2 text-sm font-medium text-[#52525B] hover:bg-[#F4F4F5]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-full bg-[#202820] px-5 py-2 text-sm font-semibold text-[#FAF7F0] hover:bg-[#435C46] disabled:opacity-50"
+              className="rounded-full bg-[#09090B] px-5 py-2 text-sm font-semibold text-[#FFFFFF] hover:bg-[#09090B] disabled:opacity-50"
             >
               {submitting ? "Sending…" : "Submit report"}
             </button>

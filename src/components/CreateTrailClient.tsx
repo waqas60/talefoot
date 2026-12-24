@@ -271,17 +271,17 @@ export function CreateTrailClient({
   if (resultInfo) {
     return (
       <main className="mx-auto max-w-2xl px-5 py-16 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#D2DEC8] text-[#435C46]">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F0FDF4] text-[#09090B]">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </span>
-        <h1 className="mt-5 font-serif text-3xl font-semibold text-[#202820]">
+        <h1 className="mt-5 font-sans font-semibold tracking-[-0.025em] text-3xl font-semibold text-[#09090B]">
           Your trail is saved!
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#525D50]">
+        <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
           Any uploaded audio clips are stored in Convex File Storage and queued for AssemblyAI transcription on the backend.
         </p>
         {resultInfo.warnings && resultInfo.warnings.length > 0 && (
-          <div className="mt-4 rounded-xl border border-[#B8A24A]/40 bg-[#E9D894]/40 px-4 py-3 text-left text-xs text-[#202820]">
+          <div className="mt-4 rounded-xl border border-[#D4D4D8]/40 bg-[#F4F4F5]/40 px-4 py-3 text-left text-xs text-[#09090B]">
             {resultInfo.warnings.map((w, i) => (
               <p key={i}>{w}</p>
             ))}
@@ -290,13 +290,13 @@ export function CreateTrailClient({
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             href={`/trails/${resultInfo.slug}`}
-            className="rounded-full bg-[#202820] px-6 py-3 text-sm font-semibold text-[#FAF7F0] hover:bg-[#435C46]"
+            className="rounded-full bg-[#09090B] px-6 py-3 text-sm font-semibold text-[#FFFFFF] hover:bg-[#09090B]"
           >
             Open trail page
           </Link>
           <Link
             href="/profile"
-            className="rounded-full border border-[#202820]/20 px-6 py-3 text-sm font-semibold text-[#202820] hover:bg-[#EDE7D9]"
+            className="rounded-full border border-[#09090B]/20 px-6 py-3 text-sm font-semibold text-[#09090B] hover:bg-[#F4F4F5]"
           >
             Manage in profile
           </Link>
@@ -309,13 +309,13 @@ export function CreateTrailClient({
     <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#435C46]">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#09090B]">
             Creator Studio
           </p>
-          <h1 className="mt-1.5 font-serif text-[clamp(2rem,4.2vw,3.2rem)] font-semibold leading-tight text-[#202820]">
+          <h1 className="mt-1.5 font-sans font-semibold tracking-[-0.025em] text-[clamp(2rem,4.2vw,3.2rem)] font-semibold leading-tight text-[#09090B]">
             Create a story trail
           </h1>
-          <p className="mt-2 max-w-xl text-sm text-[#525D50]">
+          <p className="mt-2 max-w-xl text-sm text-[#52525B]">
             Three short steps: describe your walk, drop stops with audio on the map, preview, and publish.
           </p>
         </div>
@@ -334,8 +334,8 @@ export function CreateTrailClient({
               className={cn(
                 "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
                 step === item.num
-                  ? "bg-[#202820] text-[#FAF7F0]"
-                  : "border border-[#202820]/15 bg-[#FAF7F0] text-[#525D50] hover:bg-[#EDE7D9]"
+                  ? "bg-[#09090B] text-[#FFFFFF]"
+                  : "border border-[#09090B]/15 bg-[#FFFFFF] text-[#52525B] hover:bg-[#F4F4F5]"
               )}
             >
               {item.label}
@@ -345,7 +345,7 @@ export function CreateTrailClient({
       </div>
 
       {!isAuthenticated && (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#B8A24A]/45 bg-[#E9D894]/40 px-4 py-3 text-xs text-[#202820]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4D4D8]/45 bg-[#F4F4F5]/40 px-4 py-3 text-xs text-[#09090B]">
           <span>
             {convexReady
               ? "You can draft here right now — sign in before saving or publishing your trail."
@@ -354,7 +354,7 @@ export function CreateTrailClient({
           {convexReady && (
             <Link
               href="/auth?next=/create"
-              className="rounded-full bg-[#202820] px-3.5 py-1.5 font-semibold text-[#FAF7F0]"
+              className="rounded-full bg-[#09090B] px-3.5 py-1.5 font-semibold text-[#FFFFFF]"
             >
               Sign in
             </Link>
@@ -363,7 +363,7 @@ export function CreateTrailClient({
       )}
 
       {error && (
-        <div role="alert" className="mt-5 rounded-xl border border-[#B95F47]/40 bg-[#EAC6BD]/70 px-4 py-3 text-sm text-[#7A2D1D]">
+        <div role="alert" className="mt-5 rounded-xl border border-[#C93D1D]/40 bg-[#FFF2EE]/70 px-4 py-3 text-sm text-[#B91C1C]">
           {error}
         </div>
       )}
@@ -373,7 +373,7 @@ export function CreateTrailClient({
         <section className="mt-8 postcard rounded-3xl p-6 sm:p-8 space-y-6">
           <div className="grid gap-5 md:grid-cols-2">
             <div className="md:col-span-2">
-              <label htmlFor="trail-title" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+              <label htmlFor="trail-title" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                 Trail title
               </label>
               <input
@@ -381,12 +381,12 @@ export function CreateTrailClient({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Sunday Morning Along the Old Canal"
-                className="mt-1.5 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label htmlFor="trail-subtitle" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+              <label htmlFor="trail-subtitle" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                 Short postcard tagline
               </label>
               <input
@@ -394,12 +394,12 @@ export function CreateTrailClient({
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
                 placeholder="One warm line that invites people to press play."
-                className="mt-1.5 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label htmlFor="trail-description" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+              <label htmlFor="trail-description" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                 Description
               </label>
               <textarea
@@ -408,19 +408,19 @@ export function CreateTrailClient({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Share what makes this place memorable and where it's best to start."
-                className="mt-1.5 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="trail-category" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+              <label htmlFor="trail-category" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                 Category
               </label>
               <select
                 id="trail-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as TrailCategory)}
-                className="mt-1.5 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
               >
                 {TRAIL_CATEGORIES.map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -429,14 +429,14 @@ export function CreateTrailClient({
             </div>
 
             <div>
-              <label htmlFor="trail-difficulty" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+              <label htmlFor="trail-difficulty" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                 Walking effort
               </label>
               <select
                 id="trail-difficulty"
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value as DifficultyLevel)}
-                className="mt-1.5 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
               >
                 {DIFFICULTY_LEVELS.map((d) => (
                   <option key={d} value={d}>{d}</option>
@@ -445,7 +445,7 @@ export function CreateTrailClient({
             </div>
 
             <div>
-              <label htmlFor="trail-location" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+              <label htmlFor="trail-location" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                 Neighborhood / City
               </label>
               <input
@@ -453,13 +453,13 @@ export function CreateTrailClient({
                 value={locationName}
                 onChange={(e) => setLocationName(e.target.value)}
                 placeholder="e.g., Jordaan, Amsterdam"
-                className="mt-1.5 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="trail-country" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+                <label htmlFor="trail-country" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                   Country
                 </label>
                 <input
@@ -467,11 +467,11 @@ export function CreateTrailClient({
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
                   placeholder="Netherlands"
-                  className="mt-1.5 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="trail-duration" className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+                <label htmlFor="trail-duration" className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                   Est. minutes
                 </label>
                 <input
@@ -481,7 +481,7 @@ export function CreateTrailClient({
                   max={360}
                   value={estimatedMinutes}
                   onChange={(e) => setEstimatedMinutes(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2.5 text-sm text-[#202820] focus:border-[#435C46] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
                 />
               </div>
             </div>
@@ -489,7 +489,7 @@ export function CreateTrailClient({
 
           {/* Cover photo picker */}
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#09090B]">
               Cover photo
             </p>
             <div className="mt-2.5 grid gap-3 sm:grid-cols-3">
@@ -504,12 +504,12 @@ export function CreateTrailClient({
                   className={cn(
                     "overflow-hidden rounded-xl border-2 text-left transition-all",
                     coverImageUrl === preset.url
-                      ? "border-[#202820] shadow-md"
+                      ? "border-[#09090B] shadow-md"
                       : "border-transparent opacity-80 hover:opacity-100"
                   )}
                 >
                   <img src={preset.url} alt={preset.alt} className="h-24 w-full object-cover" />
-                  <p className="bg-[#F5F1E8] px-2.5 py-1.5 text-xs font-medium text-[#202820]">
+                  <p className="bg-[#FAFAFA] px-2.5 py-1.5 text-xs font-medium text-[#09090B]">
                     {preset.label}
                   </p>
                 </button>
@@ -521,7 +521,7 @@ export function CreateTrailClient({
               onChange={(e) => setCoverImageUrl(e.target.value)}
               placeholder="Or paste an image URL"
               aria-label="Cover image URL"
-              className="mt-3 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-4 py-2 text-xs text-[#202820]"
+              className="mt-3 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-4 py-2 text-xs text-[#09090B]"
             />
           </div>
 
@@ -529,7 +529,7 @@ export function CreateTrailClient({
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#202820] px-6 py-3 text-sm font-semibold text-[#FAF7F0] hover:bg-[#435C46]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#09090B] px-6 py-3 text-sm font-semibold text-[#FFFFFF] hover:bg-[#09090B]"
             >
               Next: Add checkpoints
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -542,12 +542,12 @@ export function CreateTrailClient({
       {step === 2 && (
         <section className="mt-8 grid gap-7 lg:grid-cols-[0.95fr_1.15fr]">
           <div className="space-y-4">
-            <div className="rounded-2xl border border-[#202820]/14 bg-[#FAF7F0] p-4">
+            <div className="rounded-2xl border border-[#09090B]/14 bg-[#FFFFFF] p-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold text-[#202820]">
+                <p className="text-sm font-semibold text-[#09090B]">
                   Click the map to place Stop {selectedIndex + 1}
                 </p>
-                <span className="font-mono text-[10px] text-[#435C46]">
+                <span className="font-mono text-[10px] text-[#09090B]">
                   {selectedCheckpoint
                     ? formatCoordinate({ lat: selectedCheckpoint.lat, lng: selectedCheckpoint.lng })
                     : ""}
@@ -566,15 +566,15 @@ export function CreateTrailClient({
               <SafetyNote compact className="mt-3" />
             </div>
 
-            <div className="rounded-2xl border border-[#202820]/14 bg-[#FAF7F0] p-4 space-y-2.5">
+            <div className="rounded-2xl border border-[#09090B]/14 bg-[#FFFFFF] p-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#435C46]">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#09090B]">
                   Stop order ({checkpoints.length})
                 </p>
                 <button
                   type="button"
                   onClick={handleAddCheckpoint}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#435C46] px-3 py-1 text-xs font-semibold text-[#FAF7F0] hover:bg-[#2f4331]"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#09090B] px-3 py-1 text-xs font-semibold text-[#FFFFFF] hover:bg-[#27272A]"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   Add stop
@@ -587,14 +587,14 @@ export function CreateTrailClient({
                   className={cn(
                     "flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2",
                     cp.localId === selectedCpId
-                      ? "border-[#202820] bg-[#EDE7D9]"
-                      : "border-[#202820]/12 bg-[#F5F1E8]"
+                      ? "border-[#09090B] bg-[#F4F4F5]"
+                      : "border-[#09090B]/12 bg-[#FAFAFA]"
                   )}
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D97F66] text-[11px] font-bold text-[#FAF7F0]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E14D2A] text-[11px] font-bold text-[#FFFFFF]">
                     {idx + 1}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-xs font-semibold text-[#202820]">
+                  <span className="min-w-0 flex-1 truncate text-xs font-semibold text-[#09090B]">
                     {cp.title || `Untitled stop ${idx + 1}`}
                   </span>
                   <button
@@ -604,7 +604,7 @@ export function CreateTrailClient({
                       handleMove(idx, -1);
                     }}
                     disabled={idx === 0}
-                    className="rounded p-1 text-[#525D50] hover:bg-[#FAF7F0] disabled:opacity-30"
+                    className="rounded p-1 text-[#52525B] hover:bg-[#FFFFFF] disabled:opacity-30"
                     aria-label="Move stop earlier"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
@@ -616,7 +616,7 @@ export function CreateTrailClient({
                       handleMove(idx, 1);
                     }}
                     disabled={idx === checkpoints.length - 1}
-                    className="rounded p-1 text-[#525D50] hover:bg-[#FAF7F0] disabled:opacity-30"
+                    className="rounded p-1 text-[#52525B] hover:bg-[#FFFFFF] disabled:opacity-30"
                     aria-label="Move stop later"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
@@ -627,7 +627,7 @@ export function CreateTrailClient({
                       e.stopPropagation();
                       handleRemove(cp.localId);
                     }}
-                    className="rounded p-1 text-[#7A2D1D] hover:bg-[#EAC6BD]/60"
+                    className="rounded p-1 text-[#B91C1C] hover:bg-[#FFF2EE]/60"
                     aria-label="Remove stop"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -640,26 +640,26 @@ export function CreateTrailClient({
           {selectedCheckpoint && (
             <div className="postcard rounded-3xl p-6 space-y-4">
               <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#D97F66]" aria-hidden="true" />
-                <h2 className="font-serif text-xl font-semibold text-[#202820]">
+                <MapPin className="h-4 w-4 text-[#E14D2A]" aria-hidden="true" />
+                <h2 className="font-sans font-semibold tracking-[-0.025em] text-xl font-semibold text-[#09090B]">
                   Editing Stop {selectedIndex + 1}
                 </h2>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                     Stop title
                   </label>
                   <input
                     value={selectedCheckpoint.title}
                     onChange={(e) => updateCheckpoint(selectedCheckpoint.localId, { title: e.target.value })}
                     placeholder="e.g., The Old Bookshop Door"
-                    className="mt-1 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-3.5 py-2 text-sm text-[#202820]"
+                    className="mt-1 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-3.5 py-2 text-sm text-[#09090B]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                     Place label
                   </label>
                   <input
@@ -668,13 +668,13 @@ export function CreateTrailClient({
                       updateCheckpoint(selectedCheckpoint.localId, { locationLabel: e.target.value })
                     }
                     placeholder="Public corner or landmark"
-                    className="mt-1 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-3.5 py-2 text-sm text-[#202820]"
+                    className="mt-1 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-3.5 py-2 text-sm text-[#09090B]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                   Description
                 </label>
                 <textarea
@@ -684,7 +684,7 @@ export function CreateTrailClient({
                     updateCheckpoint(selectedCheckpoint.localId, { description: e.target.value })
                   }
                   placeholder="Tell walkers where to pause safely and what this stop is about."
-                  className="mt-1 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-3.5 py-2 text-sm text-[#202820]"
+                  className="mt-1 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-3.5 py-2 text-sm text-[#09090B]"
                 />
               </div>
 
@@ -696,7 +696,7 @@ export function CreateTrailClient({
               />
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                   Fallback story notes / transcript draft (optional)
                 </label>
                 <textarea
@@ -706,12 +706,12 @@ export function CreateTrailClient({
                     updateCheckpoint(selectedCheckpoint.localId, { narrationScript: e.target.value })
                   }
                   placeholder="If you upload audio, AssemblyAI will generate a transcript automatically on the server."
-                  className="mt-1 w-full rounded-xl border border-[#202820]/18 bg-[#F5F1E8] px-3.5 py-2 text-sm text-[#202820]"
+                  className="mt-1 w-full rounded-xl border border-[#09090B]/18 bg-[#FAFAFA] px-3.5 py-2 text-sm text-[#09090B]"
                 />
               </div>
 
-              <div className="rounded-xl border border-[#B8A24A]/35 bg-[#E9D894]/22 p-3.5 space-y-2.5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#435C46]">
+              <div className="rounded-xl border border-[#D4D4D8]/35 bg-[#F4F4F5]/22 p-3.5 space-y-2.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#09090B]">
                   Optional discovery challenge
                 </p>
                 <input
@@ -720,7 +720,7 @@ export function CreateTrailClient({
                     updateCheckpoint(selectedCheckpoint.localId, { challengePrompt: e.target.value })
                   }
                   placeholder="e.g., Look up above the blue awning — what animal is carved into the stone?"
-                  className="w-full rounded-xl border border-[#202820]/18 bg-[#FAF7F0] px-3.5 py-2 text-sm text-[#202820]"
+                  className="w-full rounded-xl border border-[#09090B]/18 bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#09090B]"
                 />
                 <input
                   value={selectedCheckpoint.challengeHint}
@@ -728,7 +728,7 @@ export function CreateTrailClient({
                     updateCheckpoint(selectedCheckpoint.localId, { challengeHint: e.target.value })
                   }
                   placeholder="Optional hint"
-                  className="w-full rounded-xl border border-[#202820]/15 bg-[#FAF7F0] px-3.5 py-1.5 text-xs text-[#525D50]"
+                  className="w-full rounded-xl border border-[#09090B]/15 bg-[#FFFFFF] px-3.5 py-1.5 text-xs text-[#52525B]"
                 />
               </div>
 
@@ -736,7 +736,7 @@ export function CreateTrailClient({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#202820]/20 px-4 py-2.5 text-xs font-semibold text-[#202820]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#09090B]/20 px-4 py-2.5 text-xs font-semibold text-[#09090B]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   Back
@@ -744,7 +744,7 @@ export function CreateTrailClient({
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#202820] px-5 py-2.5 text-xs font-semibold text-[#FAF7F0] hover:bg-[#435C46]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#09090B] px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#09090B]"
                 >
                   Preview trail
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -759,29 +759,29 @@ export function CreateTrailClient({
       {step === 3 && (
         <section className="mt-8 postcard rounded-3xl p-6 sm:p-8 space-y-6">
           <div className="grid gap-6 md:grid-cols-[0.9fr_1.1fr]">
-            <div className="overflow-hidden rounded-2xl border border-[#202820]/14">
+            <div className="overflow-hidden rounded-2xl border border-[#09090B]/14">
               <img src={coverImageUrl} alt={coverAlt} className="aspect-[4/3] w-full object-cover" />
             </div>
             <div className="space-y-3">
-              <span className="inline-block rounded-full bg-[#E9D894] px-3 py-1 text-xs font-semibold text-[#202820]">
+              <span className="inline-block rounded-full bg-[#F4F4F5] px-3 py-1 text-xs font-semibold text-[#09090B]">
                 {category}
               </span>
-              <h2 className="font-serif text-3xl font-semibold text-[#202820]">
+              <h2 className="font-sans font-semibold tracking-[-0.025em] text-3xl font-semibold text-[#09090B]">
                 {title || "Untitled trail"}
               </h2>
-              <p className="text-sm font-medium text-[#435C46]">
+              <p className="text-sm font-medium text-[#09090B]">
                 {locationName || "Location pending"}, {country || "Country"} · {formatDurationMinutes(estimatedMinutes)} · {difficulty}
               </p>
-              <p className="text-sm leading-relaxed text-[#525D50]">
+              <p className="text-sm leading-relaxed text-[#52525B]">
                 {description || "No description entered yet."}
               </p>
-              <div className="pt-2 space-y-1.5 text-xs text-[#3E493C]">
+              <div className="pt-2 space-y-1.5 text-xs text-[#52525B]">
                 {checkpoints.map((cp, idx) => (
-                  <div key={cp.localId} className="flex items-center justify-between rounded-lg bg-[#F5F1E8] px-3 py-2">
+                  <div key={cp.localId} className="flex items-center justify-between rounded-lg bg-[#FAFAFA] px-3 py-2">
                     <span className="font-medium">
                       {idx + 1}. {cp.title || "Untitled stop"}
                     </span>
-                    <span className="font-mono text-[10px] text-[#525D50]">
+                    <span className="font-mono text-[10px] text-[#52525B]">
                       {cp.audio ? "Audio attached" : "Text / preview"}
                     </span>
                   </div>
@@ -791,16 +791,16 @@ export function CreateTrailClient({
           </div>
 
           {progressMsg && (
-            <p className="rounded-xl bg-[#E9D894]/45 px-4 py-2.5 text-xs font-medium text-[#202820]">
+            <p className="rounded-xl bg-[#F4F4F5]/45 px-4 py-2.5 text-xs font-medium text-[#09090B]">
               {progressMsg}
             </p>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-[#202820]/15 pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-solid border-[#09090B]/15 pt-5">
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#202820]/20 px-5 py-2.5 text-sm font-semibold text-[#202820]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#09090B]/20 px-5 py-2.5 text-sm font-semibold text-[#09090B]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Edit stops
@@ -811,7 +811,7 @@ export function CreateTrailClient({
                 type="button"
                 disabled={submitting}
                 onClick={() => handleSubmit("draft")}
-                className="rounded-full border border-[#202820]/22 bg-[#FAF7F0] px-5 py-2.5 text-sm font-semibold text-[#202820] hover:bg-[#EDE7D9] disabled:opacity-50"
+                className="rounded-full border border-[#09090B]/22 bg-[#FFFFFF] px-5 py-2.5 text-sm font-semibold text-[#09090B] hover:bg-[#F4F4F5] disabled:opacity-50"
               >
                 Save draft
               </button>
@@ -819,7 +819,7 @@ export function CreateTrailClient({
                 type="button"
                 disabled={submitting}
                 onClick={() => handleSubmit("published")}
-                className="rounded-full bg-[#D97F66] px-6 py-2.5 text-sm font-semibold text-[#FAF7F0] hover:bg-[#b95f47] disabled:opacity-50"
+                className="rounded-full bg-[#E14D2A] px-6 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#C93D1D] disabled:opacity-50"
               >
                 {submitting ? "Publishing…" : "Publish trail"}
               </button>
