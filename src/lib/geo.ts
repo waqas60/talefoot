@@ -30,7 +30,7 @@ export function haversineDistanceMeters(a: GeoPoint, b: GeoPoint): number {
 export function formatDistance(meters: number): string {
   if (!Number.isFinite(meters) || meters < 0) return "—";
   if (meters < 1000) return `${Math.round(meters)} m`;
-  return `${(meters / 1000).toFixed(1)} km`;
+  return `${(Math.round(meters / 100) / 10).toFixed(1)} km`;
 }
 
 export function totalRouteDistanceMeters(points: GeoPoint[]): number {
