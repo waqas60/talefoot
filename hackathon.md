@@ -13,7 +13,7 @@
 - **Auth:** Convex Auth
 - **AI models:** none
 - **Started:** 2026-12-24T15:51:44Z
-- **Last updated:** 2026-12-24T16:12:40Z
+- **Last updated:** 2026-12-24T16:21:00Z
 
 ## Partner evidence
 
@@ -33,3 +33,6 @@ Connected all App Router pages (`/`, `/explore`, `/trails/[slug]`, `/trails/[slu
 
 ### 2026-12-24 - 8659886
 Migrated ESLint to native flat config (`eslint.config.mjs`), resolved React 19 hook rules across interactive components, and fixed browser-QA issues: hero sticker overlap, premature `speechSynthesis` end events during sample preview playback, initial Leaflet pin rendering via explicit `mapReady` state, tablet postcard badge overlap, mobile hero grid width clipping, and replaced a Unicode glyph in `src/app/opengraph-image.tsx` with pure CSS geometry.
+
+### 2026-12-24 - 94870d6
+Upgraded the landing page with `Caveat` handwritten annotations, scroll-linked parallax and self-drawing SVG route animations, a butter-yellow destination marquee, a `"Surprise me"` random preview shuffle, interactive category filtering on the homepage, sage-mist and blush color-blocked chapters, and expanded sample data from 3 to 6 clearly labelled trails by adding Marrakech Medina, Bryggen Wharf (Bergen), and El Retiro Park (Madrid) with bespoke vintage postcard SVGs (`public/images/postcard-market.svg`, `public/images/postcard-harbor.svg`, `public/images/postcard-park.svg`, `src/lib/seed-data.ts`, `src/components/LandingPageClient.tsx`).
