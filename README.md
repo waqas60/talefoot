@@ -13,6 +13,10 @@ Talefoot is a location-based community audio storytelling app where you can expl
 - **Honest Labels:** Sample preview audio (`AssemblyAI-TTS-1.1`) is clearly badged separately from human community recordings.
 - **Live Visit Counter:** The footer tracks real per-session visits in Convex (`siteMetrics` via `analytics:getVisitCount` and `analytics:recordVisit`) with zero inflated numbers.
 
+## Architecture
+
+![Talefoot Architecture](./public/images/architecture.svg)
+
 ## Tech Stack
 
 - **Frontend:** Next.js App Router, React, TypeScript, Tailwind CSS v4, Framer Motion, Leaflet + OpenStreetMap

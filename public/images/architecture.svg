@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-label="Talefoot Architecture Diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#52525B"/>
+    </marker>
+    <style>
+      .axis { font-family: "Segoe UI", ui-rounded, "Comic Sans MS", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 600; fill: #71717A; letter-spacing: 0.02em; }
+      .title { font-family: "Segoe UI", ui-rounded, "Helvetica Neue", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #09090B; }
+      .note { font-family: "Segoe UI", ui-rounded, "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 500; fill: #27272A; }
+      .edge { font-family: "Segoe UI", ui-rounded, "Helvetica Neue", Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #52525B; }
+    </style>
+  </defs>
+
+  <!-- Crisp white canvas for light & dark GitHub themes -->
+  <rect x="0" y="0" width="920" height="560" rx="20" fill="#FFFFFF"/>
+
+  <!-- Top column labels -->
+  <text x="275" y="42" text-anchor="middle" class="axis">Experience</text>
+  <text x="665" y="42" text-anchor="middle" class="axis">Platform</text>
+
+  <!-- Left row labels (rotated) -->
+  <text x="42" y="182" text-anchor="middle" class="axis" transform="rotate(-90 42 182)">Core</text>
+  <text x="42" y="410" text-anchor="middle" class="axis" transform="rotate(-90 42 410)">Trust &amp; AI</text>
+
+  <!-- Dashed outer rounded frame -->
+  <rect x="74" y="58" width="810" height="474" rx="28" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2.5" stroke-dasharray="11 8"/>
+
+  <!-- Dashed quadrant dividers -->
+  <line x1="479" y1="62" x2="479" y2="528" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="9 7"/>
+  <line x1="78" y1="295" x2="880" y2="295" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="9 7"/>
+
+  <!-- ==================== Q1: FRONTEND (Blue pastel) ==================== -->
+  <!-- Header pill shadow + box -->
+  <rect x="190" y="83" width="184" height="38" rx="11" fill="#7DD3FC"/>
+  <rect x="186" y="79" width="184" height="38" rx="11" fill="#BAE6FD" stroke="#18181B" stroke-width="2"/>
+  <text x="278" y="104" text-anchor="middle" class="title">Frontend</text>
+
+  <!-- Sticky note 1 -->
+  <rect x="106" y="137" width="174" height="58" rx="13" fill="#DBEAFE"/>
+  <rect x="102" y="133" width="174" height="58" rx="13" fill="#F0F9FF" stroke="#18181B" stroke-width="1.8"/>
+  <text x="189" y="159" text-anchor="middle" class="note">Next.js 16 + React 19</text>
+  <text x="189" y="178" text-anchor="middle" class="note">Tailwind v4 + Motion</text>
+
+  <!-- Sticky note 2 -->
+  <rect x="291" y="159" width="166" height="58" rx="13" fill="#DBEAFE"/>
+  <rect x="287" y="155" width="166" height="58" rx="13" fill="#F0F9FF" stroke="#18181B" stroke-width="1.8"/>
+  <text x="370" y="181" text-anchor="middle" class="note">Leaflet + OSM maps</text>
+  <text x="370" y="200" text-anchor="middle" class="note">10 trails · 9 countries</text>
+
+  <!-- Sticky note 3 -->
+  <rect x="150" y="223" width="186" height="54" rx="13" fill="#DBEAFE"/>
+  <rect x="146" y="219" width="186" height="54" rx="13" fill="#F0F9FF" stroke="#18181B" stroke-width="1.8"/>
+  <text x="239" y="243" text-anchor="middle" class="note">MediaRecorder audio</text>
+  <text x="239" y="262" text-anchor="middle" class="note">Explore · Play · Create</text>
+
+  <!-- ==================== Q2: BACKEND & DATA (Pink pastel) ==================== -->
+  <rect x="594" y="83" width="184" height="38" rx="11" fill="#F9A8D4"/>
+  <rect x="590" y="79" width="184" height="38" rx="11" fill="#FBCFE8" stroke="#18181B" stroke-width="2"/>
+  <text x="682" y="104" text-anchor="middle" class="title">Convex Backend</text>
+
+  <!-- Sticky note 1 -->
+  <rect x="514" y="137" width="174" height="58" rx="13" fill="#FCE7F3"/>
+  <rect x="510" y="133" width="174" height="58" rx="13" fill="#FDF2F8" stroke="#18181B" stroke-width="1.8"/>
+  <text x="597" y="159" text-anchor="middle" class="note">DB + live queries</text>
+  <text x="597" y="178" text-anchor="middle" class="note">16 indexes · search</text>
+
+  <!-- Sticky note 2 -->
+  <rect x="699" y="159" width="166" height="58" rx="13" fill="#FCE7F3"/>
+  <rect x="695" y="155" width="166" height="58" rx="13" fill="#FDF2F8" stroke="#18181B" stroke-width="1.8"/>
+  <text x="778" y="181" text-anchor="middle" class="note">@convex-dev/auth v2</text>
+  <text x="778" y="200" text-anchor="middle" class="note">sessions + roles</text>
+
+  <!-- Sticky note 3 -->
+  <rect x="562" y="223" width="212" height="54" rx="13" fill="#FCE7F3"/>
+  <rect x="558" y="219" width="212" height="54" rx="13" fill="#FDF2F8" stroke="#18181B" stroke-width="1.8"/>
+  <text x="664" y="243" text-anchor="middle" class="note">File storage (audio)</text>
+  <text x="664" y="262" text-anchor="middle" class="note">siteMetrics visit counter</text>
+
+  <!-- ==================== Q3: AUDIO & AI (Green pastel) ==================== -->
+  <rect x="190" y="320" width="184" height="38" rx="11" fill="#86EFAC"/>
+  <rect x="186" y="316" width="184" height="38" rx="11" fill="#BBF7D0" stroke="#18181B" stroke-width="2"/>
+  <text x="278" y="341" text-anchor="middle" class="title">Audio &amp; AI</text>
+
+  <!-- Sticky note 1 -->
+  <rect x="106" y="376" width="180" height="58" rx="13" fill="#DCFCE7"/>
+  <rect x="102" y="372" width="180" height="58" rx="13" fill="#F0FDF4" stroke="#18181B" stroke-width="1.8"/>
+  <text x="192" y="398" text-anchor="middle" class="note">AssemblyAI SDK</text>
+  <text x="192" y="417" text-anchor="middle" class="note">Server-side only key</text>
+
+  <!-- Sticky note 2 -->
+  <rect x="296" y="398" width="162" height="58" rx="13" fill="#DCFCE7"/>
+  <rect x="292" y="394" width="162" height="58" rx="13" fill="#F0FDF4" stroke="#18181B" stroke-width="1.8"/>
+  <text x="373" y="420" text-anchor="middle" class="note">Auto subtitles</text>
+  <text x="373" y="439" text-anchor="middle" class="note">status + retry flow</text>
+
+  <!-- Sticky note 3 -->
+  <rect x="150" y="462" width="210" height="54" rx="13" fill="#DCFCE7"/>
+  <rect x="146" y="458" width="210" height="54" rx="13" fill="#F0FDF4" stroke="#18181B" stroke-width="1.8"/>
+  <text x="251" y="482" text-anchor="middle" class="note">TTS-1.1 sample previews</text>
+  <text x="251" y="501" text-anchor="middle" class="note">30 MP3 clips in public/</text>
+
+  <!-- ==================== Q4: PRIVACY & SAFETY (Yellow pastel) ==================== -->
+  <rect x="594" y="320" width="184" height="38" rx="11" fill="#FDE047"/>
+  <rect x="590" y="316" width="184" height="38" rx="11" fill="#FEF08A" stroke="#18181B" stroke-width="2"/>
+  <text x="682" y="341" text-anchor="middle" class="title">Privacy &amp; Safety</text>
+
+  <!-- Sticky note 1 -->
+  <rect x="514" y="376" width="174" height="58" rx="13" fill="#FEF9C3"/>
+  <rect x="510" y="372" width="174" height="58" rx="13" fill="#FEFCE8" stroke="#18181B" stroke-width="1.8"/>
+  <text x="597" y="398" text-anchor="middle" class="note">No background GPS</text>
+  <text x="597" y="417" text-anchor="middle" class="note">on-demand check only</text>
+
+  <!-- Sticky note 2 -->
+  <rect x="699" y="398" width="166" height="58" rx="13" fill="#FEF9C3"/>
+  <rect x="695" y="394" width="166" height="58" rx="13" fill="#FEFCE8" stroke="#18181B" stroke-width="1.8"/>
+  <text x="778" y="420" text-anchor="middle" class="note">Tap-to-play audio</text>
+  <text x="778" y="439" text-anchor="middle" class="note">never auto-plays</text>
+
+  <!-- Sticky note 3 -->
+  <rect x="556" y="462" width="224" height="54" rx="13" fill="#FEF9C3"/>
+  <rect x="552" y="458" width="224" height="54" rx="13" fill="#FEFCE8" stroke="#18181B" stroke-width="1.8"/>
+  <text x="664" y="482" text-anchor="middle" class="note">Honest audio badges</text>
+  <text x="664" y="501" text-anchor="middle" class="note">Sample vs Human voice</text>
+
+  <!-- ==================== FLOW ARROWS ==================== -->
+  <!-- Frontend <-> Convex Backend -->
+  <line x1="455" y1="184" x2="506" y2="184" stroke="#52525B" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect x="458" y="158" width="46" height="17" rx="6" fill="#FFFFFF"/>
+  <text x="481" y="170" text-anchor="middle" class="edge">sync</text>
+
+  <!-- Convex Backend -> Audio & AI (diagonal via node action) -->
+  <path d="M 556 250 Q 480 296 459 412" fill="none" stroke="#52525B" stroke-width="1.9" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <rect x="456" y="294" width="54" height="17" rx="6" fill="#FFFFFF"/>
+  <text x="483" y="306" text-anchor="middle" class="edge">action</text>
+
+  <!-- Frontend -> Audio previews -->
+  <path d="M 218 275 L 218 313" fill="none" stroke="#52525B" stroke-width="1.9" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <rect x="180" y="286" width="76" height="17" rx="6" fill="#FFFFFF"/>
+  <text x="218" y="298" text-anchor="middle" class="edge">audio + text</text>
+</svg>
