@@ -15,7 +15,7 @@ Talefoot is a location-based community audio storytelling app where you can expl
 
 ## Architecture
 
-![Talefoot Architecture](./public/images/architecture.svg)
+![Talefoot Architecture](./public/images/talefoot-architecture.svg)
 
 ## Tech Stack
 

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" width="880" height="260" role="img" aria-label="Talefoot Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 2 2 L 9.5 6 L 2 10" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .t { font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive, sans-serif; font-style: italic; fill: #1e1e1e; }
+      .h { font-size: 16.5px; font-weight: 700; }
+      .s { font-size: 12.5px; fill: #3f3f46; }
+      .l { font-size: 11px; fill: #52525b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="880" height="260" rx="12" fill="#FFFFFF"/>
+
+  <!-- Box 1: Browser / User -->
+  <path d="M 38 78 Q 88 75, 138 78 Q 146 79, 145 120 Q 146 162, 137 164 Q 88 166, 38 164 Q 30 163, 31 120 Q 30 79, 38 78 Z"
+        fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="88" y="114" text-anchor="middle" class="t h">User</text>
+  <text x="88" y="136" text-anchor="middle" class="t s">explore · listen</text>
+  <text x="88" y="152" text-anchor="middle" class="t s">record audio</text>
+
+  <!-- Arrow 1: User -> Next.js -->
+  <path d="M 149 121 Q 176 118, 203 121" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <!-- Box 2: Next.js App -->
+  <path d="M 218 70 Q 302 67, 386 70 Q 396 71, 395 122 Q 396 173, 385 175 Q 302 178, 219 175 Q 209 174, 210 122 Q 209 72, 218 70 Z"
+        fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="302" y="102" text-anchor="middle" class="t h">Next.js App</text>
+  <text x="302" y="126" text-anchor="middle" class="t s">React + Tailwind</text>
+  <text x="302" y="144" text-anchor="middle" class="t s">Leaflet + OSM maps</text>
+  <text x="302" y="162" text-anchor="middle" class="t s">MediaRecorder mic</text>
+
+  <!-- Arrow 2: Next.js <-> Convex -->
+  <path d="M 400 121 Q 430 118, 460 121" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="430" y="109" text-anchor="middle" class="t l">sync</text>
+
+  <!-- Box 3: Convex -->
+  <path d="M 475 70 Q 559 67, 643 70 Q 653 71, 652 122 Q 653 173, 642 175 Q 559 178, 476 175 Q 466 174, 467 122 Q 466 72, 475 70 Z"
+        fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="559" y="102" text-anchor="middle" class="t h">Convex</text>
+  <text x="559" y="126" text-anchor="middle" class="t s">database + live queries</text>
+  <text x="559" y="144" text-anchor="middle" class="t s">auth v2 + file storage</text>
+  <text x="559" y="162" text-anchor="middle" class="t s">visit counter</text>
+
+  <!-- Arrow 3: Convex -> AssemblyAI -->
+  <path d="M 657 121 Q 684 118, 711 121" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="684" y="109" text-anchor="middle" class="t l">action</text>
+
+  <!-- Box 4: AssemblyAI -->
+  <path d="M 726 78 Q 786 75, 845 78 Q 853 79, 852 121 Q 853 163, 844 165 Q 786 167, 726 165 Q 718 164, 719 121 Q 718 79, 726 78 Z"
+        fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="786" y="110" text-anchor="middle" class="t h">AssemblyAI</text>
+  <text x="786" y="133" text-anchor="middle" class="t s">auto subtitles</text>
+  <text x="786" y="151" text-anchor="middle" class="t s">TTS previews</text>
+
+  <!-- Simple quiet handwritten note below -->
+  <path d="M 165 204 Q 440 201, 715 204" fill="none" stroke="#d4d4d8" stroke-width="1.2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text x="440" y="229" text-anchor="middle" class="t l">no background GPS  ·  tap-to-play audio  ·  sample vs human badges  ·  10 trails across 9 countries</text>
+</svg>
