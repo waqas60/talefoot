@@ -11,14 +11,14 @@
 - **Partner stack:** convex, assemblyai
 - **Convex features:** schema, tables, indexes, full-text search, queries, mutations, actions, file storage, realtime queries, registered component
 - **Auth:** Convex Auth
-- **AI models:** none
+- **AI models:** assemblyai-tts-1-1 (sample preview voice generation)
 - **Started:** 2026-12-24T15:51:44Z
-- **Last updated:** 2026-12-25T07:13:00Z
+- **Last updated:** 2026-12-25T07:32:00Z
 
 ## Partner evidence
 
 - **Convex:** schema, indexes, full-text search, queries, mutations, Node actions, file storage, realtime queries, and Convex Auth v2 component registration (`convex/schema.ts`, `convex/convex.config.ts`, `convex/auth.config.ts`, `convex/auth.ts`, `convex/trails.ts`, `convex/progress.ts`, `convex/reports.ts`, `convex/users.ts`, `convex/seed.ts`, `src/components/AppProviders.tsx`)
-- **AssemblyAI:** official `assemblyai` SDK called server-side from a Convex Node action to transcribe stored checkpoint audio and persist status transitions (`waiting`, `uploading`, `processing`, `completed`, `failed`) with retry support (`convex/transcription.ts`, `convex/transcriptionHelpers.ts`, `package.json`, `.env.example`)
+- **AssemblyAI:** official `assemblyai` SDK for server-side audio transcription (`convex/transcription.ts`, `convex/transcriptionHelpers.ts`) and `assemblyai-tts-1-1` voice preview generation (`scripts/generate-sample-audio.mjs`, `public/audio/`, `package.json`, `.env.example`)
 
 ## Log
 
@@ -45,3 +45,6 @@ Connected the app to the live Convex development deployment (`gallant-shepherd-4
 
 ### 2026-12-25 - ef65f98
 Built a custom animated SVG cartoon mascot crew (`src/components/TalefootCartoons.tsx` — Pin-Pal headphones buddy, Leaf-Note, Mic-Cloud, Sun-Pin, meditating Zen-Pin, and floating doodles) and restructured the pure-white landing page (`src/components/LandingPageClient.tsx`) with cartoon-framed hero, 6-tile bento showcase, 3-up device frames, alternating 50/50 split chapters, live map + audio switcher, meditating Privacy & Safety showcase, interactive FAQ accordion, and closing waving mascot banner. Verified responsive across `1440×900`, `768×1024`, and `390×844` with zero console errors.
+
+### 2026-12-25 - AssemblyAI-TTS-1.1 natural preview voices
+Generated 18 natural 44.1 kHz MP3 preview clips across all 6 sample trails using `assemblyai-tts-1-1` (`aai-montgomery` and `aai-michael`) via `scripts/generate-sample-audio.mjs` (reads `ASSEMBLYAI_API_KEY` from env only), wired `convex/trails.ts` and `src/lib/seed-data.ts` to serve `/audio/<slug>-<order>.mp3` for demo checkpoints, and kept all sample clips clearly badged as `Sample preview` (`AssemblyAI-TTS-1.1 preview voice`).

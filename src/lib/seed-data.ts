@@ -610,7 +610,7 @@ export function buildSeedTrailDTOs(): TrailDetailDTO[] {
         lat: cp.lat,
         lng: cp.lng,
         locationLabel: cp.locationLabel,
-        audioUrl: null,
+        audioUrl: `/audio/${trail.slug}-${cp.order}.mp3`,
         audioStorageId: null,
         audioDurationSeconds: cp.audioDurationSeconds,
         audioOrigin: cp.audioOrigin,

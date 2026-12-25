@@ -37,7 +37,9 @@ async function hydrateTrailWithCheckpoints(
     sorted.map(async (cp) => {
       const audioUrl = cp.audioStorageId
         ? await ctx.storage.getUrl(cp.audioStorageId)
-        : null;
+        : trail.isDemoSeed
+          ? `/audio/${trail.slug}-${cp.order}.mp3`
+          : null;
       return {
         id: String(cp._id),
         trailId: String(cp.trailId),

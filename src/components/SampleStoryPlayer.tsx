@@ -266,9 +266,11 @@ export function AudioStoryPlayer({
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <AudioOriginBadge origin={audioOrigin} compact={compact} />
-        {!hasRealAudio && (
-          <span className="text-[11px] text-[#6F786C]">
-            Uses browser speech preview · human recordings play directly
+        {audioOrigin === "sample_narration" && (
+          <span className="text-[11px] text-[#71717A]">
+            {hasRealAudio
+              ? "AssemblyAI-TTS-1.1 preview voice"
+              : "Browser speech preview · human recordings play directly"}
           </span>
         )}
       </div>
