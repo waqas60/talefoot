@@ -65,32 +65,11 @@ export function Footer() {
             </p>
           </div>
 
-          <nav
-            className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#F4F4F5]/90 p-1 self-start sm:self-auto"
-            aria-label="Footer navigation"
-          >
-            {[
-              { href: "/explore", label: "Explore" },
-              { href: "/create", label: "Create" },
-              { href: "/profile", label: "Profile" },
-              { href: "/auth", label: "Sign in" },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-full px-4 py-1.5 text-xs font-medium text-[#52525B] transition-all hover:bg-white hover:text-[#09090B] hover:shadow-sm"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {convexReady && <LiveVisitCounter />}
-            <p className="text-[11px] text-[#A1A1AA]">
-              Maps © OpenStreetMap
-            </p>
-          </div>
+          {convexReady && (
+            <div className="flex items-center self-start sm:self-auto">
+              <LiveVisitCounter />
+            </div>
+          )}
         </div>
       </div>
 
