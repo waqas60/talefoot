@@ -13,7 +13,7 @@
 - **Auth:** Convex Auth
 - **AI models:** none
 - **Started:** 2026-12-24T15:51:44Z
-- **Last updated:** 2026-12-25T07:01:50Z
+- **Last updated:** 2026-12-25T07:13:00Z
 
 ## Partner evidence
 
@@ -42,3 +42,6 @@ Redesigned the entire visual system around a crisp pure-white (`#FFFFFF`), obsid
 
 ### 2026-12-25 - live Convex dev setup
 Connected the app to the live Convex development deployment (`gallant-shepherd-434`), pushed `convex/schema.ts` with 16 indexes (including `search_trails`), installed `@convex-dev/auth` v2 components (`auth`, `authPassword`, `authPassword/rateLimiter`, `authUsername`), configured server-only `ASSEMBLYAI_API_KEY` on Convex env (never committed), seeded all 6 sample trails (18 checkpoints) via `seed:seedDemoTrails`, and verified `trails:listPublished` returns all 6 trails live alongside green `typecheck`, `test` (`9/9`), `lint`, and `next build` checks.
+
+### 2026-12-25 - ef65f98
+Built a custom animated SVG cartoon mascot crew (`src/components/TalefootCartoons.tsx` — Pin-Pal headphones buddy, Leaf-Note, Mic-Cloud, Sun-Pin, meditating Zen-Pin, and floating doodles) and restructured the pure-white landing page (`src/components/LandingPageClient.tsx`) with cartoon-framed hero, 6-tile bento showcase, 3-up device frames, alternating 50/50 split chapters, live map + audio switcher, meditating Privacy & Safety showcase, interactive FAQ accordion, and closing waving mascot banner. Verified responsive across `1440×900`, `768×1024`, and `390×844` with zero console errors.
