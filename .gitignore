@@ -49,3 +49,12 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# local agent tooling & extra markdown docs (keep only README.md on GitHub)
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md
+SETUP.md
+docs/
+hackathon.md
