@@ -2,6 +2,8 @@
 
 **Every place has a story. Find yours.**
 
+**Live:** [talefoot.vercel.app](https://talefoot.vercel.app)
+
 Talefoot is a location-based community audio storytelling app where you can explore interactive walking trails, listen to place-based stories with subtitles, try optional mini discovery challenges, and record your own trails.
 
 ## Features
