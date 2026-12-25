@@ -20,7 +20,6 @@ import {
   Mic,
   RefreshCw,
   ShieldCheck,
-  Shuffle,
   Sparkles,
 } from "lucide-react";
 import { cn, formatDurationMinutes } from "@/lib/utils";
@@ -114,16 +113,6 @@ export function LandingPageClient({
     [trails, activeMapTrail?.id]
   );
 
-  const handleShuffle = () => {
-    if (trails.length < 2) return;
-    let next = activeIdx;
-    while (next === activeIdx) {
-      next = Math.floor(Math.random() * trails.length);
-    }
-    setActiveIdx(next);
-    setActiveMapTrailId(trails[next].id);
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       {/* Crisp scroll progress hairline */}
@@ -172,39 +161,25 @@ export function LandingPageClient({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.48, delay: 0.18 }}
-                className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
+                className="mt-7 flex flex-wrap items-center justify-center gap-3"
               >
                 <motion.div whileHover={{ y: -2, scale: 1.02 }} whileTap={{ scale: 0.97 }}>
                   <Link
                     href="/explore"
-                    className="group inline-flex items-center gap-2 rounded-full bg-[#09090B] px-5 py-2.5 text-sm font-medium text-white shadow-[0_8px_22px_-8px_rgba(9,9,11,0.45)] transition-colors hover:bg-[#27272A]"
+                    className="inline-flex items-center justify-center rounded-full bg-[#09090B] px-6 py-2.5 text-sm font-medium text-white shadow-[0_8px_22px_-8px_rgba(9,9,11,0.45)] transition-colors hover:bg-[#27272A]"
                   >
                     Explore stories
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </Link>
                 </motion.div>
 
                 <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
                   <Link
                     href="/create"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-5 py-2.5 text-sm font-medium text-[#09090B] transition-colors hover:bg-[#FAFAFA]"
+                    className="inline-flex items-center justify-center rounded-full border border-[#E4E4E7] bg-white px-6 py-2.5 text-sm font-medium text-[#09090B] transition-colors hover:bg-[#FAFAFA]"
                   >
-                    <Mic className="h-4 w-4 text-[#E14D2A]" aria-hidden="true" />
                     Create a trail
                   </Link>
                 </motion.div>
-
-                <motion.button
-                  type="button"
-                  onClick={handleShuffle}
-                  aria-label="Surprise me with a random trail preview"
-                  title="Pick a random trail preview"
-                  whileHover={{ y: -2, rotate: -12, scale: 1.08 }}
-                  whileTap={{ scale: 0.92, rotate: 24 }}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B] transition-colors hover:bg-[#F4F4F5] hover:text-[#09090B]"
-                >
-                  <Shuffle className="h-4 w-4" aria-hidden="true" />
-                </motion.button>
               </motion.div>
 
               {/* Mobile / tablet adorable cartoon trio */}
