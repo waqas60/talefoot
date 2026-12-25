@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="oaxSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="58%" stop-color="#FBCFE8"/>
+      <stop offset="100%" stop-color="#FED7AA"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#oaxSky)"/>
+  <!-- Papel picado festive banner strings -->
+  <path d="M0 95 Q200 145 400 95 Q600 145 800 95" stroke="#09090B" stroke-width="2" opacity="0.35"/>
+  <rect x="85" y="112" width="44" height="36" rx="4" fill="#FF6B4A"/>
+  <rect x="175" y="118" width="44" height="36" rx="4" fill="#FFD23F"/>
+  <rect x="265" y="112" width="44" height="36" rx="4" fill="#4ADE80"/>
+  <rect x="490" y="112" width="44" height="36" rx="4" fill="#5CB8FF"/>
+  <rect x="580" y="118" width="44" height="36" rx="4" fill="#FF8FAB"/>
+  <rect x="670" y="112" width="44" height="36" rx="4" fill="#FFD23F"/>
+  <!-- Santo Domingo green-cantera stone facade -->
+  <rect x="170" y="255" width="460" height="345" fill="#D1FAE5"/>
+  <rect x="150" y="210" width="90" height="390" fill="#A7F3D0"/>
+  <rect x="560" y="210" width="90" height="390" fill="#A7F3D0"/>
+  <path d="M150 210 Q195 152 240 210 Z" fill="#FACC15"/>
+  <path d="M560 210 Q605 152 650 210 Z" fill="#FACC15"/>
+  <!-- Central arched wooden doorway -->
+  <path d="M335 600 L335 425 Q400 355 465 425 L465 600 Z" fill="#9A3412"/>
+  <rect x="368" y="295" width="64" height="44" rx="22" fill="#0F766E"/>
+  <!-- Terracotta buildings flanking plaza -->
+  <rect x="0" y="340" width="150" height="260" fill="#FF6B4A"/>
+  <rect x="650" y="340" width="150" height="260" fill="#E14D2A"/>
+  <!-- Agave plants & marigolds foreground -->
+  <path d="M60 560 L90 475 L120 560 Z" fill="#0F766E"/>
+  <path d="M90 560 L132 490 L152 560 Z" fill="#16A34A"/>
+  <circle cx="290" cy="548" r="16" fill="#F59E0B"/>
+  <circle cx="322" cy="558" r="14" fill="#FB923C"/>
+  <circle cx="495" cy="552" r="16" fill="#F59E0B"/>
+  <circle cx="528" cy="542" r="14" fill="#FB923C"/>
+  <!-- Plaza stone floor -->
+  <rect x="0" y="560" width="800" height="40" fill="#FEF3C7"/>
+</svg>

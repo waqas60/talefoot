@@ -6,11 +6,12 @@ Talefoot is a location-based community audio storytelling app where you can expl
 
 ## Features
 
-- **Explore:** Browse trails on an interactive map or grid, search by city/keyword, filter by category, and sort with a one-time location check.
+- **Explore:** Browse 10 sample trails across 9 countries (including Pakistan, Portugal, Japan, Turkey, Mexico, Morocco, Norway, Spain, and the USA) on an interactive map or grid, search by city/keyword, filter by category or country, and sort with a one-time location check.
 - **Play:** Listen to checkpoints with user-initiated audio playback, readable subtitles, route overview, optional discovery challenges, and progress tracking.
 - **Create:** Place stops on the map, reorder them, record audio in the browser or upload files, and generate subtitles server-side with AssemblyAI.
 - **Passport Profile:** Save trails, view created and completed trails, and unlock explorer stamps from real activity.
 - **Honest Labels:** Sample preview audio (`AssemblyAI-TTS-1.1`) is clearly badged separately from human community recordings.
+- **Live Visit Counter:** The footer tracks real per-session visits in Convex (`siteMetrics` via `analytics:getVisitCount` and `analytics:recordVisit`) with zero inflated numbers.
 
 ## Tech Stack
 

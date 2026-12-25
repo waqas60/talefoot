@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="lahoreSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4B5"/>
+      <stop offset="58%" stop-color="#F7C5A8"/>
+      <stop offset="100%" stop-color="#E16B4A"/>
+    </linearGradient>
+    <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C94E35"/>
+      <stop offset="100%" stop-color="#9E3724"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#lahoreSky)"/>
+  <circle cx="400" cy="175" r="96" fill="#FFF7E6" opacity="0.82"/>
+  <!-- Minarets & domes silhouette (inspired by Walled City Lahore) -->
+  <rect x="115" y="135" width="32" height="240" rx="6" fill="#B84530"/>
+  <path d="M108 135 Q131 92 154 135 Z" fill="#FFF7E6"/>
+  <rect x="653" y="135" width="32" height="240" rx="6" fill="#B84530"/>
+  <path d="M646 135 Q669 92 692 135 Z" fill="#FFF7E6"/>
+  <!-- Main Mughal domes -->
+  <path d="M225 320 Q280 215 335 320 Z" fill="#FFF7E6"/>
+  <path d="M335 320 Q400 180 465 320 Z" fill="#FFF7E6"/>
+  <path d="M465 320 Q520 215 575 320 Z" fill="#FFF7E6"/>
+  <!-- Brick facade wall -->
+  <rect x="0" y="315" width="800" height="285" fill="url(#brick)"/>
+  <!-- Turquoise & cobalt kashi-kari tile band -->
+  <rect x="0" y="315" width="800" height="22" fill="#0F766E"/>
+  <rect x="20" y="321" width="36" height="10" rx="5" fill="#FDE047"/>
+  <rect x="92" y="321" width="36" height="10" rx="5" fill="#FFF7E6"/>
+  <rect x="164" y="321" width="36" height="10" rx="5" fill="#FDE047"/>
+  <rect x="236" y="321" width="36" height="10" rx="5" fill="#FFF7E6"/>
+  <rect x="528" y="321" width="36" height="10" rx="5" fill="#FFF7E6"/>
+  <rect x="600" y="321" width="36" height="10" rx="5" fill="#FDE047"/>
+  <rect x="672" y="321" width="36" height="10" rx="5" fill="#FFF7E6"/>
+  <rect x="744" y="321" width="36" height="10" rx="5" fill="#FDE047"/>
+  <!-- Scalloped central Mughal arch -->
+  <path d="M295 600 L295 415 Q295 335 400 298 Q505 335 505 415 L505 600 Z" fill="#09090B" opacity="0.22"/>
+  <path d="M320 600 L320 428 Q320 358 400 328 Q480 358 480 428 L480 600 Z" fill="#FFF7E6"/>
+  <path d="M346 600 L346 438 Q346 378 400 354 Q454 378 454 438 L454 600 Z" fill="#0F766E"/>
+  <!-- Glowing brass chai lantern -->
+  <line x1="400" y1="354" x2="400" y2="410" stroke="#FDE047" stroke-width="3"/>
+  <ellipse cx="400" cy="430" rx="20" ry="26" fill="#FDE047"/>
+  <ellipse cx="400" cy="430" rx="10" ry="14" fill="#FFF7E6" opacity="0.82"/>
+  <!-- Carved wooden jharoka balconies -->
+  <rect x="128" y="392" width="96" height="92" rx="12" fill="#7C2D12"/>
+  <rect x="142" y="408" width="68" height="44" rx="6" fill="#FDE047" opacity="0.72"/>
+  <rect x="576" y="392" width="96" height="92" rx="12" fill="#7C2D12"/>
+  <rect x="590" y="408" width="68" height="44" rx="6" fill="#FDE047" opacity="0.72"/>
+  <!-- Warm courtyard steps -->
+  <rect x="0" y="562" width="800" height="38" fill="#451A03" opacity="0.28"/>
+</svg>

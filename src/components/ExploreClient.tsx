@@ -41,6 +41,7 @@ export function ExploreClient({
   const [view, setView] = useState<"map" | "list">("map");
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<TrailCategory | "All">("All");
+  const [selectedCountry, setSelectedCountry] = useState<string>("All");
   const [selectedTrailId, setSelectedTrailId] = useState<string | null>(trails[0]?.id ?? null);
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [locationNotice, setLocationNotice] = useState<string | null>(null);
@@ -50,11 +51,18 @@ export function ExploreClient({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playingTrailId, setPlayingTrailId] = useState<string | null>(null);
 
+  const countries = useMemo(
+    () => Array.from(new Set(trails.map((t) => t.country))).sort(),
+    [trails]
+  );
+
   const filteredTrails = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = trails.filter((trail) => {
       const catMatch = selectedCategory === "All" || trail.category === selectedCategory;
       if (!catMatch) return false;
+      const countryMatch = selectedCountry === "All" || trail.country === selectedCountry;
+      if (!countryMatch) return false;
       if (!q) return true;
       return (
         trail.title.toLowerCase().includes(q) ||
@@ -74,7 +82,7 @@ export function ExploreClient({
       );
     }
     return list;
-  }, [trails, query, selectedCategory, userLocation]);
+  }, [trails, query, selectedCategory, selectedCountry, userLocation]);
 
   const activeTrail =
     filteredTrails.find((t) => t.id === selectedTrailId) ?? filteredTrails[0] ?? null;
@@ -241,6 +249,20 @@ export function ExploreClient({
             )}
           </div>
 
+          <select
+            value={selectedCountry}
+            onChange={(e) => setSelectedCountry(e.target.value)}
+            aria-label="Filter trails by country"
+            className="shrink-0 rounded-full border border-[#E4E4E7] bg-white px-4 py-2.5 text-xs font-semibold text-[#09090B] shadow-sm focus:border-[#09090B] focus:outline-none"
+          >
+            <option value="All">All countries ({countries.length})</option>
+            {countries.map((country) => (
+              <option key={country} value={country}>
+                {country}
+              </option>
+            ))}
+          </select>
+
           <button
             type="button"
             onClick={handleRequestLocation}
@@ -328,6 +350,7 @@ export function ExploreClient({
                 onClick={() => {
                   setQuery("");
                   setSelectedCategory("All");
+                  setSelectedCountry("All");
                 }}
                 className="rounded-full border border-[#E4E4E7] bg-white px-5 py-2 text-sm font-semibold text-[#09090B] hover:bg-[#F4F4F5]"
               >

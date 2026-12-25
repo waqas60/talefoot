@@ -38,7 +38,7 @@ import {
 const FAQS = [
   {
     q: "Do I need an account to explore Talefoot?",
-    a: "No. Anyone can browse the map, filter trails, listen to all 6 sample audio previews, read subtitles, and try optional discovery challenges without signing in. You only need an account to create trails, upload recordings, or save bookmarks across devices.",
+    a: "No. Anyone can browse the map, filter trails, listen to all sample audio previews, read subtitles, and try optional discovery challenges without signing in. You only need an account to create trails, upload recordings, or save bookmarks across devices.",
   },
   {
     q: "Are the sample trails real human recordings?",
@@ -403,9 +403,9 @@ export function LandingPageClient({
                 ))}
               </div>
               <div className="mt-5">
-                <p className="text-sm font-semibold text-[#09090B]">Six worlds</p>
+                <p className="text-sm font-semibold text-[#09090B]">Across 9 countries</p>
                 <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                  Explore Lisbon, Kyoto, San Francisco, Marrakech, Bergen &amp; Madrid today.
+                  Explore Pakistan, Portugal, Japan, Turkey, Mexico, Morocco, Norway, Spain &amp; USA.
                 </p>
               </div>
             </motion.div>

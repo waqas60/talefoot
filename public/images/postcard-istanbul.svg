@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="istSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="60%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#FCA5A5"/>
+    </linearGradient>
+    <linearGradient id="bosphorus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#istSky)"/>
+  <circle cx="620" cy="145" r="68" fill="#FFFFFF" opacity="0.82"/>
+  <!-- Galata Tower silhouette -->
+  <rect x="358" y="135" width="84" height="260" rx="6" fill="#E5E7EB"/>
+  <polygon points="348,140 400,48 452,140" fill="#334155"/>
+  <rect x="380" y="175" width="14" height="26" rx="7" fill="#1E293B"/>
+  <rect x="406" y="175" width="14" height="26" rx="7" fill="#1E293B"/>
+  <rect x="392" y="232" width="16" height="28" rx="8" fill="#1E293B"/>
+  <!-- Hillside city roofs -->
+  <path d="M0 325 Q120 265 250 315 L360 285 L360 405 L0 405 Z" fill="#F97316" opacity="0.72"/>
+  <path d="M440 290 L570 320 Q690 270 800 325 L800 405 L440 405 Z" fill="#0F766E" opacity="0.7"/>
+  <!-- Bosphorus strait -->
+  <rect x="0" y="400" width="800" height="200" fill="url(#bosphorus)"/>
+  <!-- Classic white ferry boat -->
+  <path d="M165 468 L360 468 L340 508 L185 508 Z" fill="#FFFFFF"/>
+  <rect x="195" y="438" width="130" height="30" rx="6" fill="#FFFFFF"/>
+  <rect x="206" y="446" width="24" height="14" rx="3" fill="#60B8FF"/>
+  <rect x="238" y="446" width="24" height="14" rx="3" fill="#60B8FF"/>
+  <rect x="270" y="446" width="24" height="14" rx="3" fill="#60B8FF"/>
+  <rect x="298" y="418" width="16" height="22" fill="#FACC15"/>
+  <!-- Reflection shimmer -->
+  <rect x="180" y="520" width="150" height="8" rx="4" fill="#FFFFFF" opacity="0.35"/>
+  <rect x="520" y="485" width="120" height="8" rx="4" fill="#FDE68A" opacity="0.45"/>
+  <!-- Seagulls -->
+  <path d="M150 155 Q162 144 174 155 Q186 144 198 155" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M235 190 Q245 182 255 190 Q265 182 275 190" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

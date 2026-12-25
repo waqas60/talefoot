@@ -34,6 +34,10 @@ const COVER_PRESETS = [
   { url: "/images/postcard-market.svg", label: "Courtyard market (poster)", alt: "Vintage travel postcard of a warm Moroccan keyhole archway and spice market" },
   { url: "/images/postcard-harbor.svg", label: "Painted wharf (poster)", alt: "Vintage travel postcard of pastel wooden boathouses along a calm fjord" },
   { url: "/images/postcard-park.svg", label: "Golden arches (poster)", alt: "Vintage travel postcard of curved park arches overlooking a reflecting pond" },
+  { url: "/images/postcard-lahore.svg", label: "Lahore Walled City (poster)", alt: "Vintage travel postcard of Lahore Walled City domes, tilework, and warm lantern" },
+  { url: "/images/postcard-hunza.svg", label: "Hunza Valley (poster)", alt: "Vintage travel postcard of snow-capped Karakoram peaks and blossoming apricot trees" },
+  { url: "/images/postcard-istanbul.svg", label: "Galata waterfront (poster)", alt: "Vintage travel postcard of Galata Tower and a white ferry across the Bosphorus" },
+  { url: "/images/postcard-oaxaca.svg", label: "Oaxaca plaza (poster)", alt: "Vintage travel postcard of Santo Domingo plaza with papel picado banners and marigolds" },
 ];
 
 export interface DraftCheckpointItem {

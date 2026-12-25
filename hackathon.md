@@ -13,11 +13,11 @@
 - **Auth:** Convex Auth
 - **AI models:** assemblyai-tts-1-1 (sample preview voice generation)
 - **Started:** 2026-12-24T15:51:44Z
-- **Last updated:** 2026-12-25T09:20:00Z
+- **Last updated:** 2026-12-25T14:40:20Z
 
 ## Partner evidence
 
-- **Convex:** schema, indexes, full-text search, queries, mutations, Node actions, file storage, realtime queries, and Convex Auth v2 component registration (`convex/schema.ts`, `convex/convex.config.ts`, `convex/auth.config.ts`, `convex/auth.ts`, `convex/trails.ts`, `convex/progress.ts`, `convex/reports.ts`, `convex/users.ts`, `convex/seed.ts`, `src/components/AppProviders.tsx`)
+- **Convex:** schema, indexes, full-text search, queries, mutations, Node actions, file storage, realtime queries, and Convex Auth v2 component registration (`convex/schema.ts`, `convex/convex.config.ts`, `convex/auth.config.ts`, `convex/auth.ts`, `convex/trails.ts`, `convex/progress.ts`, `convex/reports.ts`, `convex/users.ts`, `convex/seed.ts`, `convex/analytics.ts`, `src/components/AppProviders.tsx`, `src/components/Footer.tsx`)
 - **AssemblyAI:** official `assemblyai` SDK for server-side audio transcription (`convex/transcription.ts`, `convex/transcriptionHelpers.ts`) and `assemblyai-tts-1-1` voice preview generation (`scripts/generate-sample-audio.mjs`, `public/audio/`, `package.json`, `.env.example`)
 
 ## Log
@@ -51,3 +51,6 @@ Generated 18 natural 44.1 kHz MP3 preview clips across all 6 sample trails using
 
 ### 2026-12-25 - UI polish, shadow footer, and public GitHub publish
 Polished the floating pill navbar, hero copy, cartoon mascots (`src/components/TalefootCartoons.tsx`), streamlined landing page (`src/components/LandingPageClient.tsx`), upgraded `/explore` and `/profile`, simplified redundant chrome, added the borderless footer with giant fading `"talefoot"` shadow wordmark (`src/components/Footer.tsx`), created public repository `https://github.com/waqas60/talefoot`, and pushed all commits on `main`.
+
+### 2026-12-25 - Pakistan & global trails and live visit counter
+Expanded Talefoot from 6 to 10 sample trails across 9 countries by adding two Pakistan trails (`lahore-walled-city-chai`, `hunza-apricot-lanes`) plus Turkey (`istanbul-ferry-horns`) and Mexico (`oaxaca-evening-marigolds`) with bespoke vintage SVG travel postcards (`public/images/postcard-lahore.svg`, `public/images/postcard-hunza.svg`, `public/images/postcard-istanbul.svg`, `public/images/postcard-oaxaca.svg`), 12 new `assemblyai-tts-1-1` MP3 preview clips (30 total in `public/audio/`), a country filter dropdown on `/explore` (`src/components/ExploreClient.tsx`), updated landing/create cover options, and a real Convex-backed footer visit counter (`convex/schema.ts`, `convex/analytics.ts`, `src/components/Footer.tsx`, `src/lib/convex-api.ts`) guarded per browser session via `sessionStorage`. Pushed schema index `siteMetrics.by_key` and seeded all 10 trails on live Convex dev deployment (`gallant-shepherd-434`). Convex features: schema, tables, indexes, queries, mutations, realtime queries.

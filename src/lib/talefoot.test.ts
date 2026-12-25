@@ -128,9 +128,9 @@ describe("validation schemas", () => {
 });
 
 describe("seed demo trails integrity", () => {
-  it("provides 6 clearly labelled sample trails with zero fake stats", () => {
+  it("provides 10 clearly labelled sample trails with zero fake stats", () => {
     const trails = buildSeedTrailDTOs();
-    expect(trails.length).toBe(6);
+    expect(trails.length).toBe(10);
     for (const trail of trails) {
       expect(trail.isDemoSeed).toBe(true);
       expect(trail.audioOrigin).toBe("sample_narration");

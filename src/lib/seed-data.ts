@@ -561,6 +561,354 @@ export const SEED_TRAILS: SeedTrail[] = [
       },
     ],
   },
+  {
+    slug: "lahore-walled-city-chai",
+    title: "Brass Bells & Courtyard Chai",
+    subtitle: "Tile-glazed gateways, spice alleys, and rooftop dusk calls inside Lahore.",
+    description:
+      "A vivid sample walking trail entering the historic public route from Delhi Gate past Shahi Hammam to the courtyard outside Wazir Khan Mosque. Pause safely aside to take in turquoise tilework, copper hammering, and cardamom tea rising into late-afternoon light.",
+    category: "Food and culture",
+    locationName: "Walled City, Lahore",
+    country: "Pakistan",
+    coverImageUrl: "/images/postcard-lahore.svg",
+    coverAlt: "Vintage illustrated travel postcard of Lahore Walled City Mughal domes, turquoise kashi-kari tile band, carved wooden jharoka balconies, and a warm brass lantern",
+    estimatedMinutes: 35,
+    difficulty: "Easy stroll",
+    status: "published",
+    audioOrigin: "sample_narration",
+    creatorName: "Talefoot Demo Guide",
+    creatorRoleLabel: "Sample trail · editorial preview",
+    isDemoSeed: true,
+    centerLat: 31.5829,
+    centerLng: 74.3235,
+    stickerColor: "coral",
+    checkpoints: [
+      {
+        order: 1,
+        title: "Delhi Gate Morning Threshold",
+        description:
+          "Step safely onto the pedestrian side inside the restored public gateway. Notice how the soundscape shifts from avenue traffic into bells, spices, and greeting voices.",
+        locationLabel: "Delhi Gate Plaza, Lahore",
+        lat: 31.5825,
+        lng: 74.3263,
+        audioDurationSeconds: 50,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Crossing under Delhi Gate feels like turning a page inside a living storybook. Behind you, modern boulevards move quickly; ahead, rickshaw bells mingle with the warm smell of freshly baked kulcha and roasted cardamom. Take your time along the pedestrian edge and look upward at the carved cedar balconies leaning gently into the morning sun.",
+        transcript:
+          "Crossing under Delhi Gate feels like turning a page inside a living storybook. Behind you, modern boulevards move quickly; ahead, rickshaw bells mingle with the warm smell of freshly baked kulcha and roasted cardamom. Take your time along the pedestrian edge and look upward at the carved cedar balconies leaning gently into the morning sun.",
+        challenge: {
+          kind: "observation",
+          prompt: "Spot a carved wooden balcony window resting above a colorful shopfront awning.",
+          hint: "Look up along the second story on the shaded side of the lane.",
+        },
+      },
+      {
+        order: 2,
+        title: "Shahi Hammam Brick Arch",
+        description:
+          "Pause on the wide public walkway beside the centuries-old bathhouse facade where slender brickwork frames cool interior domes.",
+        locationLabel: "Shahi Hammam Courtyard",
+        lat: 31.5828,
+        lng: 74.3254,
+        audioDurationSeconds: 48,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Even from outside, notice how clever old builders were with sunlight and air. Thick brick walls soften the summer heat into calm shade, while painted floral panels wait just inside the arched entrance. Stand back from the doorway, listen to footsteps echo across the bricks, and picture travelers pausing here after dusty journeys east.",
+        transcript:
+          "Even from outside, notice how clever old builders were with sunlight and air. Thick brick walls soften the summer heat into calm shade, while painted floral panels wait just inside the arched entrance. Stand back from the doorway, listen to footsteps echo across the bricks, and picture travelers pausing here after dusty journeys east.",
+        challenge: {
+          kind: "question",
+          prompt: "Which sound feels loudest in this courtyard right now: voices, birds, or distant city hum?",
+          hint: "Pause quietly for ten seconds near the outer wall.",
+        },
+      },
+      {
+        order: 3,
+        title: "Wazir Khan Tile Courtyard",
+        description:
+          "End at the open public square outside the mosque gate where turquoise, ochre, and cobalt glazed mosaics glow against evening light.",
+        locationLabel: "Wazir Khan Chowk",
+        lat: 31.5831,
+        lng: 74.3231,
+        audioDurationSeconds: 52,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Stand still and let your eyes travel across the facade like a slow melody. Every tiny tile holds cobalt blue, saffron yellow, and emerald green set by hand into floral vines that still catch the sky four centuries later. Around the square, tea cups clink softly as evening settles over the rooftops. This corner is pure Lahore: loud with life, generous with warmth, and unforgettable after a single visit.",
+        transcript:
+          "Stand still and let your eyes travel across the facade like a slow melody. Every tiny tile holds cobalt blue, saffron yellow, and emerald green set by hand into floral vines that still catch the sky four centuries later. Around the square, tea cups clink softly as evening settles over the rooftops. This corner is pure Lahore: loud with life, generous with warmth, and unforgettable after a single visit.",
+        challenge: {
+          kind: "observation",
+          prompt: "Find three colors woven together in a single glazed tile flower near the main gateway.",
+          hint: "Look for bright yellow, deep turquoise, and crisp white side by side.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "hunza-apricot-lanes",
+    title: "Apricot Blossoms & Mountain Air",
+    subtitle: "Glacial wind, stone orchard walls, and Karakoram peaks above Karimabad.",
+    description:
+      "A peaceful high-altitude sample trail tracing public stone paths past Baltit Fort overlooks and terraced apricot orchards in Hunza Valley. Designed for unhurried listening with wide sky horizons and rushing glacial stream echoes.",
+    category: "Nature",
+    locationName: "Karimabad, Hunza Valley",
+    country: "Pakistan",
+    coverImageUrl: "/images/postcard-hunza.svg",
+    coverAlt: "Vintage illustrated travel postcard of snow-capped Karakoram peaks above white Baltit Fort, pink blossoming apricot trees, and a turquoise Hunza river",
+    estimatedMinutes: 40,
+    difficulty: "Moderate walk",
+    status: "published",
+    audioOrigin: "sample_narration",
+    creatorName: "Talefoot Demo Guide",
+    creatorRoleLabel: "Sample trail · editorial preview",
+    isDemoSeed: true,
+    centerLat: 36.3228,
+    centerLng: 74.6694,
+    stickerColor: "forest",
+    checkpoints: [
+      {
+        order: 1,
+        title: "Stone Orchard Channel",
+        description:
+          "Start beside the clear mountain water channel curving along the public path between dry-stacked slate walls and tall poplar trees.",
+        locationLabel: "Karimabad Upper Path",
+        lat: 36.3221,
+        lng: 74.6682,
+        audioDurationSeconds: 49,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Listen downward first before lifting your eyes to the mountains. The steady silver rush beside your feet is meltwater guided along hand-laid stone channels for generations, turning high rocky slopes into green apricot orchards. Even a gentle breeze through the poplar leaves sounds crisp and cool up at this elevation.",
+        transcript:
+          "Listen downward first before lifting your eyes to the mountains. The steady silver rush beside your feet is meltwater guided along hand-laid stone channels for generations, turning high rocky slopes into green apricot orchards. Even a gentle breeze through the poplar leaves sounds crisp and cool up at this elevation.",
+        challenge: {
+          kind: "observation",
+          prompt: "Notice how the sunlight shifts across the clear running meltwater channel beside the wall.",
+          hint: "Pause safely off the footpath and watch small ripples catch the sky.",
+        },
+      },
+      {
+        order: 2,
+        title: "Baltit Terrace Overlook",
+        description:
+          "Reach the public viewing edge beneath the whitewashed timber-and-stone fort where terraced fields drop straight toward the river bend.",
+        locationLabel: "Baltit Fort Public Terrace",
+        lat: 36.3243,
+        lng: 74.6701,
+        audioDurationSeconds: 53,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Across the valley floor, snow peaks climb so sharply that clouds seem to rest right against their shoulders. In spring, pink apricot blossoms paint the lower terraces like soft confetti; in autumn, the same slopes burn amber and gold. Take a deep breath — high valleys teach you how quiet big landscapes really are.",
+        transcript:
+          "Across the valley floor, snow peaks climb so sharply that clouds seem to rest right against their shoulders. In spring, pink apricot blossoms paint the lower terraces like soft confetti; in autumn, the same slopes burn amber and gold. Take a deep breath — high valleys teach you how quiet big landscapes really are.",
+        challenge: {
+          kind: "question",
+          prompt: "How many distinct shades of color can you spot between the valley floor and the highest ridge?",
+          hint: "Count green terraces, slate rock, drifting cloud, and white snow.",
+        },
+      },
+      {
+        order: 3,
+        title: "Golden Ridge Pause",
+        description:
+          "Wrap up along the broad public lookout shoulder as late light turns distant ice faces soft rose pink above the winding gorge.",
+        locationLabel: "Karimabad Valley Rim",
+        lat: 36.3256,
+        lng: 74.6716,
+        audioDurationSeconds: 46,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "When evening sun slips behind the western ridge, the valley drops into cool shadow while the highest snow summits stay glowing warm coral for a few unforgettable minutes. There is no rush to leave. Let this quiet mountain breeze be the last voice you remember from Hunza.",
+        transcript:
+          "When evening sun slips behind the western ridge, the valley drops into cool shadow while the highest snow summits stay glowing warm coral for a few unforgettable minutes. There is no rush to leave. Let this quiet mountain breeze be the last voice you remember from Hunza.",
+        challenge: {
+          kind: "observation",
+          prompt: "Watch the very tip of the tallest peak to catch the last warm band of light.",
+          hint: "Wait one quiet minute if sunset is near.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "istanbul-ferry-horns",
+    title: "Ferry Horns & Galata Steps",
+    subtitle: "Gull cries, toasted simit, and Bosphorus wakes between two continents.",
+    description:
+      "A lively waterfront sample stroll climbing from Karaköy ferry quay past hillside coffee corners toward the public square beside Galata Tower.",
+    category: "Local stories",
+    locationName: "Karaköy, Istanbul",
+    country: "Turkey",
+    coverImageUrl: "/images/postcard-istanbul.svg",
+    coverAlt: "Vintage illustrated travel postcard of Galata Tower overlooking the blue Bosphorus strait, a white ferry boat, and soaring seagulls at dusk",
+    estimatedMinutes: 30,
+    difficulty: "Moderate walk",
+    status: "published",
+    audioOrigin: "sample_narration",
+    creatorName: "Talefoot Demo Guide",
+    creatorRoleLabel: "Sample trail · editorial preview",
+    isDemoSeed: true,
+    centerLat: 41.0238,
+    centerLng: 28.9741,
+    stickerColor: "butter",
+    checkpoints: [
+      {
+        order: 1,
+        title: "Karaköy Ferry Landing",
+        description:
+          "Pause near the wide public waterfront rail where classic white ferries glide past leaving bright turquoise wakes across the strait.",
+        locationLabel: "Karaköy Pier Promenade",
+        lat: 41.0219,
+        lng: 28.9747,
+        audioDurationSeconds: 47,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Few city commutes feel as poetic as crossing water between Europe and Asia with a warm sesame simit in your hand. Listen to the deep brass horn of a departing ferry answered instantly by circling seagulls dipping for crumbs along the stern wake.",
+        transcript:
+          "Few city commutes feel as poetic as crossing water between Europe and Asia with a warm sesame simit in your hand. Listen to the deep brass horn of a departing ferry answered instantly by circling seagulls dipping for crumbs along the stern wake.",
+        challenge: {
+          kind: "observation",
+          prompt: "Spot a passenger ferry pulling away and listen for the change in pitch of its wake and horn.",
+          hint: "Stand well back behind the harbor railing.",
+        },
+      },
+      {
+        order: 2,
+        title: "Kamondo Curved Stairs",
+        description:
+          "Stop beside the graceful public stone stair curves designed to catch footsteps safely on the steep climb from the docks.",
+        locationLabel: "Kamondo Staircase",
+        lat: 41.0239,
+        lng: 28.9736,
+        audioDurationSeconds: 45,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Look at how the steps fold left and right like ribbons poured in stone. Built to keep bankers and schoolchildren steady climbing off the hillside, the staircase turns an ordinary shortcut into a quiet pause between waterfront bustle and hilltop lanes.",
+        transcript:
+          "Look at how the steps fold left and right like ribbons poured in stone. Built to keep bankers and schoolchildren steady climbing off the hillside, the staircase turns an ordinary shortcut into a quiet pause between waterfront bustle and hilltop lanes.",
+        challenge: {
+          kind: "question",
+          prompt: "Does the curving shape make this climb feel quicker or slower than a straight staircase?",
+          hint: "Pause on the middle landing to glance back toward the water.",
+        },
+      },
+      {
+        order: 3,
+        title: "Galata Tower Square",
+        description:
+          "Finish in the breezy pedestrian circle at the base of the stone tower as warm café lanterns flicker on across the sloping roofs.",
+        locationLabel: "Galata Square",
+        lat: 41.0256,
+        lng: 28.9741,
+        audioDurationSeconds: 49,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Every lane radiating from this square leads toward a different chapter of the city — quiet bookshops, tiny vinyl counters, and steep alleys plunging back to the Golden Horn. Stand at the edge, let the tower anchor your compass, and remember the layered hum of voices rising around you.",
+        transcript:
+          "Every lane radiating from this square leads toward a different chapter of the city — quiet bookshops, tiny vinyl counters, and steep alleys plunging back to the Golden Horn. Stand at the edge, let the tower anchor your compass, and remember the layered hum of voices rising around you.",
+        challenge: {
+          kind: "observation",
+          prompt: "Notice which side of the square catches the warmest evening light across the stone balconies.",
+          hint: "Look halfway up the conical roofline.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "oaxaca-evening-marigolds",
+    title: "Papel Picado & Evening Marigolds",
+    subtitle: "Green-stone courtyards, fluttering banners, and warm cocoa drifting at dusk.",
+    description:
+      "A gentle sample stroll along Oaxaca's car-free Alcalá corridor into the wide sunlit plaza outside Santo Domingo, celebrating handmade color and community evening gatherings.",
+    category: "Personal memories",
+    locationName: "Centro, Oaxaca",
+    country: "Mexico",
+    coverImageUrl: "/images/postcard-oaxaca.svg",
+    coverAlt: "Vintage illustrated travel postcard of Oaxaca green-cantera stone church facade, colorful papel picado banners, agave plants, and bright marigolds",
+    estimatedMinutes: 25,
+    difficulty: "Easy stroll",
+    status: "published",
+    audioOrigin: "sample_narration",
+    creatorName: "Talefoot Demo Guide",
+    creatorRoleLabel: "Sample trail · editorial preview",
+    isDemoSeed: true,
+    centerLat: 17.0654,
+    centerLng: -96.7236,
+    stickerColor: "pink",
+    checkpoints: [
+      {
+        order: 1,
+        title: "Macedonio Alcalá Walkway",
+        description:
+          "Begin along the wide pedestrian cobbles lined with brightly painted walls and overhead papel picado strings.",
+        locationLabel: "Andador Turístico Alcalá",
+        lat: 17.0631,
+        lng: -96.7244,
+        audioDurationSeconds: 44,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Look straight up before checking any storefront. Hand-cut paper flags ripple softly across the twilight sky, turning a simple evening breeze into drifting ribbons of coral, saffron, and turquoise. Down at street level, roasted cocoa and toasted corn drift steadily from open doorways.",
+        transcript:
+          "Look straight up before checking any storefront. Hand-cut paper flags ripple softly across the twilight sky, turning a simple evening breeze into drifting ribbons of coral, saffron, and turquoise. Down at street level, roasted cocoa and toasted corn drift steadily from open doorways.",
+        challenge: {
+          kind: "observation",
+          prompt: "Pick out one bright papel picado color overhead that matches a wall painted right beside you.",
+          hint: "Check coral, yellow, and teal doorways.",
+        },
+      },
+      {
+        order: 2,
+        title: "Green-Stone Plaza Bench",
+        description:
+          "Step out into the generous open square where families, students, and musicians gather as pale green cantera stone turns honey-gold.",
+        locationLabel: "Plaza de Santo Domingo",
+        lat: 17.0656,
+        lng: -96.7235,
+        audioDurationSeconds: 48,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "This plaza feels like a living room shared by the whole city. Children chase paper pinwheels across flat stone, grandparents trade stories under low laurel shade, and distant brass notes drift lazily down from a passing street procession. Good neighborhoods always keep space to simply sit together.",
+        transcript:
+          "This plaza feels like a living room shared by the whole city. Children chase paper pinwheels across flat stone, grandparents trade stories under low laurel shade, and distant brass notes drift lazily down from a passing street procession. Good neighborhoods always keep space to simply sit together.",
+        challenge: {
+          kind: "question",
+          prompt: "If you recorded a favorite memory here, what evening sound would sit in the background?",
+          hint: "Listen for laughter, footsteps, or guitar chords.",
+        },
+      },
+      {
+        order: 3,
+        title: "Garden Wall Marigolds",
+        description:
+          "End along the quiet outer stone edge bordering tall agave silhouettes where warm dusk air cools off slowly.",
+        locationLabel: "Ethnobotanical Garden Edge",
+        lat: 17.0666,
+        lng: -96.7228,
+        audioDurationSeconds: 46,
+        audioOrigin: "sample_narration",
+        transcriptionStatus: "completed",
+        narrationScript:
+          "Notice how sharp blue agave leaves frame the warm stone against a violet dusk sky. Moments like this are why we built Talefoot — not to hurry people from pin to pin, but to save the small feelings that make a place stick with you for years.",
+        transcript:
+          "Notice how sharp blue agave leaves frame the warm stone against a violet dusk sky. Moments like this are why we built Talefoot — not to hurry people from pin to pin, but to save the small feelings that make a place stick with you for years.",
+        challenge: {
+          kind: "observation",
+          prompt: "Spot a plant silhouette or bright marigold cluster glowing against the dusk wall.",
+          hint: "Look along the raised garden borders.",
+        },
+      },
+    ],
+  },
 ];
 
 export function buildSeedTrailDTOs(): TrailDetailDTO[] {

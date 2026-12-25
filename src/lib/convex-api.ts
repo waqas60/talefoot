@@ -68,4 +68,8 @@ export const talefootApi = {
   seed: {
     seedDemoTrails: makeFunctionReference<"mutation">("seed:seedDemoTrails"),
   },
+  analytics: {
+    getVisitCount: makeFunctionReference<"query">("analytics:getVisitCount"),
+    recordVisit: makeFunctionReference<"mutation">("analytics:recordVisit"),
+  },
 };

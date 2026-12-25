@@ -180,4 +180,10 @@ export default defineSchema({
   })
     .index("by_status", ["status"])
     .index("by_trail", ["trailId"]),
+
+  siteMetrics: defineTable({
+    key: v.string(),
+    count: v.number(),
+    updatedAt: v.number(),
+  }).index("by_key", ["key"]),
 });

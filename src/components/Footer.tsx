@@ -1,11 +1,56 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { Eye } from "lucide-react";
+import { useMutation, useQuery } from "convex/react";
+import { talefootApi } from "@/lib/convex-api";
+import { useTalefootRuntime } from "./AppProviders";
 import { BrandMark } from "./BrandMark";
 
+const SESSION_KEY = "talefoot:visit-recorded";
+
+function LiveVisitCounter() {
+  const visitCount = useQuery(talefootApi.analytics.getVisitCount, {}) as
+    | number
+    | undefined;
+  const recordVisit = useMutation(talefootApi.analytics.recordVisit);
+  const firedRef = useRef(false);
+
+  useEffect(() => {
+    if (firedRef.current || typeof window === "undefined") return;
+    try {
+      if (window.sessionStorage.getItem(SESSION_KEY)) return;
+      firedRef.current = true;
+      window.sessionStorage.setItem(SESSION_KEY, "1");
+      recordVisit({}).catch(() => {
+        // Ignore transient offline error
+      });
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [recordVisit]);
+
+  if (typeof visitCount !== "number" || visitCount <= 0) return null;
+
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F4F5] px-3 py-1 text-[11px] font-medium text-[#52525B]"
+      title="Real session visits tracked live in Convex"
+    >
+      <Eye className="h-3 w-3 text-[#71717A]" aria-hidden="true" />
+      <span className="font-mono tabular-nums font-semibold text-[#09090B]">
+        {visitCount.toLocaleString()}
+      </span>
+      <span>{visitCount === 1 ? "visit" : "visits"}</span>
+    </span>
+  );
+}
+
 export function Footer() {
+  const { convexReady } = useTalefootRuntime();
+
   return (
     <footer className="relative overflow-hidden bg-white pt-14 pb-0">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
@@ -40,9 +85,12 @@ export function Footer() {
             ))}
           </nav>
 
-          <p className="text-[11px] text-[#A1A1AA]">
-            Maps © OpenStreetMap contributors
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            {convexReady && <LiveVisitCounter />}
+            <p className="text-[11px] text-[#A1A1AA]">
+              Maps © OpenStreetMap
+            </p>
+          </div>
         </div>
       </div>
 

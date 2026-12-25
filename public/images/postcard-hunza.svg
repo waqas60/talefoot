@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="hunzaSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60B8FF"/>
+      <stop offset="65%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#hunzaSky)"/>
+  <!-- Soft clouds -->
+  <ellipse cx="170" cy="118" rx="66" ry="20" fill="#FFFFFF" opacity="0.82"/>
+  <ellipse cx="640" cy="96" rx="76" ry="22" fill="#FFFFFF" opacity="0.78"/>
+  <!-- Karakoram snow peaks -->
+  <polygon points="0,390 165,165 340,390" fill="#475569"/>
+  <polygon points="165,165 215,232 182,248 158,225 130,240" fill="#FFFFFF"/>
+  <polygon points="215,390 415,105 620,390" fill="#334155"/>
+  <polygon points="415,105 478,195 436,214 408,184 378,210 356,192" fill="#FFFFFF"/>
+  <polygon points="470,390 665,175 820,390" fill="#475569"/>
+  <polygon points="665,175 718,236 680,252 652,228 628,242" fill="#FFFFFF"/>
+  <!-- Terraced valley hills -->
+  <path d="M0 365 Q200 305 430 350 Q640 310 800 360 L800 500 L0 500 Z" fill="#16A34A"/>
+  <path d="M0 405 Q250 355 520 398 Q690 365 800 400 L800 520 L0 520 Z" fill="#22C55E"/>
+  <!-- White stone Baltit fort silhouette -->
+  <rect x="335" y="295" width="130" height="44" rx="4" fill="#FFFFFF"/>
+  <rect x="360" y="274" width="80" height="24" rx="4" fill="#E2E8F0"/>
+  <rect x="352" y="308" width="14" height="14" rx="2" fill="#7C2D12"/>
+  <rect x="393" y="308" width="14" height="14" rx="2" fill="#7C2D12"/>
+  <rect x="434" y="308" width="14" height="14" rx="2" fill="#7C2D12"/>
+  <!-- Blossoming apricot trees -->
+  <circle cx="110" cy="400" r="46" fill="#FBCFE8"/>
+  <circle cx="160" cy="422" r="34" fill="#F9A8D4"/>
+  <circle cx="675" cy="402" r="50" fill="#FBCFE8"/>
+  <circle cx="622" cy="426" r="34" fill="#F9A8D4"/>
+  <!-- Turquoise glacial river -->
+  <path d="M0 495 Q220 462 440 498 Q640 526 800 492 L800 600 L0 600 Z" fill="url(#river)"/>
+  <path d="M90 540 Q180 526 260 542" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <path d="M510 555 Q600 542 690 555" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.42"/>
+</svg>

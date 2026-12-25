@@ -31,6 +31,10 @@ const VOICE_BY_TRAIL = {
   "marrakech-spice-courtyards": "aai-michael",
   "bryggen-painted-wharf": "aai-montgomery",
   "retiro-golden-arches": "aai-michael",
+  "lahore-walled-city-chai": "aai-montgomery",
+  "hunza-apricot-lanes": "aai-michael",
+  "istanbul-ferry-horns": "aai-montgomery",
+  "oaxaca-evening-marigolds": "aai-michael",
 };
 
 const outDir = path.join(process.cwd(), "public/audio");
