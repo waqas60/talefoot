@@ -223,30 +223,6 @@ export function ProfileClient({
             </div>
           </div>
 
-          {/* Live genuine progress counters (computed directly from real data) */}
-          <div className="relative mt-7 grid grid-cols-3 gap-3 border-t border-[#E4E4E7] pt-6">
-            {[
-              { label: "Saved", value: effectiveSaved.length, accent: "bg-[#E0F2FE] text-[#0369A1]" },
-              { label: "Created", value: createdTrails.length, accent: "bg-[#FFEDD5] text-[#C2410C]" },
-              { label: "Completed", value: effectiveCompleted.length, accent: "bg-[#DCFCE7] text-[#15803D]" },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 text-center sm:text-left sm:flex sm:items-center sm:justify-between"
-              >
-                <span className="text-xs font-medium text-[#52525B]">{stat.label}</span>
-                <span
-                  className={cn(
-                    "mt-1 inline-flex rounded-full px-3 py-0.5 font-mono text-sm font-bold sm:mt-0",
-                    stat.accent
-                  )}
-                >
-                  {stat.value}
-                </span>
-              </div>
-            ))}
-          </div>
-
           {editing && (
             <form
               onSubmit={handleSaveProfile}

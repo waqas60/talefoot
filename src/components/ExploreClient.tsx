@@ -5,14 +5,12 @@ import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   ArrowRight,
-  Compass,
   List,
   Map as MapIcon,
   Navigation,
   Pause,
   Play,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
 import { cn, formatDurationMinutes } from "@/lib/utils";
@@ -20,7 +18,6 @@ import { formatDistance, haversineDistanceMeters } from "@/lib/geo";
 import { TRAIL_CATEGORIES, type TrailCategory, type TrailDetailDTO } from "@/lib/types";
 import { TrailCard } from "./TrailCard";
 import { InteractiveMap, type MapMarkerItem } from "./InteractiveMap";
-import { SafetyNote } from "./SafetyNote";
 import { AudioOriginBadge } from "./AudioOriginBadge";
 import { PinPalMascot, SunPinMascot } from "./TalefootCartoons";
 
@@ -108,19 +105,6 @@ export function ExploreClient({
       .catch(() => setPlayingTrailId(null));
   };
 
-  const handleSurprisePick = () => {
-    if (filteredTrails.length === 0) return;
-    if (filteredTrails.length === 1) {
-      setSelectedTrailId(filteredTrails[0].id);
-      return;
-    }
-    let next = activeTrail?.id ?? "";
-    while (next === activeTrail?.id) {
-      next = filteredTrails[Math.floor(Math.random() * filteredTrails.length)].id;
-    }
-    setSelectedTrailId(next);
-  };
-
   const mapMarkers: MapMarkerItem[] = useMemo(
     () =>
       filteredTrails.map((trail, idx) => ({
@@ -192,18 +176,7 @@ export function ExploreClient({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <motion.button
-              type="button"
-              onClick={handleSurprisePick}
-              whileHover={{ y: -2, scale: 1.03 }}
-              whileTap={{ scale: 0.96 }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD23F] px-4 py-2 text-xs font-bold text-[#09090B] shadow-sm hover:bg-[#facc15] transition-colors"
-            >
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Surprise pick
-            </motion.button>
-
+          <div className="flex items-center gap-2.5">
             <div
               className="inline-flex rounded-full border border-[#E4E4E7] bg-white p-1 shadow-sm"
               role="group"
@@ -439,19 +412,16 @@ export function ExploreClient({
                 </AnimatePresence>
               )}
 
-              <SafetyNote compact />
+              <p className="px-1 text-[11px] text-[#71717A]">
+                Pins show approximate public stops. Always pause safely before listening.
+              </p>
             </div>
 
-            {/* Interactive scrollable card rail */}
+            {/* Clean scannable trail list */}
             <div className="space-y-3">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
-                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                {filteredTrails.length} {filteredTrails.length === 1 ? "trail" : "trails"} ready
-              </p>
-              <div className="space-y-3 max-h-[610px] overflow-y-auto pr-1">
+              <div className="space-y-2.5 max-h-[610px] overflow-y-auto pr-1">
                 {filteredTrails.map((trail, idx) => {
                   const selected = trail.id === activeTrail?.id;
-                  const playing = playingTrailId === trail.id;
                   const dist = userLocation
                     ? haversineDistanceMeters(userLocation, {
                         lat: trail.centerLat,
@@ -463,73 +433,39 @@ export function ExploreClient({
                     <motion.div
                       key={trail.id}
                       layout
-                      whileHover={{ y: -2 }}
                       onClick={() => setSelectedTrailId(trail.id)}
                       className={cn(
                         "cursor-pointer rounded-2xl border p-3 transition-all",
                         selected
-                          ? "border-[#09090B] bg-white shadow-[0_14px_30px_-18px_rgba(9,9,11,0.22)]"
+                          ? "border-[#09090B] bg-white shadow-sm"
                           : "border-[#E4E4E7] bg-[#FAFAFA] hover:bg-white"
                       )}
                     >
-                      <div className="flex gap-3.5">
+                      <div className="flex items-center gap-3.5">
                         <img
                           src={trail.coverImageUrl}
                           alt={trail.coverAlt}
-                          className="h-24 w-24 shrink-0 rounded-xl object-cover"
+                          className="h-18 w-18 shrink-0 rounded-xl object-cover"
                         />
-                        <div className="min-w-0 flex-1 flex flex-col justify-between">
-                          <div>
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#52525B]">
-                                <span className={cn("h-2 w-2 rounded-full", CATEGORY_DOTS[trail.category])} />
-                                #{idx + 1} · {trail.category}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#52525B]">
+                              <span className={cn("h-2 w-2 rounded-full", CATEGORY_DOTS[trail.category])} />
+                              #{idx + 1} · {trail.category}
+                            </span>
+                            {dist !== null && (
+                              <span className="font-mono text-[10px] text-[#71717A]">
+                                {formatDistance(dist)}
                               </span>
-                              {dist !== null && (
-                                <span className="font-mono text-[10px] text-[#71717A]">
-                                  {formatDistance(dist)}
-                                </span>
-                              )}
-                            </div>
-                            <h3 className="mt-1 truncate text-[16px] font-semibold text-[#09090B]">
-                              {trail.title}
-                            </h3>
-                            <p className="truncate text-xs text-[#71717A]">
-                              {trail.locationName} · {trail.checkpointCount} stops ·{" "}
-                              {formatDurationMinutes(trail.estimatedMinutes)}
-                            </p>
+                            )}
                           </div>
-
-                          <div className="mt-2 flex items-center justify-between gap-2">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                toggleQuickPlay(trail);
-                              }}
-                              className={cn(
-                                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
-                                playing
-                                  ? "bg-[#09090B] text-white"
-                                  : "bg-[#DCFCE7] text-[#15803D] hover:bg-[#BBF7D0]"
-                              )}
-                            >
-                              {playing ? (
-                                <Pause className="h-3 w-3 fill-current" />
-                              ) : (
-                                <Play className="h-3 w-3 fill-current" />
-                              )}
-                              {playing ? "Playing" : "Preview"}
-                            </button>
-
-                            <Link
-                              href={`/trails/${trail.slug}`}
-                              onClick={(e) => e.stopPropagation()}
-                              className="text-xs font-semibold text-[#09090B] underline underline-offset-2 hover:text-[#E14D2A]"
-                            >
-                              Open trail
-                            </Link>
-                          </div>
+                          <h3 className="mt-0.5 truncate text-[15px] font-semibold text-[#09090B]">
+                            {trail.title}
+                          </h3>
+                          <p className="truncate text-xs text-[#71717A]">
+                            {trail.locationName} · {trail.checkpointCount} stops ·{" "}
+                            {formatDurationMinutes(trail.estimatedMinutes)}
+                          </p>
                         </div>
                       </div>
                     </motion.div>
