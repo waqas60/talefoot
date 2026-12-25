@@ -497,7 +497,7 @@ export function LandingPageClient({
         </section>
 
         {/* 4. FAQ ACCORDION */}
-        <section className="mx-auto max-w-5xl px-5 py-16 sm:px-8 border-t border-[#E4E4E7]">
+        <section className="mx-auto max-w-5xl px-5 py-16 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
             <h2 className="text-[clamp(1.8rem,3.2vw,2.4rem)] font-semibold leading-tight tracking-[-0.03em] text-[#09090B]">
               Frequently Asked
