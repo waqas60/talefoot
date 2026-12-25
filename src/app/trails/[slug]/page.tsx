@@ -1,102 +1,107 @@
-"use client";
-
-import React, { useMemo } from "react";
-import { useParams } from "next/navigation";
-import Link from "next/link";
-import { useMutation, useQuery } from "convex/react";
-import { talefootApi } from "@/lib/convex-api";
+import React from "react";
+import type { Metadata } from "next";
+import { TrailDetailPageLoader } from "@/components/pages/TrailDetailPageLoader";
 import { buildSeedTrailDTOs } from "@/lib/seed-data";
 import type { TrailDetailDTO } from "@/lib/types";
-import { useTalefootRuntime } from "@/components/AppProviders";
-import { TrailDetailClient } from "@/components/TrailDetailClient";
+import { absoluteUrl, buildTrailDetailJsonLd } from "@/lib/seo";
 
-function ConnectedTrailDetail({ slug }: { slug: string }) {
-  const trail = useQuery(talefootApi.trails.getBySlug, { slug }) as
-    | TrailDetailDTO
-    | null
-    | undefined;
-  const user = useQuery(talefootApi.users.getCurrentUser) as { _id: string } | null | undefined;
-  const toggleBookmark = useMutation(talefootApi.progress.toggleBookmark);
-  const toggleReaction = useMutation(talefootApi.progress.toggleReaction);
-  const submitReport = useMutation(talefootApi.reports.submitReport);
+async function getTrailForSeo(slug: string): Promise<TrailDetailDTO | null> {
+  const seedMatch = buildSeedTrailDTOs().find((t) => t.slug === slug) ?? null;
+  const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL?.replace(/\/$/, "");
+  if (!convexUrl) return seedMatch;
 
-  const fallback = useMemo(
-    () => buildSeedTrailDTOs().find((t) => t.slug === slug) ?? null,
-    [slug]
-  );
-
-  const activeTrail = trail === undefined ? fallback : trail ?? fallback;
-  const isLiveDoc = Boolean(trail && !trail.isDemoSeed);
-
-  if (!activeTrail) {
-    return (
-      <main className="mx-auto max-w-2xl px-5 py-20 text-center">
-        <h1 className="font-serif text-3xl font-semibold text-[#202820]">Trail not found</h1>
-        <p className="mt-2 text-sm text-[#525D50]">
-          This trail may be private, still in draft, or removed.
-        </p>
-        <Link href="/explore" className="mt-6 inline-block rounded-full bg-[#202820] px-6 py-2.5 text-sm font-semibold text-[#FAF7F0]">
-          Explore all trails
-        </Link>
-      </main>
-    );
+  try {
+    const res = await fetch(`${convexUrl}/api/query`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: "trails:getBySlug", args: { slug } }),
+      next: { revalidate: 300 },
+    });
+    if (res.ok) {
+      const payload = (await res.json()) as { value?: TrailDetailDTO | null };
+      if (payload.value) return payload.value;
+    }
+  } catch {
+    // Fallback to seed data if Convex is unreachable
   }
 
-  return (
-    <TrailDetailClient
-      trail={activeTrail}
-      isAuthenticated={Boolean(user)}
-      onToggleBookmark={
-        isLiveDoc && user
-          ? async () => {
-              await toggleBookmark({ trailId: activeTrail.id });
-            }
-          : undefined
-      }
-      onToggleReaction={
-        isLiveDoc && user
-          ? async () => {
-              await toggleReaction({ trailId: activeTrail.id });
-            }
-          : undefined
-      }
-      onSubmitReport={
-        trail && user
-          ? async (payload) => {
-              await submitReport({
-                trailId: activeTrail.id,
-                reason: payload.reason,
-                details: payload.details,
-              });
-            }
-          : undefined
-      }
-    />
-  );
+  return seedMatch;
 }
 
-export default function TrailDetailPage() {
-  const params = useParams<{ slug: string }>();
-  const slug = params?.slug ?? "";
-  const { convexReady } = useTalefootRuntime();
-  const fallback = useMemo(
-    () => buildSeedTrailDTOs().find((t) => t.slug === slug) ?? null,
-    [slug]
-  );
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const trail = await getTrailForSeo(slug);
 
-  if (!convexReady) {
-    if (!fallback) {
-      return (
-        <main className="mx-auto max-w-2xl px-5 py-20 text-center">
-          <h1 className="font-serif text-3xl font-semibold text-[#202820]">Trail not found</h1>
-          <Link href="/explore" className="mt-6 inline-block rounded-full bg-[#202820] px-6 py-2.5 text-sm font-semibold text-[#FAF7F0]">
-            Explore all trails
-          </Link>
-        </main>
-      );
-    }
-    return <TrailDetailClient trail={fallback} isAuthenticated={false} />;
+  if (!trail) {
+    return {
+      title: "Trail not found",
+      robots: { index: false, follow: false },
+    };
   }
 
-  return <ConnectedTrailDetail slug={slug} />;
+  const title = `${trail.title} — ${trail.locationName}, ${trail.country} Audio Trail`;
+  const description = `${trail.subtitle} ${trail.checkpointCount} interactive stops (~${trail.estimatedMinutes} min) with audio stories and readable subtitles.`;
+  const canonicalPath = `/trails/${trail.slug}`;
+
+  return {
+    title,
+    description,
+    keywords: [
+      trail.title,
+      `${trail.locationName} audio walk`,
+      `${trail.country} walking trail`,
+      `${trail.category} audio guide`,
+      "Talefoot",
+    ],
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "article",
+      title: `${title} · Talefoot`,
+      description,
+      url: absoluteUrl(canonicalPath),
+      images: [
+        {
+          url: absoluteUrl(trail.coverImageUrl),
+          alt: trail.coverAlt || trail.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} · Talefoot`,
+      description,
+      images: [absoluteUrl(trail.coverImageUrl)],
+    },
+  };
+}
+
+export default async function TrailDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const trail = await getTrailForSeo(slug);
+  const schemas = trail ? buildTrailDetailJsonLd(trail) : [];
+
+  return (
+    <>
+      {schemas.map((schema, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          }}
+        />
+      ))}
+      <TrailDetailPageLoader slug={slug} />
+    </>
+  );
 }

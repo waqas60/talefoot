@@ -1,31 +1,41 @@
-"use client";
+import React from "react";
+import type { Metadata } from "next";
+import { HomePageLoader } from "@/components/pages/HomePageLoader";
+import {
+  buildHomeFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildTrailListJsonLd,
+  buildWebSiteJsonLd,
+} from "@/lib/seo";
 
-import React, { useMemo } from "react";
-import { useQuery } from "convex/react";
-import { talefootApi } from "@/lib/convex-api";
-import { buildSeedTrailDTOs } from "@/lib/seed-data";
-import type { TrailDetailDTO } from "@/lib/types";
-import { useTalefootRuntime } from "@/components/AppProviders";
-import { LandingPageClient } from "@/components/LandingPageClient";
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
-function ConnectedLanding() {
-  const liveTrails = useQuery(talefootApi.trails.listPublished, {}) as
-    | TrailDetailDTO[]
-    | undefined;
-  const fallback = useMemo(() => buildSeedTrailDTOs(), []);
-
-  if (liveTrails && liveTrails.length > 0) {
-    return <LandingPageClient trails={liveTrails} usingDemoPreview={false} />;
-  }
-  return <LandingPageClient trails={fallback} usingDemoPreview={liveTrails === undefined} />;
+function jsonLd(data: unknown) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 export default function HomePage() {
-  const { convexReady } = useTalefootRuntime();
-  const fallback = useMemo(() => buildSeedTrailDTOs(), []);
+  const schemas = [
+    buildOrganizationJsonLd(),
+    buildWebSiteJsonLd(),
+    buildHomeFaqJsonLd(),
+    buildTrailListJsonLd(),
+  ];
 
-  if (!convexReady) {
-    return <LandingPageClient trails={fallback} usingDemoPreview />;
-  }
-  return <ConnectedLanding />;
+  return (
+    <>
+      {schemas.map((schema, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
+        />
+      ))}
+      <HomePageLoader />
+    </>
+  );
 }

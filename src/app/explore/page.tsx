@@ -1,31 +1,34 @@
-"use client";
+import React from "react";
+import type { Metadata } from "next";
+import { ExplorePageLoader } from "@/components/pages/ExplorePageLoader";
+import { absoluteUrl, buildTrailListJsonLd } from "@/lib/seo";
 
-import React, { useMemo } from "react";
-import { useQuery } from "convex/react";
-import { talefootApi } from "@/lib/convex-api";
-import { buildSeedTrailDTOs } from "@/lib/seed-data";
-import type { TrailDetailDTO } from "@/lib/types";
-import { useTalefootRuntime } from "@/components/AppProviders";
-import { ExploreClient } from "@/components/ExploreClient";
-
-function ConnectedExplore() {
-  const liveTrails = useQuery(talefootApi.trails.listPublished, {}) as
-    | TrailDetailDTO[]
-    | undefined;
-  const fallback = useMemo(() => buildSeedTrailDTOs(), []);
-
-  if (liveTrails && liveTrails.length > 0) {
-    return <ExploreClient trails={liveTrails} usingDemoPreview={false} />;
-  }
-  return <ExploreClient trails={fallback} usingDemoPreview={liveTrails === undefined} />;
-}
+export const metadata: Metadata = {
+  title: "Explore Audio Walking Trails Across 9 Countries",
+  description:
+    "Browse interactive community audio trails across Pakistan (Lahore, Hunza Valley), Portugal, Japan, Turkey, Mexico, Morocco, Norway, Spain, and the USA. Filter by country or category and listen with subtitles.",
+  alternates: {
+    canonical: "/explore",
+  },
+  openGraph: {
+    title: "Explore Audio Walking Trails Across 9 Countries · Talefoot",
+    description:
+      "Browse interactive map trails, listen to place-based stories, filter by country, and discover hidden stops.",
+    url: absoluteUrl("/explore"),
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Explore Talefoot audio trails" }],
+  },
+};
 
 export default function ExplorePage() {
-  const { convexReady } = useTalefootRuntime();
-  const fallback = useMemo(() => buildSeedTrailDTOs(), []);
+  const listSchema = JSON.stringify(buildTrailListJsonLd()).replace(/</g, "\\u003c");
 
-  if (!convexReady) {
-    return <ExploreClient trails={fallback} usingDemoPreview />;
-  }
-  return <ConnectedExplore />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: listSchema }}
+      />
+      <ExplorePageLoader />
+    </>
+  );
 }

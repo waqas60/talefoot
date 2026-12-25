@@ -24,46 +24,84 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://talefoot.vercel.app";
+import { getSiteUrl } from "@/lib/seo";
+
+const siteUrl = getSiteUrl();
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "Talefoot",
   title: {
     default: "Talefoot — Every place has a story. Find yours.",
     template: "%s · Talefoot",
   },
   description:
-    "Discover location-based community audio stories, follow interactive walking trails with optional discovery challenges, and record your own local memories.",
+    "Discover location-based community audio stories across 9 countries including Pakistan, Portugal, Japan, Turkey, and Mexico. Follow interactive walking trails with subtitles or record your own.",
   keywords: [
     "audio walking trails",
     "location-based audio stories",
     "discover stories near me",
     "community audio guides",
     "interactive walking experiences",
+    "self-guided audio tour",
+    "Lahore walking audio guide",
+    "Hunza Valley audio trail",
+    "Kyoto walking trail",
+    "Lisbon audio guide",
+    "Istanbul ferry stories",
+    "Oaxaca walking tour",
+    "Talefoot",
   ],
+  authors: [{ name: "Talefoot" }],
+  creator: "Talefoot",
+  publisher: "Talefoot",
+  category: "travel",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
+    locale: "en_US",
     siteName: "Talefoot",
     title: "Talefoot — Every place has a story. Find yours.",
     description:
-      "Discover the voices, memories, and little discoveries hidden in the places around you.",
+      "Discover voices, memories, and mini challenges hidden across real-world trails in 9 countries, or record your own.",
     url: siteUrl,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Talefoot — Every place has a story. Find yours.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Talefoot — Every place has a story. Find yours.",
     description:
-      "Location-based community audio storytelling and interactive walking trails.",
+      "Location-based community audio storytelling and interactive walking trails across 9 countries.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  ...(googleVerification
+    ? {
+        verification: {
+          google: googleVerification,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
