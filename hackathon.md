@@ -4,7 +4,7 @@
 - **Event:** Build Break
 - **What it does:** Location-based community audio storytelling and interactive trail exploration built with an editorial travel-journal UI, interactive Leaflet maps, browser recording, Convex backend/storage, and server-side AssemblyAI transcription.
 - **Live app:** not deployed
-- **Repo:** none
+- **Repo:** https://github.com/waqas60/talefoot
 - **Frontend:** not deployed
 - **Convex deployment:** https://gallant-shepherd-434.convex.cloud
 - **Components:** @convex-dev/auth
@@ -13,7 +13,7 @@
 - **Auth:** Convex Auth
 - **AI models:** assemblyai-tts-1-1 (sample preview voice generation)
 - **Started:** 2026-12-24T15:51:44Z
-- **Last updated:** 2026-12-25T07:32:00Z
+- **Last updated:** 2026-12-25T09:20:00Z
 
 ## Partner evidence
 
@@ -48,3 +48,6 @@ Built a custom animated SVG cartoon mascot crew (`src/components/TalefootCartoon
 
 ### 2026-12-25 - AssemblyAI-TTS-1.1 natural preview voices
 Generated 18 natural 44.1 kHz MP3 preview clips across all 6 sample trails using `assemblyai-tts-1-1` (`aai-montgomery` and `aai-michael`) via `scripts/generate-sample-audio.mjs` (reads `ASSEMBLYAI_API_KEY` from env only), wired `convex/trails.ts` and `src/lib/seed-data.ts` to serve `/audio/<slug>-<order>.mp3` for demo checkpoints, and kept all sample clips clearly badged as `Sample preview` (`AssemblyAI-TTS-1.1 preview voice`).
+
+### 2026-12-25 - UI polish, shadow footer, and public GitHub publish
+Polished the floating pill navbar, hero copy, cartoon mascots (`src/components/TalefootCartoons.tsx`), streamlined landing page (`src/components/LandingPageClient.tsx`), upgraded `/explore` and `/profile`, simplified redundant chrome, added the borderless footer with giant fading `"talefoot"` shadow wordmark (`src/components/Footer.tsx`), created public repository `https://github.com/waqas60/talefoot`, and pushed all commits on `main`.
