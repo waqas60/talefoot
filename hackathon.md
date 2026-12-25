@@ -6,14 +6,14 @@
 - **Live app:** not deployed
 - **Repo:** none
 - **Frontend:** not deployed
-- **Convex deployment:** not deployed
+- **Convex deployment:** https://gallant-shepherd-434.convex.cloud
 - **Components:** @convex-dev/auth
 - **Partner stack:** convex, assemblyai
 - **Convex features:** schema, tables, indexes, full-text search, queries, mutations, actions, file storage, realtime queries, registered component
 - **Auth:** Convex Auth
 - **AI models:** none
 - **Started:** 2026-12-24T15:51:44Z
-- **Last updated:** 2026-12-24T16:44:02Z
+- **Last updated:** 2026-12-25T07:01:50Z
 
 ## Partner evidence
 
@@ -39,3 +39,6 @@ Upgraded the landing page with `Caveat` handwritten annotations, scroll-linked p
 
 ### 2026-12-24 - 75b0ee0
 Redesigned the entire visual system around a crisp pure-white (`#FFFFFF`), obsidian (`#09090B`), hairline-bordered (`#E4E4E7`), and vermilion-accented (`#E14D2A`) `landings.dev`-inspired layout using `Inter`, `Instrument Serif`, and `JetBrains Mono`, replacing tilted/taped scrapbook elements with a full-width interactive destination showcase, gliding `layoutId` pills, grayscale architectural Leaflet map styling, and unified inner pages (`src/app/layout.tsx`, `src/app/globals.css`, `src/components/LandingPageClient.tsx`, `src/components/TrailCard.tsx`, `src/components/InteractiveMap.tsx`).
+
+### 2026-12-25 - live Convex dev setup
+Connected the app to the live Convex development deployment (`gallant-shepherd-434`), pushed `convex/schema.ts` with 16 indexes (including `search_trails`), installed `@convex-dev/auth` v2 components (`auth`, `authPassword`, `authPassword/rateLimiter`, `authUsername`), configured server-only `ASSEMBLYAI_API_KEY` on Convex env (never committed), seeded all 6 sample trails (18 checkpoints) via `seed:seedDemoTrails`, and verified `trails:listPublished` returns all 6 trails live alongside green `typecheck`, `test` (`9/9`), `lint`, and `next build` checks.
