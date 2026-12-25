@@ -147,21 +147,11 @@ export function LandingPageClient({
 
             {/* Center crisp headline & CTAs */}
             <div className="relative z-10 mx-auto max-w-xl text-center">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-1 text-xs font-medium text-[#52525B]"
-              >
-                <span className="h-2 w-2 rounded-full bg-[#4ADE80] animate-pulse" />
-                <span>{trails.length} interactive audio trails · Free to explore</span>
-              </motion.div>
-
               <motion.h1
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-5 text-[clamp(2.55rem,5.4vw,4.35rem)] font-semibold leading-[1.03] tracking-[-0.04em] text-[#09090B]"
+                className="text-[clamp(2.65rem,5.6vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.04em] text-[#09090B]"
               >
                 Every place has a story.{" "}
                 <span className="font-serif italic font-normal text-[#09090B]">
@@ -175,7 +165,7 @@ export function LandingPageClient({
                 transition={{ duration: 0.48, delay: 0.12 }}
                 className="mx-auto mt-4 max-w-md text-[15.5px] leading-relaxed text-[#52525B]"
               >
-                Discover voices, memories, and mini challenges hidden across real-world trails — or record your own in minutes.
+                Discover voices, memories, and mini challenges hidden across real-world trails, or record your own in minutes.
               </motion.p>
 
               <motion.div
@@ -207,12 +197,13 @@ export function LandingPageClient({
                 <motion.button
                   type="button"
                   onClick={handleShuffle}
-                  whileHover={{ y: -2, rotate: -3 }}
-                  whileTap={{ scale: 0.95, rotate: 6 }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-2.5 text-xs font-medium text-[#52525B] hover:text-[#09090B]"
+                  aria-label="Surprise me with a random trail preview"
+                  title="Pick a random trail preview"
+                  whileHover={{ y: -2, rotate: -12, scale: 1.08 }}
+                  whileTap={{ scale: 0.92, rotate: 24 }}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B] transition-colors hover:bg-[#F4F4F5] hover:text-[#09090B]"
                 >
-                  <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
-                  Shuffle
+                  <Shuffle className="h-4 w-4" aria-hidden="true" />
                 </motion.button>
               </motion.div>
 
