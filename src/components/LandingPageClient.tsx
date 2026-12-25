@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -18,6 +18,8 @@ import {
   Headphones,
   MapPin,
   Mic,
+  Pause,
+  Play,
   RefreshCw,
   ShieldCheck,
   Sparkles,
@@ -73,6 +75,37 @@ export function LandingPageClient({
   );
   const [selectedCategory, setSelectedCategory] = useState<TrailCategory | "All">("All");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [bentoStopIdx, setBentoStopIdx] = useState(0);
+  const [bentoPlaying, setBentoPlaying] = useState(false);
+  const [challengeDone, setChallengeDone] = useState(false);
+  const bentoAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  const showcaseTrail = trails[0];
+  const showcaseStops = showcaseTrail?.checkpoints ?? [];
+  const activeBentoStop = showcaseStops[bentoStopIdx] ?? showcaseStops[0];
+
+  useEffect(() => {
+    const audio = bentoAudioRef.current;
+    if (!audio) return;
+    audio.pause();
+    audio.currentTime = 0;
+    const t = window.setTimeout(() => setBentoPlaying(false), 0);
+    return () => window.clearTimeout(t);
+  }, [bentoStopIdx]);
+
+  const toggleBentoAudio = () => {
+    const audio = bentoAudioRef.current;
+    if (!audio) return;
+    if (bentoPlaying) {
+      audio.pause();
+      setBentoPlaying(false);
+    } else {
+      audio
+        .play()
+        .then(() => setBentoPlaying(true))
+        .catch(() => setBentoPlaying(false));
+    }
+  };
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -201,8 +234,17 @@ export function LandingPageClient({
           </div>
         </section>
 
-        {/* 2. SIX-CARD FEATURE BENTO — "Explore places in a whole new way." */}
+        {/* 2. SIX-CARD INTERACTIVE BENTO — "Explore places in a whole new way." */}
         <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+          {activeBentoStop?.audioUrl && (
+            <audio
+              ref={bentoAudioRef}
+              src={activeBentoStop.audioUrl}
+              preload="none"
+              onEnded={() => setBentoPlaying(false)}
+            />
+          )}
+
           <motion.h2
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -213,145 +255,203 @@ export function LandingPageClient({
           </motion.h2>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {/* Tile 1: Dark mini player card */}
+            {/* Tile 1: Interactive stop picker */}
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#09090B] p-5 text-white"
             >
-              <div className="space-y-2.5">
-                {[
-                  { label: "Stop 01", name: "Portas do Sol", time: "0:58" },
-                  { label: "Stop 02", name: "Beco do Espírito", time: "0:52" },
-                  { label: "Stop 03", name: "São Miguel Square", time: "1:04" },
-                ].map((s, i) => (
-                  <div
-                    key={s.label}
-                    className={cn(
-                      "flex items-center justify-between rounded-xl px-3 py-2 text-xs",
-                      i === 0 ? "bg-white/15" : "bg-white/5 text-white/70"
-                    )}
-                  >
-                    <span>
-                      <span className="font-mono text-[10px] opacity-60 mr-2">{s.label}</span>
-                      {s.name}
-                    </span>
-                    <span className="font-mono text-[10px]">{s.time}</span>
-                  </div>
-                ))}
+              <div className="space-y-2">
+                {showcaseStops.slice(0, 3).map((stop, i) => {
+                  const selected = i === bentoStopIdx;
+                  return (
+                    <button
+                      key={stop.id}
+                      type="button"
+                      onClick={() => setBentoStopIdx(i)}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs transition-all",
+                        selected
+                          ? "bg-white text-[#09090B] font-semibold shadow-sm"
+                          : "bg-white/10 text-white/75 hover:bg-white/20 hover:text-white"
+                      )}
+                    >
+                      <span className="truncate pr-2">
+                        <span className="font-mono text-[10px] opacity-60 mr-2">
+                          0{i + 1}
+                        </span>
+                        {stop.title}
+                      </span>
+                      <span className="font-mono text-[10px] shrink-0">
+                        {formatDurationMinutes(Math.max(1, stop.audioDurationSeconds / 60)).replace(" min", "m")}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
               <div className="mt-6">
-                <p className="text-sm font-semibold">Simple</p>
+                <p className="text-sm font-semibold">Pick a stop</p>
                 <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
-                  Jump straight into any stop with clean playback and live progress tracking.
+                  Tap any stop above to preview its story and subtitles right next door.
                 </p>
               </div>
             </motion.div>
 
-            {/* Tile 2: Green live pill card */}
+            {/* Tile 2: Real working Play/Pause button */}
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-5"
             >
-              <div className="flex h-36 items-center justify-center rounded-xl bg-white border border-[#E4E4E7]">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#4ADE80] px-4 py-2 text-xs font-bold text-[#052E16] shadow-sm">
-                  <span className="h-2 w-2 rounded-full bg-[#052E16]" />
-                  PLAYING · STOP 01
-                </span>
+              <div className="flex h-36 flex-col items-center justify-center gap-3 rounded-xl border border-[#E4E4E7] bg-white px-4">
+                <motion.button
+                  type="button"
+                  onClick={toggleBentoAudio}
+                  whileTap={{ scale: 0.94 }}
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold shadow-sm transition-colors",
+                    bentoPlaying
+                      ? "bg-[#09090B] text-white"
+                      : "bg-[#4ADE80] text-[#052E16] hover:bg-[#22C55E]"
+                  )}
+                >
+                  {bentoPlaying ? (
+                    <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  ) : (
+                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  )}
+                  {bentoPlaying ? `PAUSE · STOP 0${bentoStopIdx + 1}` : `PLAY · STOP 0${bentoStopIdx + 1}`}
+                </motion.button>
+                <p className="max-w-full truncate text-[11px] font-medium text-[#71717A]">
+                  {activeBentoStop?.title ?? "Portas do Sol Morning Ledge"}
+                </p>
               </div>
               <div className="mt-5">
-                <p className="text-sm font-semibold text-[#09090B]">Interactive</p>
+                <p className="text-sm font-semibold text-[#09090B]">Press play</p>
                 <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                  Every pin pairs audio storytelling with optional observation challenges.
+                  Hear the story right here, and pause anytime to look around.
                 </p>
               </div>
             </motion.div>
 
-            {/* Tile 3: Transcript card */}
+            {/* Tile 3: Synced story quote (zero tech jargon) */}
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-5"
             >
-              <div className="flex h-36 flex-col justify-center gap-2 rounded-xl bg-white border border-[#E4E4E7] p-4 text-xs text-[#52525B]">
+              <div className="flex h-36 flex-col justify-center gap-2 rounded-xl border border-[#E4E4E7] bg-white p-4 text-xs text-[#52525B]">
                 <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#0284C7]">
-                  <FileText className="h-3 w-3" />
-                  AssemblyAI Captions
+                  <FileText className="h-3 w-3" aria-hidden="true" />
+                  Subtitles · Stop 0{bentoStopIdx + 1}
                 </div>
-                <p className="line-clamp-3 leading-relaxed">
-                  &ldquo;Before the yellow trams rattle up the grade, you can hear pigeons turning over the chimney pots…&rdquo;
-                </p>
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={activeBentoStop?.id ?? "fallback"}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2 }}
+                    className="line-clamp-3 leading-relaxed text-[#3F3F46]"
+                  >
+                    &ldquo;{activeBentoStop?.transcript || activeBentoStop?.narrationScript}&rdquo;
+                  </motion.p>
+                </AnimatePresence>
               </div>
               <div className="mt-5">
-                <p className="text-sm font-semibold text-[#09090B]">Transcribed</p>
+                <p className="text-sm font-semibold text-[#09090B]">Read along</p>
                 <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                  Server-side AssemblyAI captions let you read along at every checkpoint.
+                  Every story includes clear subtitles so you never miss a detail in busy streets.
                 </p>
               </div>
             </motion.div>
 
-            {/* Tile 4: Honest label */}
+            {/* Tile 4: Honest origin labels */}
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-5"
             >
-              <div className="flex h-32 flex-col items-center justify-center gap-2 rounded-xl bg-white border border-[#E4E4E7]">
+              <div className="flex h-32 flex-col items-center justify-center gap-2 rounded-xl border border-[#E4E4E7] bg-white">
                 <AudioOriginBadge origin="human_recording" />
                 <AudioOriginBadge origin="sample_narration" />
               </div>
               <div className="mt-5">
-                <p className="text-sm font-semibold text-[#09090B]">Honest</p>
+                <p className="text-sm font-semibold text-[#09090B]">Honest voices</p>
                 <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                  Synthetic sample previews are never disguised as human community recordings.
+                  Always know when a story is a real neighbor recording or a sample preview.
                 </p>
               </div>
             </motion.div>
 
-            {/* Tile 5: Challenge card */}
+            {/* Tile 5: Interactive mini challenge */}
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-5"
             >
-              <div className="flex h-32 flex-col items-center justify-center rounded-xl bg-white border border-[#E4E4E7] px-4 text-center">
+              <div className="flex h-32 flex-col items-center justify-center gap-2 rounded-xl border border-[#E4E4E7] bg-white px-4 text-center">
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF08A] px-2.5 py-0.5 text-[10px] font-bold text-[#713F12]">
-                  <Sparkles className="h-3 w-3" /> Mini challenge
+                  <Sparkles className="h-3 w-3" aria-hidden="true" /> Mini challenge
                 </span>
-                <p className="mt-2 text-xs font-medium text-[#09090B]">
-                  Spot three shades of blue tile on the shaded archway.
+                <p className="line-clamp-2 text-xs font-medium text-[#09090B]">
+                  {activeBentoStop?.challenge?.prompt ?? "Spot three shades of blue tile on the nearest archway."}
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setChallengeDone((v) => !v)}
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition-all",
+                    challengeDone
+                      ? "bg-[#DCFCE7] text-[#15803D]"
+                      : "bg-[#F4F4F5] text-[#09090B] hover:bg-[#E4E4E7]"
+                  )}
+                >
+                  {challengeDone && <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />}
+                  {challengeDone ? "Spotted!" : "Mark spotted"}
+                </button>
               </div>
               <div className="mt-5">
                 <p className="text-sm font-semibold text-[#09090B]">Playful</p>
                 <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                  Optional observation prompts turn any walk into a curious treasure hunt.
+                  Optional little prompts turn an ordinary walk into a treasure hunt.
                 </p>
               </div>
             </motion.div>
 
-            {/* Tile 6: Colorful stops row */}
+            {/* Tile 6: Jump into the full trail */}
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-5"
             >
-              <div className="flex h-32 items-center justify-center gap-3 rounded-xl bg-white border border-[#E4E4E7]">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#60B8FF] text-white font-bold shadow-sm">
-                  01
-                </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FF6B4A] text-white font-bold shadow-sm">
-                  02
-                </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#4ADE80] text-[#052E16] font-bold shadow-sm">
-                  03
-                </span>
+              <div className="flex h-32 items-center justify-center gap-3 rounded-xl border border-[#E4E4E7] bg-white">
+                {[
+                  { num: "01", bg: "bg-[#5CB8FF] text-white" },
+                  { num: "02", bg: "bg-[#FF6B4A] text-white" },
+                  { num: "03", bg: "bg-[#4ADE80] text-[#052E16]" },
+                ].map((dot, idx) => (
+                  <motion.button
+                    key={dot.num}
+                    type="button"
+                    whileHover={{ scale: 1.12, y: -3 }}
+                    whileTap={{ scale: 0.94 }}
+                    onClick={() => setBentoStopIdx(idx)}
+                    className={cn(
+                      "flex h-12 w-12 items-center justify-center rounded-2xl font-bold shadow-sm transition-all",
+                      dot.bg,
+                      bentoStopIdx === idx && "ring-2 ring-[#09090B] ring-offset-2"
+                    )}
+                    aria-label={`Select stop ${dot.num}`}
+                  >
+                    {dot.num}
+                  </motion.button>
+                ))}
               </div>
               <div className="mt-5">
-                <p className="text-sm font-semibold text-[#09090B]">Fun</p>
+                <p className="text-sm font-semibold text-[#09090B]">Six worlds</p>
                 <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                  Six ready-to-play trails spanning Lisbon, Kyoto, SF, Marrakech, Bergen &amp; Madrid.
+                  Explore Lisbon, Kyoto, San Francisco, Marrakech, Bergen &amp; Madrid today.
                 </p>
               </div>
             </motion.div>
@@ -534,7 +634,7 @@ export function LandingPageClient({
                 Six destinations pinned live on the map.
               </h2>
               <p className="mt-3.5 text-[15px] leading-relaxed text-[#52525B]">
-                Click any numbered pin to inspect its story card. Every trail pulls live from Convex realtime queries with full-text search and category filtering.
+                Click any numbered pin to inspect its story card, search by city or mood, and start listening right away.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-1.5">
@@ -729,14 +829,14 @@ export function LandingPageClient({
                 {
                   icon: RefreshCw,
                   accent: "bg-[#E0F2FE] text-[#0284C7]",
-                  title: "Retryable AssemblyAI transcripts",
-                  desc: "Every uploaded clip transitions through waiting, uploading, processing, and completed — with clean retry controls if anything hiccups.",
+                  title: "Automatic captions with retry",
+                  desc: "Every uploaded story gets clean readable subtitles automatically, with a simple retry button if anything hiccups.",
                 },
                 {
                   icon: MapPin,
                   accent: "bg-[#FFEDD5] text-[#C2410C]",
-                  title: "Demo arrival mode for remote testing",
-                  desc: "Judges and travelers can unlock checkpoints immediately from anywhere without spoofing GPS coordinates.",
+                  title: "Explore from anywhere",
+                  desc: "Unlock stops and preview full trails from your couch or on the street with zero friction.",
                 },
                 {
                   icon: Mic,
@@ -747,8 +847,8 @@ export function LandingPageClient({
                 {
                   icon: ShieldCheck,
                   accent: "bg-[#F4F4F5] text-[#09090B]",
-                  title: "Admin moderation queue",
-                  desc: "Public trails can be reported for unsafe spots or unlabelled claims, with backend-protected moderator actions.",
+                  title: "Community safety tools",
+                  desc: "Flag unsafe stops or misleading stories in seconds so trails stay welcoming and accurate.",
                 },
               ].map((detail) => {
                 const Icon = detail.icon;
