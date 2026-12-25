@@ -41,9 +41,3 @@ npm run typecheck  # TypeScript check
 npm run lint       # ESLint check
 npm run test       # Run Vitest unit tests
 ```
-
-## Docs
-
-- [`SETUP.md`](./SETUP.md) — Detailed local setup and deployment steps
-- [`hackathon.md`](./hackathon.md) — Evidence-based Build Break build log
-- [`docs/positioning.md`](./docs/positioning.md) — Competitive research and product positioning
